@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oasis Artificiales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: tesis de diseño, hushed y botánica
+   IDEA un cuaderno de hojas que se pasan; la última es una hoja verde calada con OA que se levanta
+   PICTURE las ilustraciones de la autora y el calado OA
+   COLOUR blanco papel, naranja #ea5c0f; colores propios de cada ilustración
+   TYPE sin texto durante la intro
+   LAYOUT pantalla completa y centrada; las medidas se calculan en píxeles desde el script */
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{overscroll-behavior-y:none;background:#fff}
+html.bloqueado,html.bloqueado body{overflow:hidden;touch-action:none}
+body{margin:0;background:#fff;overflow-x:hidden}
+
+/* Tramo de scroll en el que se levanta la hoja verde (alturas puestas por el script) */
+#levantar{position:relative;height:200vh}
+#pegado{position:-webkit-sticky;position:sticky;top:0;height:100vh;overflow:hidden}
+/* Página blanca de abajo: acá va el contenido que se ve a través del OA */
+#debajo{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff}
+/* La hoja verde calada: el marco tiene el OA y una sombra verde enorme que pinta el resto de la hoja */
+#hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
+#marco{position:absolute;left:50%;top:50%;width:1600px;height:770px;background:#ea5c0f;box-shadow:0 0 0 6000px #ea5c0f}
+#marco img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;visibility:hidden}
+#marco img.ver{visibility:visible}
+main{position:relative;background:#fff}
+
+/* Hojas blancas de la intro */
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:2;background:#fff;-webkit-transition:opacity .45s ease-in-out;transition:opacity .45s ease-in-out}
+#intro.fuera{opacity:0}
+.hoja{position:absolute;left:50%;top:50%;max-width:none;opacity:0;
+  -webkit-transform:translate(-50%,-47.5%);transform:translate(-50%,-47.5%);
+  -webkit-transition-property:opacity,-webkit-transform;transition-property:opacity,transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.hoja.entra{opacity:1;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.hoja.sale{opacity:0;-webkit-transform:translate(-50%,-52.5%);transform:translate(-50%,-52.5%)}
+</style>
+
+<section id="levantar">
+  <div id="pegado">
+    <div id="debajo"></div>
+    <div id="hoja">
+      <div id="marco" role="img" aria-label="Oasis Artificiales">
+        <img src="src/oa/01.png" alt="" width="1600" height="770">
+        <img src="src/oa/02.png" alt="" width="1600" height="770">
+        <img src="src/oa/03.png" alt="" width="1600" height="770">
+        <img src="src/oa/04.png" alt="" width="1600" height="770">
+        <img src="src/oa/05.png" alt="" width="1600" height="770">
+        <img src="src/oa/06.png" alt="" width="1600" height="770">
+        <img src="src/oa/07.png" alt="" width="1600" height="770">
+        <img src="src/oa/08.png" alt="" width="1600" height="770">
+        <img src="src/oa/09.png" alt="" width="1600" height="770">
+        <img src="src/oa/10.png" alt="" width="1600" height="770">
+        <img src="src/oa/11.png" alt="" width="1600" height="770">
+        <img src="src/oa/12.png" alt="" width="1600" height="770">
+        <img src="src/oa/13.png" alt="" width="1600" height="770">
+        <img src="src/oa/14.png" alt="" width="1600" height="770">
+        <img src="src/oa/15.png" alt="" width="1600" height="770">
+        <img src="src/oa/16.png" alt="" width="1600" height="770">
+        <img src="src/oa/17.png" alt="" width="1600" height="770">
+        <img src="src/oa/18.png" alt="" width="1600" height="770">
+        <img src="src/oa/19.png" alt="" width="1600" height="770">
+        <img src="src/oa/20.png" alt="" width="1600" height="770">
+        <img src="src/oa/21.png" alt="" width="1600" height="770">
+        <img src="src/oa/22.png" alt="" width="1600" height="770">
+        <img src="src/oa/23.png" alt="" width="1600" height="770">
+        <img src="src/oa/24.png" alt="" width="1600" height="770">
+        <img src="src/oa/25.png" alt="" width="1600" height="770">
+        <img src="src/oa/26.png" alt="" width="1600" height="770">
+        <img src="src/oa/27.png" alt="" width="1600" height="770">
+        <img src="src/oa/28.png" alt="" width="1600" height="770">
+        <img src="src/oa/29.png" alt="" width="1600" height="770">
+        <img src="src/oa/30.png" alt="" width="1600" height="770">
+        <img src="src/oa/31.png" alt="" width="1600" height="770">
+        <img src="src/oa/32.png" alt="" width="1600" height="770">
+        <img src="src/oa/33.png" alt="" width="1600" height="770">
+        <img src="src/oa/34.png" alt="" width="1600" height="770">
+        <img src="src/oa/35.png" alt="" width="1600" height="770">
+        <img src="src/oa/36.png" alt="" width="1600" height="770">
+        <img src="src/oa/37.png" alt="" width="1600" height="770">
+        <img src="src/oa/38.png" alt="" width="1600" height="770">
+        <img src="src/oa/39.png" alt="" width="1600" height="770">
+        <img src="src/oa/40.png" alt="" width="1600" height="770">
+        <img src="src/oa/41.png" alt="" width="1600" height="770">
+        <img src="src/oa/42.png" alt="" width="1600" height="770">
+        <img src="src/oa/43.png" alt="" width="1600" height="770">
+        <img src="src/oa/44.png" alt="" width="1600" height="770">
+        <img src="src/oa/45.png" alt="" width="1600" height="770">
+        <img src="src/oa/46.png" alt="" width="1600" height="770">
+        <img src="src/oa/47.png" alt="" width="1600" height="770">
+        <img src="src/oa/48.png" alt="" width="1600" height="770">
+        <img src="src/oa/49.png" alt="" width="1600" height="770">
+        <img src="src/oa/50.png" alt="" width="1600" height="770">
+        <img src="src/oa/51.png" alt="" width="1600" height="770">
+        <img src="src/oa/52.png" alt="" width="1600" height="770">
+        <img src="src/oa/53.png" alt="" width="1600" height="770">
+        <img src="src/oa/54.png" alt="" width="1600" height="770">
+        <img src="src/oa/55.png" alt="" width="1600" height="770">
+        <img src="src/oa/56.png" alt="" width="1600" height="770">
+        <img src="src/oa/57.png" alt="" width="1600" height="770">
+        <img src="src/oa/58.png" alt="" width="1600" height="770">
+        <img src="src/oa/59.png" alt="" width="1600" height="770">
+        <img src="src/oa/60.png" alt="" width="1600" height="770">
+        <img src="src/oa/61.png" alt="" width="1600" height="770">
+        <img src="src/oa/62.png" alt="" width="1600" height="770">
+        <img src="src/oa/63.png" alt="" width="1600" height="770">
+        <img src="src/oa/64.png" alt="" width="1600" height="770">
+        <img src="src/oa/65.png" alt="" width="1600" height="770">
+        <img src="src/oa/66.png" alt="" width="1600" height="770">
+        <img src="src/oa/67.png" alt="" width="1600" height="770">
+        <img src="src/oa/68.png" alt="" width="1600" height="770">
+        <img src="src/oa/69.png" alt="" width="1600" height="770">
+        <img src="src/oa/70.png" alt="" width="1600" height="770">
+        <img src="src/oa/71.png" alt="" width="1600" height="770">
+        <img src="src/oa/72.png" alt="" width="1600" height="770">
+        <img src="src/oa/73.png" alt="" width="1600" height="770">
+        <img src="src/oa/74.png" alt="" width="1600" height="770">
+        <img src="src/oa/75.png" alt="" width="1600" height="770">
+        <img src="src/oa/76.png" alt="" width="1600" height="770">
+        <img src="src/oa/77.png" alt="" width="1600" height="770">
+        <img src="src/oa/78.png" alt="" width="1600" height="770">
+        <img src="src/oa/79.png" alt="" width="1600" height="770">
+        <img src="src/oa/80.png" alt="" width="1600" height="770">
+        <img src="src/oa/81.png" alt="" width="1600" height="770">
+        <img src="src/oa/82.png" alt="" width="1600" height="770">
+        <img src="src/oa/83.png" alt="" width="1600" height="770">
+        <img src="src/oa/84.png" alt="" width="1600" height="770">
+        <img src="src/oa/85.png" alt="" width="1600" height="770">
+        <img src="src/oa/86.png" alt="" width="1600" height="770">
+        <img src="src/oa/87.png" alt="" width="1600" height="770">
+        <img src="src/oa/88.png" alt="" width="1600" height="770">
+        <img src="src/oa/89.png" alt="" width="1600" height="770">
+        <img src="src/oa/90.png" alt="" width="1600" height="770">
+      </div>
+    </div>
+  </div>
+</section>
+<main></main>
+
+<div id="intro" aria-hidden="true">
+  <img class="hoja" src="src/intro-1.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-2.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-3.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-4.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-5.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-6.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-7.jpg" alt="" width="2000" height="963">
+  <img class="hoja" src="src/intro-8.jpg" alt="" width="2000" height="963">
+</div>
+
+<script>
+(function () {
+/* ===== Ajustes: cambialos acá (tiempos en milisegundos) ===== */
+var TIEMPOS = {
+  espera:          200,  // pausa en blanco antes de la primera ilustración
+  hojaTransicion:  300,  // paso de una ilustración a la siguiente
+  hojaVisible:     350,  // cuánto queda quieta cada ilustración
+  aVerde:          450,  // fundido de la última ilustración a la hoja verde
+  formar:         2200,  // tiempo en que el calado crece desde adentro hasta formar el OA
+  esperaMaxCarga: 8000   // si la carga tarda más, arranca igual
+};
+var CRECER_AL_SUBIR = 1.4; // cuánto más se agranda el OA mientras la hoja sube (0 = nada)
+var PROPORCION = 2000 / 963;
+
+var root = document.documentElement;
+var hojas = [].slice.call(document.querySelectorAll('.hoja'));
+var cuadros = [].slice.call(document.querySelectorAll('#marco img'));
+var intro = document.getElementById('intro');
+var hoja = document.getElementById('hoja');
+var marco = document.getElementById('marco');
+var tramo = document.getElementById('levantar');
+var pegado = document.getElementById('pegado');
+var bloqueado = true;
+var escala = 1;
+
+function dormir(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function transformar(el, t) { el.style.webkitTransform = t; el.style.transform = t; }
+
+/* Medidas en píxeles: no dependen de unidades CSS nuevas */
+var anchoMarco = 0;
+function medir() {
+  var W = window.innerWidth, H = window.innerHeight;
+  tramo.style.height = (H * 2) + 'px';
+  pegado.style.height = H + 'px';
+  anchoMarco = Math.min(W * 1.6, H * PROPORCION);
+  var alto = anchoMarco / PROPORCION;
+  marco.style.width = anchoMarco + 'px';
+  marco.style.height = alto + 'px';
+  marco.style.marginLeft = (-anchoMarco / 2) + 'px';
+  marco.style.marginTop = (-alto / 2) + 'px';
+  var anchoHoja = Math.min(W * 2.5, H * PROPORCION);
+  hojas.forEach(function (h) { h.style.width = anchoHoja + 'px'; h.style.height = (anchoHoja / PROPORCION) + 'px'; });
+  ponerEscala(escala);
+}
+function ponerEscala(s) { escala = s; transformar(marco, 'scale(' + s + ')'); }
+medir();
+window.addEventListener('resize', medir);
+window.addEventListener('load', function () { if (bloqueado) window.scrollTo(0, 0); });
+
+root.className += ' bloqueado';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+function frenar(e) { if (bloqueado) e.preventDefault(); }
+window.addEventListener('wheel', frenar, {passive: false});
+window.addEventListener('touchmove', frenar, {passive: false});
+window.addEventListener('keydown', function (e) {
+  if (bloqueado && [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
+});
+hojas.forEach(function (h) { h.style.transitionDuration = TIEMPOS.hojaTransicion + 'ms'; h.style.webkitTransitionDuration = TIEMPOS.hojaTransicion + 'ms'; });
+
+function precargar() {
+  var imgs = [].slice.call(document.images);
+  var todas = Promise.all(imgs.map(function (i) {
+    return i.complete ? Promise.resolve() : new Promise(function (r) { i.onload = i.onerror = r; });
+  }));
+  return Promise.race([todas, dormir(TIEMPOS.esperaMaxCarga)]);
+}
+
+/* Muestra un cuadro de la animación del OA */
+var actual = -1;
+function mostrarCuadro(i) {
+  if (i === actual) return;
+  if (actual > -1) cuadros[actual].className = '';
+  cuadros[i].className = 'ver';
+  if (actual === -1) marco.style.background = 'transparent';
+  actual = i;
+}
+function formarOA() {
+  return new Promise(function (r) {
+    var t0 = null, listo = false;
+    function paso() {
+      if (listo) return;
+      var ahora = Date.now();
+      if (t0 === null) t0 = ahora;
+      var t = Math.min(1, (ahora - t0) / TIEMPOS.formar);
+      mostrarCuadro(Math.min(cuadros.length - 1, Math.floor(t * cuadros.length)));
+      if (t >= 1) { listo = true; r(); }
+    }
+    /* cuadro a cuadro con la pantalla; el temporizador es un respaldo por si el visor frena la animación */
+    (function cuadroPantalla() { paso(); if (!listo && window.requestAnimationFrame) requestAnimationFrame(cuadroPantalla); })();
+    (function respaldo() { paso(); if (!listo) setTimeout(respaldo, 33); })();
+  });
+}
+
+/* Scroll: la hoja verde sube y el OA se sigue agrandando */
+function alScrollear() {
+  var H = window.innerHeight;
+  var p = Math.min(1, Math.max(0, -tramo.getBoundingClientRect().top / H));
+  transformar(hoja, 'translate(0,' + (-p * 101) + '%)');
+  ponerEscala(1 + CRECER_AL_SUBIR * p * p);
+}
+
+/* Antes de mostrar la hoja verde: volver arriba y re-medir, por si el visor movió el scroll o cambió el tamaño */
+function aLaHoja() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  medir();
+  transformar(hoja, 'translate(0,0)');
+}
+
+function terminar() {
+  intro.style.display = 'none';
+  aLaHoja();
+  mostrarCuadro(cuadros.length - 1);
+  bloqueado = false;
+  root.className = root.className.replace(' bloqueado', '');
+  window.addEventListener('scroll', alScrollear, {passive: true});
+}
+
+function secuencia() {
+  precargar()
+    .then(function () { return dormir(TIEMPOS.espera); })
+    .then(function () {
+      var cadena = Promise.resolve();
+      hojas.forEach(function (h, i) {
+        cadena = cadena.then(function () {
+          if (i > 0) hojas[i - 1].className = 'hoja sale';
+          h.className = 'hoja entra';
+          return dormir(TIEMPOS.hojaTransicion + TIEMPOS.hojaVisible);
+        });
+      });
+      return cadena;
+    })
+    .then(function () { intro.className = 'fuera'; return dormir(TIEMPOS.aVerde); })
+    .then(function () { intro.style.display = 'none'; aLaHoja(); return formarOA(); })
+    .then(terminar)
+    .catch(terminar);
+}
+
+/* Arranca recién cuando la página está a la vista */
+function arrancar() {
+  if (document.visibilityState !== 'hidden') { secuencia(); return; }
+  document.addEventListener('visibilitychange', function alVer() {
+    if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', alVer); secuencia(); }
+  });
+}
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+arrancar();
+})();
+</script>
+</html>
