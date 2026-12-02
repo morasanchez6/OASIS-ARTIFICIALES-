@@ -73,7 +73,7 @@ def dibujar(t):
             u = i / M
             g = L['ancho'] * (0.5 + 0.5 * math.sin(2 * math.pi * u / L['lamw'] + L['fasew'])) ** 1.3
             punta = min(1, (i - a) / 70, (b - i) / 70)
-            g = max(1.5, g * math.sin(math.pi / 2 * max(0, punta)) ** 0.6)
+            g = max(5, g * math.sin(math.pi / 2 * max(0, punta)) ** 0.6)
             x, y = P[i]
             dr.ellipse([x - g / 2, y - g / 2, x + g / 2, y + g / 2], fill=255)
     return np.array(img) > 127
@@ -83,9 +83,46 @@ def guardar(calado, p):
     rgba = Image.new('RGBA', (W, H), color + (255,)); rgba.putalpha(g)
     rgba.quantize(colors=16, method=Image.FASTOCTREE).save(p, optimize=True)
 
+# mapa de "llegada": cada píxel de las letras se calará en el momento en que la mancha que crece
+# desde el punto de cada línea lo alcanza (distancia medida por dentro de la letra, crece de a poco)
+oa1 = np.array(Image.fromarray((oa * 255).astype('uint8')).resize((W, H), Image.BILINEAR)) > 127
+_r = 4; _y, _x = np.ogrid[-_r:_r + 1, -_r:_r + 1]; disco = _x ** 2 + _y ** 2 <= _r * _r + 1
+geos = []
+for L in lineas:
+    x, y = (L['T'] / S).astype(int)
+    D = np.full((H, W), np.inf, np.float32)
+    fr = np.zeros((H, W), bool); fr[y, x] = True; fr &= oa1
+    if not fr.any():
+        fr = oa1 & (np.hypot(*np.meshgrid(np.arange(W) - x, np.arange(H) - y)) < 12)
+    D[fr] = 0; paso = 0
+    while True:
+        paso += 1
+        nuevo = ndimage.binary_dilation(fr, disco) & oa1 & ~fr
+        if not nuevo.any(): break
+        D[nuevo] = paso * _r; fr |= nuevo
+    # el frente poligonal de la dilatación se corrige con la distancia euclídea (círculos perfectos);
+    # solo se conserva, suavizado, el rodeo extra que hace falta para seguir la forma de la letra
+    ok = np.isfinite(D)
+    eu = np.hypot(*np.meshgrid(np.arange(W) - x, np.arange(H) - y)).astype(np.float32)
+    extra = np.where(ok, np.maximum(D - eu, 0), 0).astype(np.float32)
+    w = ndimage.gaussian_filter(ok.astype(np.float32), 18) + 1e-6
+    extra = ndimage.gaussian_filter(extra, 18) / w
+    D = np.where(ok, eu + extra, np.inf).astype(np.float32)
+    geos.append((L['ret'] + 0.47, D))
+FIN = 0.93
+def llegada(v):
+    return np.min([ts + D / v for ts, D in geos], axis=0)
+lo, hi = 50.0, 20000.0
+for _ in range(40):
+    v = (lo + hi) / 2
+    m = llegada(v)[oa1]; m = m[np.isfinite(m)]
+    if m.max() > FIN: lo = v
+    else: hi = v
+arr = llegada(hi); arr[~np.isfinite(arr)] = FIN; arr[~oa1] = FIN
+arr = ndimage.gaussian_filter(np.array(Image.fromarray(arr).resize((GW, GH), Image.BILINEAR)), 12)
+
 os.makedirs(destino, exist_ok=True)
 for f in os.listdir(destino): os.remove(os.path.join(destino, f))
-lleno = np.zeros((GH, GW), bool)
 for k in range(1, N + 1):
     p = f'{destino}/{k:02d}.png'
     if k == N:
@@ -95,13 +132,8 @@ for k in range(1, N + 1):
         continue
     t = k / N
     c = dibujar(t)
-    llegadas = [L for L in lineas if suave(L['ret'] + 0.30, L['ret'] + 0.55, t) > 0.95]
-    for L in llegadas:
-        x, y = L['T']
-        lleno |= oa & ((xx - x) ** 2 + (yy - y) ** 2 < (L['ancho'] * 0.5 + 10) ** 2)
-    if llegadas:
-        paso = 10 + 110 * suave(0.5, 0.88, t)
-        lleno = oa & (ndimage.distance_transform_edt(~lleno) < paso)
-    sig = 5 * (1 - suave(0.85, 0.99, t)) + 1
+    lleno = oa & (arr < t)
+    if t >= FIN + 0.01: lleno = oa
+    sig = 3 * (1 - suave(0.85, 0.97, t)) + 0.8
     guardar(ndimage.gaussian_filter((lleno | c).astype(np.float32), sig) > 0.5, p)
 print(N, 'cuadros,', len(lineas), 'líneas, color', '#%02x%02x%02x' % color)
