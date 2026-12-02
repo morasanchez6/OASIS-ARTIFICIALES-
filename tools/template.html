@@ -28,10 +28,14 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #pagina{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff;z-index:1}
 /* El plano de la plaza: queda debajo del OA y, al seguir bajando, sube y deja ver la página */
 #mapa{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff;z-index:2;will-change:transform}
-#mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .25s ease-out}
+#lienzo{position:absolute;inset:0;transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .25s ease-out}
+#lienzo img{position:absolute;max-width:none}
+#plano{inset:0;width:100%;height:100%;object-fit:contain}
+#render{opacity:0;transition:opacity .5s}
+#mapa.cerca #render{opacity:1}
 #mapa.activo{cursor:zoom-in}
 #mapa.cerca{cursor:zoom-out}
-#mapa.cerca img{transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .12s linear}
+#mapa.cerca #lienzo{transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .12s linear}
 /* Lupa: un círculo que agranda la zona del plano por donde pasás, con borde naranja */
 #lupa{position:absolute;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid #ea5c0f;
   background:#fff no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
@@ -90,7 +94,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
       <nav><ul id="menu"></ul></nav>
       <div id="columna"></div>
     </div>
-    <div id="mapa"><img src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><div id="lupa"></div><div id="pista"></div></div>
+    <div id="mapa"><div id="lienzo"><img id="plano" src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><img id="render" src="src/render.webp" alt="Render de la Plaza Australia" width="1870" height="841"></div><div id="lupa"></div><div id="pista"></div></div>
     <div id="hoja">
       <div id="marco" role="img" aria-label="Oasis Artificiales">
 __CUADROS__
@@ -145,7 +149,7 @@ var intro = document.getElementById('intro');
 var hoja = document.getElementById('hoja');
 var marco = document.getElementById('marco');
 var mapa = document.getElementById('mapa');
-var plano = mapa.querySelector('img'), lupa = document.getElementById('lupa'), pista = document.getElementById('pista');
+var plano = document.getElementById('plano'), render = document.getElementById('render'), lienzo = document.getElementById('lienzo'), lupa = document.getElementById('lupa'), pista = document.getElementById('pista');
 var escena = document.getElementById('escena');
 var pegado = document.getElementById('pegado');
 var columna = document.getElementById('columna');
@@ -262,7 +266,7 @@ function alScrollear() {
   escala = 1 + CRECER_AL_SUBIR * p * p;
   transformar(marco, 'scale(' + escala + ')');
   var q = Math.min(1, Math.max(0, (y - H) / H));            /* el plano sube y aparece la página */
-  planoActivo(p >= 0.98 && q <= 0.02);
+  planoActivo(p >= 0.9 && q <= 0.1);
   if (cerca && Math.abs(y - yCerca) > 30) alejar();
   transformar(mapa, 'translate(0,' + (-q * 101) + '%)');
   var pos = Math.max(0, Math.min(SECCIONES.length - 1, (y - 2 * H) / (H * SCROLL_POR_HOJA)));
@@ -273,7 +277,13 @@ function alSoltar() {
   clearTimeout(espera);
   espera = setTimeout(function () {
     var y = Math.max(0, -escena.getBoundingClientRect().top);
-    if (y <= H * 1.6 || abiertaIdx > -1) return;
+    if (abiertaIdx > -1) return;
+    if (y < H * 1.5) {             /* nunca queda a medias: o el OA, o el plano entero */
+      var top = escena.getBoundingClientRect().top + window.pageYOffset;
+      var meta = top + (y < H * 0.5 ? 0 : H);
+      if (Math.abs(meta - window.pageYOffset) > 2) window.scrollTo({top: meta, behavior: 'smooth'});
+      return;
+    }
     irA(Math.round(posActual));
   }, 160);
 }
@@ -286,12 +296,19 @@ function irA(i) {
 /* ===== Plano: lupa al pasar y acercar al hacer clic / tocar ===== */
 var rP = {x: 0, y: 0, w: 1, h: 1}, activoPlano = false, cerca = false, yCerca = 0;
 var conMouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-pista.textContent = conMouse ? 'Pasá el mouse para ver de cerca · clic para acercar' : 'Tocá el plano para acercarte';
+pista.textContent = conMouse ? 'Pasá el mouse para ver el render · clic para acercar' : 'Tocá el plano para acercarte';
+/* dónde cae el render dentro del plano (en píxeles del plano de 1456 × 813) */
+var RENDER_EN_PLANO = {x: 171, y: 161, w: 1051, h: 472};
+var rR = {x: 0, y: 0, w: 1, h: 1};
 function medirPlano() {
   var pr = 1456 / 813, w = W, h = W / pr;
   if (h > H) { h = H; w = H * pr; }
   rP = {x: (W - w) / 2, y: (H - h) / 2, w: w, h: h};
-  lupa.style.backgroundSize = (w * ZOOM_LUPA) + 'px ' + (h * ZOOM_LUPA) + 'px';
+  var k = w / 1456;
+  rR = {x: rP.x + RENDER_EN_PLANO.x * k, y: rP.y + RENDER_EN_PLANO.y * k, w: RENDER_EN_PLANO.w * k, h: RENDER_EN_PLANO.h * k};
+  render.style.left = rR.x + 'px'; render.style.top = rR.y + 'px';
+  render.style.width = rR.w + 'px'; render.style.height = rR.h + 'px';
+  lupa.style.backgroundSize = (rR.w * ZOOM_LUPA) + 'px ' + (rR.h * ZOOM_LUPA) + 'px, ' + (w * ZOOM_LUPA) + 'px ' + (h * ZOOM_LUPA) + 'px';
 }
 function planoActivo(si) {
   if (si === activoPlano) return;
@@ -301,24 +318,25 @@ function planoActivo(si) {
 }
 function dentro(x, y) { return x >= rP.x && x <= rP.x + rP.w && y >= rP.y && y <= rP.y + rP.h; }
 function moverLupa(x, y) {
-  if (!lupa.style.backgroundImage) lupa.style.backgroundImage = 'url("' + (plano.currentSrc || plano.src) + '")';
+  if (!lupa.style.backgroundImage) lupa.style.backgroundImage = 'url("' + (render.currentSrc || render.src) + '"), url("' + (plano.currentSrc || plano.src) + '")';
   lupa.style.left = x + 'px'; lupa.style.top = y + 'px';
-  lupa.style.backgroundPosition = (120 - (x - rP.x) * ZOOM_LUPA) + 'px ' + (120 - (y - rP.y) * ZOOM_LUPA) + 'px';
+  lupa.style.backgroundPosition = (120 - (x - rR.x) * ZOOM_LUPA) + 'px ' + (120 - (y - rR.y) * ZOOM_LUPA) + 'px, ' +
+    (120 - (x - rP.x) * ZOOM_LUPA) + 'px ' + (120 - (y - rP.y) * ZOOM_LUPA) + 'px';
 }
 function acercar(x, y) {
   cerca = true; yCerca = window.pageYOffset; lupa.className = '';
-  plano.style.transformOrigin = x + 'px ' + y + 'px';
-  transformar(plano, 'scale(' + ZOOM_CLIC + ')');
+  lienzo.style.transformOrigin = x + 'px ' + y + 'px';
+  transformar(lienzo, 'scale(' + ZOOM_CLIC + ')');
   mapa.classList.add('cerca');
 }
 function alejar() {
   cerca = false;
-  transformar(plano, 'scale(1)');
+  transformar(lienzo, 'scale(1)');
   mapa.classList.remove('cerca');
 }
 mapa.addEventListener('mousemove', function (e) {
   if (!activoPlano || !conMouse) return;
-  if (cerca) { plano.style.transformOrigin = e.clientX + 'px ' + e.clientY + 'px'; return; }   /* recorrer el plano acercado */
+  if (cerca) { lienzo.style.transformOrigin = e.clientX + 'px ' + e.clientY + 'px'; return; }   /* recorrer el plano acercado */
   if (dentro(e.clientX, e.clientY)) { moverLupa(e.clientX, e.clientY); lupa.className = 'ver'; }
   else lupa.className = '';
 });

@@ -10,6 +10,7 @@ s = out
 for i in range(1, 9):
     s = s.replace(f'src="src/intro-{i}.jpg"', 'src="data:image/jpeg;base64,' + base64.b64encode(open(f'src/intro-{i}.jpg', 'rb').read()).decode() + '"')
 s = s.replace('src="src/plano.webp"', 'src="data:image/webp;base64,' + base64.b64encode(open('src/plano.webp', 'rb').read()).decode() + '"')
+s = s.replace('src="src/render.webp"', 'src="data:image/webp;base64,' + base64.b64encode(open('src/render.webp', 'rb').read()).decode() + '"')
 for k in range(1, n + 1):
     s = s.replace(f'src="src/oa/{k:02d}.png"', 'src="data:image/png;base64,' + base64.b64encode(open(f'src/oa/{k:02d}.png', 'rb').read()).decode() + '"')
 open('oasis-artificiales.html', 'w').write(s)
