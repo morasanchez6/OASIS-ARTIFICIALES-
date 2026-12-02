@@ -28,7 +28,16 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #pagina{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff;z-index:1}
 /* El plano de la plaza: queda debajo del OA y, al seguir bajando, sube y deja ver la página */
 #mapa{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff;z-index:2;will-change:transform}
-#mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+#mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .25s ease-out}
+#mapa.activo{cursor:zoom-in}
+#mapa.cerca{cursor:zoom-out}
+#mapa.cerca img{transition:transform .6s cubic-bezier(.4,0,.2,1),transform-origin .12s linear}
+/* Lupa: un círculo que agranda la zona del plano por donde pasás, con borde naranja */
+#lupa{position:absolute;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid #ea5c0f;
+  background:#fff no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+#lupa.ver{opacity:1;transform:scale(1)}
+#pista{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris);pointer-events:none;transition:opacity .3s}
+#mapa.cerca #pista{opacity:0}
 .barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
   padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
 .barra span{flex:1}
@@ -81,7 +90,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
       <nav><ul id="menu"></ul></nav>
       <div id="columna"></div>
     </div>
-    <div id="mapa"><img src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"></div>
+    <div id="mapa"><img src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><div id="lupa"></div><div id="pista"></div></div>
     <div id="hoja">
       <div id="marco" role="img" aria-label="Oasis Artificiales">
 __CUADROS__
@@ -114,6 +123,8 @@ var TIEMPOS = {
   formar:         5000,  // tiempo en que el calado crece desde adentro hasta formar el OA
   esperaMaxCarga: 8000   // si la carga tarda más, arranca igual
 };
+var ZOOM_LUPA = 2.5;      // cuánto agranda la lupa del plano
+var ZOOM_CLIC = 2.5;      // cuánto se acerca el plano al hacer clic / tocar
 var CRECER_AL_SUBIR = 1.4; // cuánto más se agranda el OA mientras la hoja sube (0 = nada)
 var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasar de una hoja a la siguiente
 
@@ -134,6 +145,7 @@ var intro = document.getElementById('intro');
 var hoja = document.getElementById('hoja');
 var marco = document.getElementById('marco');
 var mapa = document.getElementById('mapa');
+var plano = mapa.querySelector('img'), lupa = document.getElementById('lupa'), pista = document.getElementById('pista');
 var escena = document.getElementById('escena');
 var pegado = document.getElementById('pegado');
 var columna = document.getElementById('columna');
@@ -211,6 +223,7 @@ function medir() {
   }
   altoLamina = anchoLamina * 0.5;
   laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
+  medirPlano();
   transformar(marco, 'scale(' + escala + ')');
   alScrollear();
 }
@@ -249,6 +262,8 @@ function alScrollear() {
   escala = 1 + CRECER_AL_SUBIR * p * p;
   transformar(marco, 'scale(' + escala + ')');
   var q = Math.min(1, Math.max(0, (y - H) / H));            /* el plano sube y aparece la página */
+  planoActivo(p >= 0.98 && q <= 0.02);
+  if (cerca && Math.abs(y - yCerca) > 30) alejar();
   transformar(mapa, 'translate(0,' + (-q * 101) + '%)');
   var pos = Math.max(0, Math.min(SECCIONES.length - 1, (y - 2 * H) / (H * SCROLL_POR_HOJA)));
   colocar(pos);
@@ -267,6 +282,52 @@ function irA(i) {
   var destino = top + 2 * H + i * H * SCROLL_POR_HOJA;
   if (Math.abs(destino - window.pageYOffset) > 2) window.scrollTo({top: destino, behavior: 'smooth'});
 }
+
+/* ===== Plano: lupa al pasar y acercar al hacer clic / tocar ===== */
+var rP = {x: 0, y: 0, w: 1, h: 1}, activoPlano = false, cerca = false, yCerca = 0;
+var conMouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+pista.textContent = conMouse ? 'Pasá el mouse para ver de cerca · clic para acercar' : 'Tocá el plano para acercarte';
+function medirPlano() {
+  var pr = 1456 / 813, w = W, h = W / pr;
+  if (h > H) { h = H; w = H * pr; }
+  rP = {x: (W - w) / 2, y: (H - h) / 2, w: w, h: h};
+  lupa.style.backgroundSize = (w * ZOOM_LUPA) + 'px ' + (h * ZOOM_LUPA) + 'px';
+}
+function planoActivo(si) {
+  if (si === activoPlano) return;
+  activoPlano = si;
+  mapa.classList.toggle('activo', si);
+  if (!si) { lupa.className = ''; if (cerca) alejar(); }
+}
+function dentro(x, y) { return x >= rP.x && x <= rP.x + rP.w && y >= rP.y && y <= rP.y + rP.h; }
+function moverLupa(x, y) {
+  if (!lupa.style.backgroundImage) lupa.style.backgroundImage = 'url("' + (plano.currentSrc || plano.src) + '")';
+  lupa.style.left = x + 'px'; lupa.style.top = y + 'px';
+  lupa.style.backgroundPosition = (120 - (x - rP.x) * ZOOM_LUPA) + 'px ' + (120 - (y - rP.y) * ZOOM_LUPA) + 'px';
+}
+function acercar(x, y) {
+  cerca = true; yCerca = window.pageYOffset; lupa.className = '';
+  plano.style.transformOrigin = x + 'px ' + y + 'px';
+  transformar(plano, 'scale(' + ZOOM_CLIC + ')');
+  mapa.classList.add('cerca');
+}
+function alejar() {
+  cerca = false;
+  transformar(plano, 'scale(1)');
+  mapa.classList.remove('cerca');
+}
+mapa.addEventListener('mousemove', function (e) {
+  if (!activoPlano || !conMouse) return;
+  if (cerca) { plano.style.transformOrigin = e.clientX + 'px ' + e.clientY + 'px'; return; }   /* recorrer el plano acercado */
+  if (dentro(e.clientX, e.clientY)) { moverLupa(e.clientX, e.clientY); lupa.className = 'ver'; }
+  else lupa.className = '';
+});
+mapa.addEventListener('mouseleave', function () { lupa.className = ''; });
+mapa.addEventListener('click', function (e) {
+  if (!activoPlano) return;
+  if (cerca) alejar();
+  else if (dentro(e.clientX, e.clientY)) acercar(e.clientX, e.clientY);
+});
 
 /* Abrir una sección (simulación) */
 var abiertaIdx = -1;
