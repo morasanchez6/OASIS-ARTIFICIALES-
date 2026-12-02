@@ -12,7 +12,7 @@
    PICTURE las ilustraciones, el calado OA y la columna de hojas de color
    COLOUR blanco papel, tinta negra; naranja #ea5c0f del calado; lila, lima, naranja, oliva y bordó de las secciones
    TYPE Inter Tight en mayúsculas, fina para el menú y semibold para la barra
-   LAYOUT barra de tres textos arriba, menú a la izquierda, columna de hojas al centro; en celular el menú pasa abajo */
+   LAYOUT barra de tres textos arriba y una columna de hojas grandes al centro, cada una con su rótulo arriba */
 :root{color-scheme:light;--tinta:#111;--gris:#a3a3a3}
 *{box-sizing:border-box}
 html{overscroll-behavior-y:none;background:#fff}
@@ -47,16 +47,10 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .barra span{flex:1}
 .barra span:nth-child(2){text-align:center}
 .barra span:nth-child(3){text-align:right}
-#menu{position:absolute;left:max(24px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;z-index:3}
-#menu button{display:block;white-space:nowrap;border:0;background:none;padding:2px 0;margin:0;font:inherit;font-size:11px;font-weight:300;line-height:1.35;color:var(--gris);text-transform:uppercase;cursor:pointer;text-align:left;transition:color .3s,font-size .3s}
-#menu button:hover{color:var(--tinta)}
-#menu button.activo{color:var(--tinta);font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.15;padding:4px 0}
 #columna{position:absolute;inset:0;z-index:1}
 .lamina{position:absolute;left:0;top:0;border:0;padding:0;margin:0;cursor:pointer;transform-origin:50% 50%;will-change:transform}
 .lamina:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
-.rotulo{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--tinta);white-space:nowrap;overflow:hidden;border-top:1px solid rgba(17,17,17,.28);padding-top:5px;z-index:2;pointer-events:none}
-/* El nombre de la hoja del centro, enorme y detrás de ella (asoma a los costados) */
-#titulo{position:absolute;left:0;top:0;font-size:120px;font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap;color:var(--tinta);z-index:0;pointer-events:none;will-change:opacity}
+.rotulo{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--tinta);white-space:nowrap;overflow:hidden;border-top:1px solid rgba(17,17,17,.28);padding-top:5px;z-index:2;pointer-events:none}
 
 /* La hoja calada: el marco tiene el OA y una sombra enorme que pinta el resto de la hoja */
 #hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:4}
@@ -83,9 +77,6 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 
 @media (max-width:720px){
   .barra{font-size:10px;padding-top:14px}
-  #menu{top:auto;left:0;right:0;bottom:0;transform:none;background:#fff;padding:14px max(24px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-bottom,0px))}
-  #menu button{display:none}
-  #menu button.activo{display:block;font-size:18px}
 }
 </style>
 
@@ -93,8 +84,6 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   <div id="pegado">
     <div id="pagina">
       <header class="barra"><span>Oasis Artificiales</span><span>2026</span><span>Plaza Australia</span></header>
-      <nav><ul id="menu"></ul></nav>
-      <div id="titulo" aria-hidden="true"></div>
       <div id="columna"></div>
     </div>
     <div id="mapa"><div id="lienzo"><img id="plano" src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><img id="render" src="src/render.webp" alt="Render de la Plaza Australia" width="1870" height="841"></div><div id="lupa"></div><div id="pista"></div></div>
@@ -307,8 +296,6 @@ var plano = document.getElementById('plano'), render = document.getElementById('
 var escena = document.getElementById('escena');
 var pegado = document.getElementById('pegado');
 var columna = document.getElementById('columna');
-var menu = document.getElementById('menu');
-var titulo = document.getElementById('titulo');
 var abierta = document.getElementById('abierta');
 var bloqueado = true;
 var escala = 1;
@@ -317,7 +304,7 @@ var H = window.innerHeight, W = window.innerWidth;
 function dormir(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function transformar(el, t) { el.style.webkitTransform = t; el.style.transform = t; }
 
-/* Hojas de color y menú */
+/* Hojas de color con su rótulo arriba */
 var laminas = SECCIONES.map(function (s, i) {
   var b = document.createElement('button');
   b.className = 'lamina'; b.type = 'button';
@@ -331,27 +318,11 @@ var laminas = SECCIONES.map(function (s, i) {
   var a2 = document.createElement('span'); a2.textContent = '(' + (i + 1) + ')';
   n.appendChild(a1); n.appendChild(a2);
   columna.appendChild(n);
-  var li = document.createElement('li');
-  var m = document.createElement('button');
-  m.type = 'button'; m.textContent = s.nombre;
-  m.addEventListener('click', function () { irA(i); });
-  li.appendChild(m); menu.appendChild(li);
-  return {el: b, num: n, menu: m};
+  return {el: b, num: n};
 });
 
 /* Medidas en píxeles */
 var anchoLamina = 0, altoLamina = 0, centroX = 0, centroY = 0;
-/* ancho del nombre más largo del menú cuando está resaltado */
-function anchoMenuActivo() {
-  var prueba = document.createElement('button');
-  prueba.className = 'activo';
-  prueba.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto';
-  menu.appendChild(prueba);
-  var max = 0;
-  SECCIONES.forEach(function (s) { prueba.textContent = s.nombre; max = Math.max(max, prueba.getBoundingClientRect().width); });
-  menu.removeChild(prueba);
-  return max;
-}
 function medir() {
   W = window.innerWidth; H = window.innerHeight;
   escena.style.height = (H * 3 + (SECCIONES.length - 1) * H * SCROLL_POR_HOJA) + 'px';
@@ -361,52 +332,21 @@ function medir() {
   marco.style.marginLeft = (-anchoMarco / 2) + 'px'; marco.style.marginTop = (-altoMarco / 2) + 'px';
   var anchoHoja = Math.min(W * 2.5, H * PROPORCION);
   hojas.forEach(function (h) { h.style.width = anchoHoja + 'px'; h.style.height = (anchoHoja / PROPORCION) + 'px'; });
-  /* La hoja grande nunca toca el menú ni la barra: se mide el espacio libre */
-  var SEP = 32, LUGAR_NUMERO = 44;
+  /* Hojas bien grandes, centradas, entre la barra de arriba y el borde de abajo */
   var barraAbajo = document.querySelector('.barra').getBoundingClientRect().bottom;
-  if (W <= 720) {
-    var menuArriba = menu.getBoundingClientRect().top;
-    centroX = W / 2;
-    centroY = (barraAbajo + menuArriba) / 2;
-    anchoLamina = Math.min(W - 2 * LUGAR_NUMERO, (menuArriba - barraAbajo - 2 * SEP) * 2);
-  } else {
-    var menuDerecha = menu.getBoundingClientRect().left + anchoMenuActivo();
-    var libreCentrado = W - 2 * (menuDerecha + SEP);
-    var ideal = Math.min(W * 0.42, 720, (H - 2 * barraAbajo) * 0.84);
-    if (libreCentrado >= ideal) {
-      centroX = W / 2; anchoLamina = ideal;
-    } else {
-      /* no entra centrada: se corre a la derecha del menú */
-      var izq = menuDerecha + SEP, der = W - LUGAR_NUMERO;
-      anchoLamina = Math.min(ideal, der - izq);
-      centroX = izq + anchoLamina / 2 + Math.max(0, (der - izq - anchoLamina) / 2);
-    }
-    centroY = H / 2;
-  }
+  var margen = W <= 720 ? 16 : 48;
+  centroX = W / 2;
+  centroY = barraAbajo + (H - barraAbajo) / 2 + 10;
+  anchoLamina = Math.min(W - 2 * margen, (H - barraAbajo) * 0.66 * 2);
   altoLamina = anchoLamina * 0.5;
-  if (W <= 720) libreTitulo = W - 32;
-  else libreTitulo = 2 * Math.min(centroX - (menu.getBoundingClientRect().left + anchoMenuActivo()) - SEP, W - centroX - 24);
-  if (activa > -1) ponerTitulo(activa);
   laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
   medirPlano();
   transformar(marco, 'scale(' + escala + ')');
   alScrollear();
 }
 
-/* Título grande: entra justo en el ancho libre (sin tocar el menú) */
-var libreTitulo = 0;
-function ponerTitulo(i) {
-  titulo.textContent = SECCIONES[i].nombre;
-  titulo.style.fontSize = '120px';
-  var w = titulo.offsetWidth || 1;
-  var fs = Math.min(W <= 720 ? 64 : 150, 120 * libreTitulo / w);
-  titulo.style.fontSize = fs + 'px';
-  w = titulo.offsetWidth;
-  transformar(titulo, 'translate(' + (centroX - w / 2) + 'px,' + (centroY - fs * 0.55) + 'px)');
-}
-
 /* Coloca la columna según la posición (0 = primera hoja en el centro) */
-var posActual = 0, activa = -1;
+var posActual = 0;
 function tamano(d) { return Math.max(0.3, 1 - 0.35 * Math.abs(d)); }
 function colocar(pos) {
   posActual = pos;
@@ -424,15 +364,6 @@ function colocar(pos) {
     l.num.style.width = (anchoLamina * s) + 'px';
     transformar(l.num, 'translate(' + (centroX - anchoLamina * s / 2) + 'px,' + (y[i] - h[i] / 2 - 22) + 'px)');
   });
-  var a = Math.round(pos);
-  if (a !== activa) {
-    if (activa > -1) laminas[activa].menu.className = '';
-    laminas[a].menu.className = 'activo';
-    activa = a;
-    ponerTitulo(a);
-  }
-  /* el título se apaga entre una hoja y otra y vuelve cuando la hoja llega al centro */
-  titulo.style.opacity = Math.max(0, 1 - Math.abs(pos - a) * 2.6);
 }
 
 /* Scroll: primero sube la hoja calada, después sube el plano y al final pasan las hojas de color */
