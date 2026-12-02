@@ -4,44 +4,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oasis Artificiales</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: tesis de diseño, hushed y botánica
-   IDEA un cuaderno de hojas que se pasan; la última es una hoja verde calada con OA que se levanta
-   PICTURE las ilustraciones de la autora y el calado OA
-   COLOUR blanco papel, naranja #ea5c0f; colores propios de cada ilustración
-   TYPE sin texto durante la intro
-   LAYOUT pantalla completa y centrada; las medidas se calculan en píxeles desde el script */
-:root{color-scheme:light}
+   IDEA un cuaderno de hojas: se pasan, se levanta la hoja calada y quedan las hojas de color, una por sección
+   PICTURE las ilustraciones, el calado OA y la columna de hojas de color
+   COLOUR blanco papel, tinta negra; naranja #ea5c0f del calado; lila, lima, naranja, oliva y bordó de las secciones
+   TYPE Inter Tight en mayúsculas, fina para el menú y semibold para la barra
+   LAYOUT barra de tres textos arriba, menú a la izquierda, columna de hojas al centro; en celular el menú pasa abajo */
+:root{color-scheme:light;--tinta:#111;--gris:#a3a3a3}
 *{box-sizing:border-box}
 html{overscroll-behavior-y:none;background:#fff}
 html.bloqueado,html.bloqueado body{overflow:hidden;touch-action:none}
-body{margin:0;background:#fff;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"Inter Tight",Helvetica,Arial,sans-serif}
 
-/* Tramo de scroll en el que se levanta la hoja verde (alturas puestas por el script) */
-#levantar{position:relative;height:200vh}
+/* Escenario: un solo tramo de scroll. Primero se levanta la hoja naranja, después pasan las hojas de color */
+#escena{position:relative;height:300vh}
 #pegado{position:-webkit-sticky;position:sticky;top:0;height:100vh;overflow:hidden}
-/* Página blanca de abajo: acá va el contenido que se ve a través del OA */
-#debajo{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff}
-/* La hoja verde calada: el marco tiene el OA y una sombra verde enorme que pinta el resto de la hoja */
-#hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
+
+/* La página blanca con las hojas de color (se ve también a través del OA) */
+#pagina{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff}
+.barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
+.barra span{flex:1}
+.barra span:nth-child(2){text-align:center}
+.barra span:nth-child(3){text-align:right}
+#menu{position:absolute;left:max(24px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;z-index:3}
+#menu button{display:block;border:0;background:none;padding:2px 0;margin:0;font:inherit;font-size:11px;font-weight:300;line-height:1.35;color:var(--gris);text-transform:uppercase;cursor:pointer;text-align:left;transition:color .3s,font-size .3s}
+#menu button:hover{color:var(--tinta)}
+#menu button.activo{color:var(--tinta);font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.15;padding:4px 0}
+#columna{position:absolute;inset:0;z-index:1}
+.lamina{position:absolute;left:0;top:0;border:0;padding:0;margin:0;cursor:pointer;transform-origin:50% 50%;will-change:transform}
+.lamina:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+.numero{position:absolute;left:0;top:0;font-size:10px;font-weight:400;color:var(--tinta);white-space:nowrap;z-index:2}
+
+/* La hoja calada: el marco tiene el OA y una sombra enorme que pinta el resto de la hoja */
+#hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:4}
 #marco{position:absolute;left:50%;top:50%;width:1600px;height:770px;background:#ea5c0f;box-shadow:0 0 0 6000px #ea5c0f}
 #marco img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;visibility:hidden}
 #marco img.ver{visibility:visible}
-main{position:relative;background:#fff}
+
+/* Sección abierta (simulación) */
+#abierta{position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1)}
+#abierta .dentro{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
+#abierta.lista .dentro{opacity:1;transition-delay:.15s}
+#abierta .num{font-size:13px;font-weight:400;margin-bottom:12px}
+#abierta h2{margin:0;font-size:clamp(40px,8vw,120px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
+#abierta p{margin:20px 0 0;font-size:15px;font-weight:300;max-width:40ch}
+#cerrar{position:absolute;z-index:2;top:18px;right:max(24px,env(safe-area-inset-right,0px));border:0;background:none;font:inherit;font-size:11px;font-weight:600;text-transform:uppercase;color:inherit;cursor:pointer;padding:8px 0}
 
 /* Hojas blancas de la intro */
-#intro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:2;background:#fff;-webkit-transition:opacity .45s ease-in-out;transition:opacity .45s ease-in-out}
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:7;background:#fff;transition:opacity .45s ease-in-out}
 #intro.fuera{opacity:0}
-.hoja{position:absolute;left:50%;top:50%;max-width:none;opacity:0;
-  -webkit-transform:translate(-50%,-47.5%);transform:translate(-50%,-47.5%);
-  -webkit-transition-property:opacity,-webkit-transform;transition-property:opacity,transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}
-.hoja.entra{opacity:1;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
-.hoja.sale{opacity:0;-webkit-transform:translate(-50%,-52.5%);transform:translate(-50%,-52.5%)}
+.hoja{position:absolute;left:50%;top:50%;max-width:none;opacity:0;transform:translate(-50%,-47.5%);
+  transition-property:opacity,transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.hoja.entra{opacity:1;transform:translate(-50%,-50%)}
+.hoja.sale{opacity:0;transform:translate(-50%,-52.5%)}
+
+@media (max-width:720px){
+  .barra{font-size:10px;padding-top:14px}
+  #menu{top:auto;left:0;right:0;bottom:0;transform:none;background:#fff;padding:14px max(24px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-bottom,0px))}
+  #menu button{display:none}
+  #menu button.activo{display:block;font-size:18px}
+}
 </style>
 
-<section id="levantar">
+<section id="escena">
   <div id="pegado">
-    <div id="debajo"></div>
+    <div id="pagina">
+      <header class="barra"><span>Oasis Artificiales</span><span>2026</span><span>Plaza Australia</span></header>
+      <nav><ul id="menu"></ul></nav>
+      <div id="columna"></div>
+    </div>
     <div id="hoja">
       <div id="marco" role="img" aria-label="Oasis Artificiales">
 __CUADROS__
@@ -49,7 +84,15 @@ __CUADROS__
     </div>
   </div>
 </section>
-<main></main>
+
+<div id="abierta" role="dialog" aria-modal="true" aria-labelledby="abierta-titulo">
+  <button id="cerrar" type="button">Cerrar ✕</button>
+  <div class="dentro">
+    <div class="num" id="abierta-num"></div>
+    <h2 id="abierta-titulo"></h2>
+    <p>Sección en preparación. Acá va a ir el contenido.</p>
+  </div>
+</div>
 
 <div id="intro" aria-hidden="true">
 __HOJAS__
@@ -62,58 +105,183 @@ var TIEMPOS = {
   espera:          200,  // pausa en blanco antes de la primera ilustración
   hojaTransicion:  300,  // paso de una ilustración a la siguiente
   hojaVisible:     350,  // cuánto queda quieta cada ilustración
-  aVerde:          450,  // fundido de la última ilustración a la hoja verde
+  aVerde:          450,  // fundido de la última ilustración a la hoja calada
   formar:         2200,  // tiempo en que el calado crece desde adentro hasta formar el OA
   esperaMaxCarga: 8000   // si la carga tarda más, arranca igual
 };
 var CRECER_AL_SUBIR = 1.4; // cuánto más se agranda el OA mientras la hoja sube (0 = nada)
-var PROPORCION = 2000 / 963;
+var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasar de una hoja a la siguiente
 
+/* ===== Secciones: nombre y color de cada hoja ===== */
+var SECCIONES = [
+  {nombre: 'Un lugar de paso',         color: '#b4abe7', texto: '#111'},
+  {nombre: 'Identidad y entrega',      color: '#d7dc34', texto: '#111'},
+  {nombre: 'Pasar, quedarse, mirar',   color: '#ff5a00', texto: '#fff'},
+  {nombre: 'Del jacarandá al sistema', color: '#686b21', texto: '#fff'},
+  {nombre: 'Bitácora digital',         color: '#54383d', texto: '#fff'}
+];
+
+var PROPORCION = 2000 / 963;
 var root = document.documentElement;
 var hojas = [].slice.call(document.querySelectorAll('.hoja'));
 var cuadros = [].slice.call(document.querySelectorAll('#marco img'));
 var intro = document.getElementById('intro');
 var hoja = document.getElementById('hoja');
 var marco = document.getElementById('marco');
-var tramo = document.getElementById('levantar');
+var escena = document.getElementById('escena');
 var pegado = document.getElementById('pegado');
+var columna = document.getElementById('columna');
+var menu = document.getElementById('menu');
+var abierta = document.getElementById('abierta');
 var bloqueado = true;
 var escala = 1;
+var H = window.innerHeight, W = window.innerWidth;
 
 function dormir(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function transformar(el, t) { el.style.webkitTransform = t; el.style.transform = t; }
 
-/* Medidas en píxeles: no dependen de unidades CSS nuevas */
-var anchoMarco = 0;
+/* Hojas de color y menú */
+var laminas = SECCIONES.map(function (s, i) {
+  var b = document.createElement('button');
+  b.className = 'lamina'; b.type = 'button';
+  b.style.background = s.color;
+  b.setAttribute('aria-label', 'Abrir ' + s.nombre);
+  b.addEventListener('click', function () { abrir(i); });
+  columna.appendChild(b);
+  var n = document.createElement('span');
+  n.className = 'numero'; n.textContent = '(' + (i + 1) + ')';
+  columna.appendChild(n);
+  var li = document.createElement('li');
+  var m = document.createElement('button');
+  m.type = 'button'; m.textContent = s.nombre;
+  m.addEventListener('click', function () { irA(i); });
+  li.appendChild(m); menu.appendChild(li);
+  return {el: b, num: n, menu: m};
+});
+
+/* Medidas en píxeles */
+var anchoLamina = 0, altoLamina = 0;
 function medir() {
-  var W = window.innerWidth, H = window.innerHeight;
-  tramo.style.height = (H * 2) + 'px';
+  W = window.innerWidth; H = window.innerHeight;
+  escena.style.height = (H * 2 + (SECCIONES.length - 1) * H * SCROLL_POR_HOJA) + 'px';
   pegado.style.height = H + 'px';
-  anchoMarco = Math.min(W * 1.6, H * PROPORCION);
-  var alto = anchoMarco / PROPORCION;
-  marco.style.width = anchoMarco + 'px';
-  marco.style.height = alto + 'px';
-  marco.style.marginLeft = (-anchoMarco / 2) + 'px';
-  marco.style.marginTop = (-alto / 2) + 'px';
+  var anchoMarco = Math.min(W * 1.6, H * PROPORCION), altoMarco = anchoMarco / PROPORCION;
+  marco.style.width = anchoMarco + 'px'; marco.style.height = altoMarco + 'px';
+  marco.style.marginLeft = (-anchoMarco / 2) + 'px'; marco.style.marginTop = (-altoMarco / 2) + 'px';
   var anchoHoja = Math.min(W * 2.5, H * PROPORCION);
   hojas.forEach(function (h) { h.style.width = anchoHoja + 'px'; h.style.height = (anchoHoja / PROPORCION) + 'px'; });
-  ponerEscala(escala);
+  anchoLamina = W <= 720 ? W * 0.8 : Math.min(W * 0.42, 720, H * 0.42 * 2);
+  altoLamina = anchoLamina * 0.5;
+  laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
+  transformar(marco, 'scale(' + escala + ')');
+  alScrollear();
 }
-function ponerEscala(s) { escala = s; transformar(marco, 'scale(' + s + ')'); }
-medir();
-window.addEventListener('resize', medir);
-window.addEventListener('load', function () { if (bloqueado) window.scrollTo(0, 0); });
 
+/* Coloca la columna según la posición (0 = primera hoja en el centro) */
+var posActual = 0, activa = -1;
+function tamano(d) { return Math.max(0.3, 1 - 0.35 * Math.abs(d)); }
+function colocar(pos) {
+  posActual = pos;
+  var n = SECCIONES.length, GAP = 12;
+  var h = laminas.map(function (l, i) { return altoLamina * tamano(i - pos); });
+  var c = Math.round(pos), y = new Array(n);
+  var vecino = pos >= c ? Math.min(n - 1, c + 1) : Math.max(0, c - 1);
+  var paso = h[c] / 2 + h[vecino] / 2 + GAP;
+  y[c] = H / 2 + (c - pos) * paso;
+  for (var i = c + 1; i < n; i++) y[i] = y[i - 1] + h[i - 1] / 2 + GAP + h[i] / 2;
+  for (i = c - 1; i >= 0; i--) y[i] = y[i + 1] - h[i + 1] / 2 - GAP - h[i] / 2;
+  laminas.forEach(function (l, i) {
+    var s = tamano(i - pos);
+    transformar(l.el, 'translate(' + (W / 2 - anchoLamina / 2) + 'px,' + (y[i] - altoLamina / 2) + 'px) scale(' + s + ')');
+    transformar(l.num, 'translate(' + (W / 2 + anchoLamina * s / 2 + 10) + 'px,' + (y[i] + h[i] / 2 - 12) + 'px)');
+  });
+  var a = Math.round(pos);
+  if (a !== activa) {
+    if (activa > -1) laminas[activa].menu.className = '';
+    laminas[a].menu.className = 'activo';
+    activa = a;
+  }
+}
+
+/* Scroll: primero sube la hoja calada, después pasan las hojas de color */
+function alScrollear() {
+  var y = Math.max(0, -escena.getBoundingClientRect().top);
+  var p = Math.min(1, y / H);
+  transformar(hoja, 'translate(0,' + (-p * 101) + '%)');
+  escala = 1 + CRECER_AL_SUBIR * p * p;
+  transformar(marco, 'scale(' + escala + ')');
+  var pos = Math.max(0, Math.min(SECCIONES.length - 1, (y - H) / (H * SCROLL_POR_HOJA)));
+  colocar(pos);
+}
+var espera = null;
+function alSoltar() {
+  clearTimeout(espera);
+  espera = setTimeout(function () {
+    var y = Math.max(0, -escena.getBoundingClientRect().top);
+    if (y <= H * 0.5 || abiertaIdx > -1) return;
+    irA(Math.round(posActual));
+  }, 160);
+}
+function irA(i) {
+  var top = escena.getBoundingClientRect().top + window.pageYOffset;
+  var destino = top + H + i * H * SCROLL_POR_HOJA;
+  if (Math.abs(destino - window.pageYOffset) > 2) window.scrollTo({top: destino, behavior: 'smooth'});
+}
+
+/* Abrir una sección (simulación) */
+var abiertaIdx = -1;
+function rectDe(el) { var r = el.getBoundingClientRect(); return {top: r.top, left: r.left, width: r.width, height: r.height}; }
+function ponerRect(r) { abierta.style.top = r.top + 'px'; abierta.style.left = r.left + 'px'; abierta.style.width = r.width + 'px'; abierta.style.height = r.height + 'px'; }
+function abrir(i) {
+  if (abiertaIdx > -1) return;
+  /* si se toca una hoja que no está al centro, primero se centra al instante */
+  if (i !== Math.round(posActual)) {
+    var top = escena.getBoundingClientRect().top + window.pageYOffset;
+    window.scrollTo(0, top + H + i * H * SCROLL_POR_HOJA);
+    alScrollear();
+  }
+  abiertaIdx = i;
+  var s = SECCIONES[i];
+  abierta.style.background = s.color; abierta.style.color = s.texto;
+  document.getElementById('abierta-num').textContent = '(' + (i + 1) + ')';
+  document.getElementById('abierta-titulo').textContent = s.nombre;
+  abierta.style.transition = 'none';
+  ponerRect(rectDe(laminas[i].el));
+  abierta.style.display = 'block';
+  abierta.offsetWidth;
+  abierta.style.transition = '';
+  ponerRect({top: 0, left: 0, width: W, height: H});
+  root.className += ' bloqueado';
+  setTimeout(function () { abierta.className = 'lista'; document.getElementById('cerrar').focus(); }, 450);
+}
+function cerrar() {
+  if (abiertaIdx < 0) return;
+  var i = abiertaIdx;
+  abierta.className = '';
+  ponerRect(rectDe(laminas[i].el));
+  setTimeout(function () {
+    abierta.style.display = 'none';
+    root.className = root.className.replace(' bloqueado', '');
+    abiertaIdx = -1;
+  }, 620);
+}
+document.getElementById('cerrar').addEventListener('click', cerrar);
+window.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+
+/* ===== Intro ===== */
 root.className += ' bloqueado';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
-function frenar(e) { if (bloqueado) e.preventDefault(); }
+function frenar(e) { if (bloqueado || abiertaIdx > -1) e.preventDefault(); }
 window.addEventListener('wheel', frenar, {passive: false});
 window.addEventListener('touchmove', frenar, {passive: false});
 window.addEventListener('keydown', function (e) {
   if (bloqueado && [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
 });
-hojas.forEach(function (h) { h.style.transitionDuration = TIEMPOS.hojaTransicion + 'ms'; h.style.webkitTransitionDuration = TIEMPOS.hojaTransicion + 'ms'; });
+hojas.forEach(function (h) { h.style.transitionDuration = TIEMPOS.hojaTransicion + 'ms'; });
+medir();
+window.addEventListener('resize', medir);
+window.addEventListener('load', function () { if (bloqueado) window.scrollTo(0, 0); });
 
 function precargar() {
   var imgs = [].slice.call(document.images);
@@ -122,8 +290,6 @@ function precargar() {
   }));
   return Promise.race([todas, dormir(TIEMPOS.esperaMaxCarga)]);
 }
-
-/* Muestra un cuadro de la animación del OA */
 var actual = -1;
 function mostrarCuadro(i) {
   if (i === actual) return;
@@ -143,38 +309,24 @@ function formarOA() {
       mostrarCuadro(Math.min(cuadros.length - 1, Math.floor(t * cuadros.length)));
       if (t >= 1) { listo = true; r(); }
     }
-    /* cuadro a cuadro con la pantalla; el temporizador es un respaldo por si el visor frena la animación */
     (function cuadroPantalla() { paso(); if (!listo && window.requestAnimationFrame) requestAnimationFrame(cuadroPantalla); })();
     (function respaldo() { paso(); if (!listo) setTimeout(respaldo, 33); })();
   });
 }
-
-/* Scroll: la hoja verde sube y el OA se sigue agrandando */
-function alScrollear() {
-  var H = window.innerHeight;
-  var p = Math.min(1, Math.max(0, -tramo.getBoundingClientRect().top / H));
-  transformar(hoja, 'translate(0,' + (-p * 101) + '%)');
-  ponerEscala(1 + CRECER_AL_SUBIR * p * p);
-}
-
-/* Antes de mostrar la hoja verde: volver arriba y re-medir, por si el visor movió el scroll o cambió el tamaño */
 function aLaHoja() {
-  window.scrollTo(0, 0);
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
+  window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
   medir();
-  transformar(hoja, 'translate(0,0)');
 }
-
+var terminado = false;
 function terminar() {
+  if (terminado) return; terminado = true;
   intro.style.display = 'none';
   aLaHoja();
   mostrarCuadro(cuadros.length - 1);
   bloqueado = false;
   root.className = root.className.replace(' bloqueado', '');
-  window.addEventListener('scroll', alScrollear, {passive: true});
+  window.addEventListener('scroll', function () { alScrollear(); alSoltar(); }, {passive: true});
 }
-
 function secuencia() {
   precargar()
     .then(function () { return dormir(TIEMPOS.espera); })
@@ -194,8 +346,6 @@ function secuencia() {
     .then(terminar)
     .catch(terminar);
 }
-
-/* Arranca recién cuando la página está a la vista */
 function arrancar() {
   if (document.visibilityState !== 'hidden') { secuencia(); return; }
   document.addEventListener('visibilitychange', function alVer() {

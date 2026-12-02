@@ -1,0 +1,15 @@
+# Arma index.html (con imágenes aparte) y oasis-artificiales.html (todo en un archivo)
+import base64, os
+t = open('tools/template.html').read()
+n = len([f for f in os.listdir('src/oa') if f.endswith('.png')])
+cuadros = '\n'.join(f'        <img src="src/oa/{k:02d}.png" alt="" width="1600" height="770">' for k in range(1, n + 1))
+hojas = '\n'.join(f'  <img class="hoja" src="src/intro-{i}.jpg" alt="" width="2000" height="963">' for i in range(1, 9))
+out = t.replace('__CUADROS__', cuadros).replace('__HOJAS__', hojas)
+open('index.html', 'w').write(out)
+s = out
+for i in range(1, 9):
+    s = s.replace(f'src="src/intro-{i}.jpg"', 'src="data:image/jpeg;base64,' + base64.b64encode(open(f'src/intro-{i}.jpg', 'rb').read()).decode() + '"')
+for k in range(1, n + 1):
+    s = s.replace(f'src="src/oa/{k:02d}.png"', 'src="data:image/png;base64,' + base64.b64encode(open(f'src/oa/{k:02d}.png', 'rb').read()).decode() + '"')
+open('oasis-artificiales.html', 'w').write(s)
+print('listo', n, 'cuadros')
