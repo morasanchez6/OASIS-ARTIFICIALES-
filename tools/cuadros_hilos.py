@@ -26,8 +26,7 @@ def punto_dentro(letra, fx, fy):
 
 O, A = sorted(range(1, n + 1), key=lambda i: np.where(lab == i)[1].mean())[:2]
 rng = np.random.default_rng(11)
-metas = [(O, .25, .75), (A, .3, .65), (O, .75, .7), (A, .7, .3), (O, .35, .2), (A, .8, .8),
-         (O, .8, .3), (A, .45, .4), (O, .2, .45)]
+metas = [(O, .25, .75), (A, .3, .65), (O, .75, .7), (A, .7, .3), (O, .35, .2)]
 lineas = []
 M = 1400
 for k, (letra, fx, fy) in enumerate(metas):
