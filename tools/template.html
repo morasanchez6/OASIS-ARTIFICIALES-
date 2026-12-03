@@ -42,7 +42,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #lupa.ver{opacity:1;transform:scale(1)}
 #pista{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris);pointer-events:none;transition:opacity .3s}
 #mapa.cerca #pista{opacity:0}
-.barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+.barra{transition:color .3s;position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
   padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
 .barra span{flex:1}
 .barra span:nth-child(2){text-align:center}
@@ -51,7 +51,6 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .lamina{position:absolute;left:0;top:0;border:0;padding:0;margin:0;cursor:pointer;transform-origin:50% 50%;will-change:transform;overflow:hidden}
 .lamina img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
 .lamina:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
-.rotulo{position:absolute;left:0;top:0;display:flex;justify-content:flex-end;gap:8px;font-size:10px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--tinta);white-space:nowrap;overflow:hidden;border-top:1px solid rgba(17,17,17,.28);padding-top:5px;z-index:2;pointer-events:none}
 
 /* La hoja calada: el marco tiene el OA y una sombra enorme que pinta el resto de la hoja */
 #hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:4}
@@ -127,12 +126,12 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
 
 /* ===== Secciones: nombre y color de cada hoja ===== */
 var SECCIONES = [
-  {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b4abe7', texto: '#111'},
-  {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d7dc34', texto: '#111'},
-  {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a00', texto: '#fff'},
-  {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#686b21', texto: '#fff'},
-  {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#54383d', texto: '#fff'},
-  {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c3e7', texto: '#111', redondeada: true}
+  {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111'},
+  {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111'},
+  {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
+  {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
+  {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'},
+  {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true}
 ];
 
 var PROPORCION = 2000 / 963;
@@ -142,6 +141,7 @@ var cuadros = [].slice.call(document.querySelectorAll('#marco img'));
 var intro = document.getElementById('intro');
 var hoja = document.getElementById('hoja');
 var marco = document.getElementById('marco');
+var pagina = document.getElementById('pagina');
 var mapa = document.getElementById('mapa');
 var plano = document.getElementById('plano'), render = document.getElementById('render'), lienzo = document.getElementById('lienzo'), lupa = document.getElementById('lupa'), pista = document.getElementById('pista');
 var escena = document.getElementById('escena');
@@ -167,12 +167,7 @@ var laminas = SECCIONES.map(function (s, i) {
   b.setAttribute('aria-label', 'Abrir ' + s.nombre);
   b.addEventListener('click', function () { abrir(i); });
   columna.appendChild(b);
-  var n = document.createElement('span');
-  n.className = 'rotulo';
-  var a2 = document.createElement('span'); a2.textContent = '(' + (i + 1) + ')';
-  n.appendChild(a2);
-  columna.appendChild(n);
-  return {el: b, num: n};
+  return {el: b};
 });
 
 /* Medidas en píxeles */
@@ -204,7 +199,7 @@ var posActual = 0;
 function tamano(d) { return Math.max(0.3, 1 - 0.35 * Math.abs(d)); }
 function colocar(pos) {
   posActual = pos;
-  var n = SECCIONES.length, GAP = 30;
+  var n = SECCIONES.length, GAP = 16;
   var h = laminas.map(function (l, i) { return altoLamina * tamano(i - pos); });
   var c = Math.round(pos), y = new Array(n);
   var vecino = pos >= c ? Math.min(n - 1, c + 1) : Math.max(0, c - 1);
@@ -215,9 +210,22 @@ function colocar(pos) {
   laminas.forEach(function (l, i) {
     var s = tamano(i - pos);
     transformar(l.el, 'translate(' + (centroX - anchoLamina / 2) + 'px,' + (y[i] - altoLamina / 2) + 'px) scale(' + s + ')');
-    l.num.style.width = (anchoLamina * s) + 'px';
-    transformar(l.num, 'translate(' + (centroX - anchoLamina * s / 2) + 'px,' + (y[i] - h[i] / 2 - 22) + 'px)');
   });
+  pintarFondo(pos);
+}
+
+/* El fondo de la página toma el color de la hoja del centro (y pasa suave de un color al otro) */
+function hexARgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+var coloresRgb = SECCIONES.map(function (s) { return hexARgb(s.color); });
+var barra = document.querySelector('.barra');
+function pintarFondo(pos) {
+  var a = Math.floor(pos), b = Math.min(SECCIONES.length - 1, a + 1), t = pos - a;
+  t = t * t * (3 - 2 * t);
+  var c = coloresRgb[a].map(function (v, k) { return Math.round(v + (coloresRgb[b][k] - v) * t); });
+  var fondo = 'rgb(' + c.join(',') + ')';
+  pagina.style.background = fondo;
+  barra.style.background = fondo;
+  barra.style.color = SECCIONES[Math.round(pos)].texto;
 }
 
 /* Scroll: primero sube la hoja calada, después sube el plano y al final pasan las hojas de color */
