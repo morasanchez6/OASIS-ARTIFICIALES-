@@ -12,6 +12,7 @@ for i in range(1, 9):
 s = s.replace('src="src/plano.webp"', 'src="data:image/webp;base64,' + base64.b64encode(open('src/plano.webp', 'rb').read()).decode() + '"')
 s = s.replace('src="src/render.webp"', 'src="data:image/webp;base64,' + base64.b64encode(open('src/render.webp', 'rb').read()).decode() + '"')
 for i in range(1, 7):
+    s = s.replace(f'src/seccion-{i}-lamina.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/seccion-{i}-lamina.webp', 'rb').read()).decode())
     s = s.replace(f'src/seccion-{i}.jpg', 'data:image/jpeg;base64,' + base64.b64encode(open(f'src/seccion-{i}.jpg', 'rb').read()).decode())
 for f in ['pradera'] + [f'planta-{k}' for k in range(1, 6)]:
     s = s.replace(f'src/flora/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/flora/{f}.webp', 'rb').read()).decode())
@@ -20,10 +21,14 @@ for f in ['paso-puente', 'paso-plaza']:
     s = s.replace(f'src/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/{f}.webp', 'rb').read()).decode())
 for f in ['semilla', 'brote', 'arbol', 'flor', 'fruto-abierto', 'fruto-cerrado', 'implantacion']:
     s = s.replace(f'src/ciclo/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/ciclo/{f}.webp', 'rb').read()).decode())
-for f in ['caminos', 'bancos', 'gradas', 'luz', 'flor-aerea', 'cubierta-ola', 'semillas', 'petalo-calado']:
+for f in ['semilla', 'brote', 'arbol', 'flor', 'fruto-abierto', 'fruto-cerrado']:
+    s = s.replace(f'src/ciclo-anim/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/ciclo-anim/{f}.webp', 'rb').read()).decode())
+for f in ['caminos', 'bancos', 'gradas', 'luz', 'flor-aerea', 'cubierta-ola', 'semillas', 'petalo-calado', 'columna-grada']:
     s = s.replace(f'src/pqm/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/pqm/{f}.webp', 'rb').read()).decode())
+for k in range(1, 6):
+    s = s.replace(f'src/fichas/ficha-{k}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/fichas/ficha-{k}.webp', 'rb').read()).decode())
 # la bitácora: en el archivo único las páginas van adentro
-for k in range(1, 22):
+for k in range(1, len(os.listdir('src/bitacora')) + 1):
     s = s.replace(f'src/bitacora/pag-{k:02d}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/bitacora/pag-{k:02d}.webp', 'rb').read()).decode())
 s = s.replace('src/pradera-canteros.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/pradera-canteros.webp', 'rb').read()).decode())
 s = s.replace('src/oa-letras.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-letras.png', 'rb').read()).decode())

@@ -60,6 +60,24 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #lupa.ver{opacity:1;transform:scale(1)}
 #pista{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris);pointer-events:none;transition:opacity .3s}
 #mapa.cerca #pista{opacity:0}
+/* arriba: Buenos Aires · OA (las letras caladas con la pradera moviéndose adentro) · Plaza Australia */
+#cabecera{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;padding:18px max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#111;pointer-events:none;padding-bottom:22px;background:linear-gradient(#fff 72%,rgba(255,255,255,0))}
+#cabecera span{flex:1}
+#cabecera span:last-child{text-align:right}
+#oa-chico{--h:52px;display:block;width:calc(var(--h) * 2.078);height:var(--h);background:#111;-webkit-mask:url("src/oa-letras.png") center/contain no-repeat;mask:url("src/oa-letras.png") center/contain no-repeat}
+@media (max-width:720px){#cabecera{font-size:10px;padding-top:14px}#oa-chico{--h:34px}}
+#indice{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#111}
+#indice button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;white-space:nowrap;text-transform:uppercase;font-size:11px;font-weight:400;letter-spacing:.02em;line-height:1.25;cursor:pointer;opacity:.5;transition:opacity .3s,font-size .35s cubic-bezier(.6,0,.2,1),font-weight .35s,margin .35s}
+#indice button small{font-size:inherit;margin-right:.5em}
+#indice button:hover{opacity:.85}
+#indice button.activo{opacity:1;font-size:clamp(16px,1.6vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1;margin:6px 0}
+#indice button.activo small{display:block;font-size:11px;font-weight:400;letter-spacing:.02em;margin:0 0 6px}
+@media (max-width:720px){
+  /* en el celular se ve solo el título de la hoja del centro, arriba a la izquierda */
+  #indice{top:0;left:0;right:0;transform:none;max-width:none;padding:max(58px,calc(env(safe-area-inset-top,0px) + 50px)) 16px 34px;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+  #indice button:not(.activo){display:none}
+  #indice button.activo{margin:0;font-size:min(20px,5vw)}
+}
 .barra{transition:color .3s;position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
   padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
 .barra span{flex:1}
@@ -77,7 +95,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #marco img.ver{visibility:visible}
 
 /* Sección abierta (simulación) */
-#abierta{position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),background-color .6s ease,color .6s ease}
+#abierta{--fondo:#fff;--linea:color-mix(in srgb,var(--tinta) 40%,transparent);--linea-suave:color-mix(in srgb,var(--tinta) 22%,transparent);position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),background-color .6s ease,color .6s ease}
 #abierta .dentro{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
 #abierta.lista .dentro{opacity:1;transition-delay:.15s}
 #abierta .dentro .num{font-size:13px;font-weight:400;margin-bottom:12px}
@@ -90,10 +108,10 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #contenido{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s;display:none}
 #abierta.con-contenido #contenido{display:block}
 #abierta.lista #contenido{opacity:1;transition-delay:.15s}
-#abierta.con-contenido #cerrar{background:#fff;padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
+#abierta.con-contenido #cerrar{background:var(--tinta);color:var(--fondo);padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
 /* El oasis usa un solo color, el celeste de su portada, más la tinta negra:
    celeste = lo grande y lo que se toca (título, números, eco, resaltados, puntos, barras); negro = todo lo que se lee */
-.flora{--acento:#a8c2e5;--g1:clamp(64px,15vw,240px);
+.flora{--acento:var(--tinta);--g1:clamp(64px,15vw,240px);
   max-width:var(--ancho);margin:0 auto;padding:var(--esp-inicio) var(--margen) var(--esp-final);overflow:hidden}
 /* Solo dos pesos: light (300) y roman (400) */
 /* cada capítulo abre igual: número y pregunta guía, título grande en el color de su portada, texto */
@@ -118,13 +136,16 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 /* el cierre de cada capítulo: una frase que prepara el siguiente y el botón */
 .flora .fl-bajada.transicion,.pqm-texto .fl-bajada.transicion{margin-top:var(--esp-capitulo)}
 /* ===== (1) Un lugar de paso: mismo sistema que El oasis, en el lila de su portada ===== */
-.paso{--acento:#b5aae6}
+.paso{--acento:var(--tinta)}
+.en-parentesis{margin:var(--esp-capitulo) 0 0;max-width:52ch}
+.en-parentesis h3{margin:0;font-size:clamp(30px,3.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:var(--tinta)}
+.en-parentesis .fl-bajada{margin-top:clamp(18px,3vh,32px)}
 .paso{--g1:clamp(58px,13vw,210px);--g2:clamp(50px,11vw,180px)}
 .mapa-previo{position:relative;margin:0}
 .mapa-previo > img{display:block;width:100%;height:auto;max-width:none}
 .lugar{position:absolute;transform:translate(-11px,-11px);display:flex;align-items:center;gap:8px;font-size:var(--t-etiqueta);font-weight:400;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
-.lugar b{width:22px;height:22px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;font-size:11px;font-weight:400;color:#111;flex:none}
-.lugar span{background:#fff;padding:5px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.lugar b{width:22px;height:22px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px var(--fondo),0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;font-size:11px;font-weight:400;color:var(--tinta);flex:none}
+.lugar span{background:var(--fondo);padding:5px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .pregunta{margin:clamp(110px,18vh,220px) auto;max-width:24ch;text-align:center;color:var(--acento);font-size:clamp(26px,3.6vw,54px);font-weight:400;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.25em}
 .pregunta span{font-weight:300;font-size:2.2em;line-height:1}
 .vistas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin:var(--esp-bloque) 0 0}
@@ -144,26 +165,26 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .vista-img .caminante{opacity:0;transition:opacity .4s}
 .vistas.camina .caminante{opacity:1}
 @media (prefers-reduced-motion:reduce){.vista-img .trazo{stroke-dashoffset:0}.vista-img .inicio{transform:none}.vista-img .caminante{display:none}}
-.vista figcaption{padding-top:var(--esp-pie);border-top:1px solid #d9d9d9;margin-top:var(--esp-pie)}
+.vista figcaption{padding-top:var(--esp-pie);border-top:1px solid var(--linea);margin-top:var(--esp-pie)}
 .vista h4{margin:0;font-size:var(--t-sub);font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
 .vista p{margin:6px 0 0;max-width:38ch;font-size:var(--t-pie);font-weight:300;line-height:var(--lh-pie);color:var(--gris-texto)}
-.entrega{--acento:#d8db34}
+.entrega{--acento:var(--tinta)}
 .entrega .fl-titulo .g1{font-size:clamp(50px,11vw,180px)}
 .entrega .fl-titulo .g2{font-size:clamp(44px,9.5vw,150px)}
 /* (01) el signo: el OA ocupa toda la pantalla y alterna el calado (se ve la planta) con el OA relleno, en todos los colores */
-.oa-pantalla{position:relative;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.oa-pantalla{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--fondo)}
 .oa-pantalla .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .hoja-oa{position:absolute;inset:0;overflow:hidden}
 .hoja-oa .contra{position:absolute;inset:0}
 .hoja-oa .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .oa-pantalla{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
-.oa-pantalla:focus-visible{box-shadow:inset 0 0 0 3px #111}
+.oa-pantalla:focus-visible{box-shadow:inset 0 0 0 3px var(--tinta)}
 .hoja-oa .fondo{transform:translate(calc(var(--mx,0) * -36px),calc(var(--my,0) * -36px)) scale(1.08);transition:transform .4s ease-out}
 /* la hoja entra deslizándose; la pradera de adentro se mueve al revés, así parece quieta de fondo */
 .hoja-oa.entra,.hoja-oa.entra .contra{transition:transform .7s cubic-bezier(.22,1.18,.36,1)}
 .hoja-oa.entra .marco-oa{animation:brinca .75s cubic-bezier(.3,1.6,.5,1)}
 @keyframes brinca{from{transform:scale(.9)}to{transform:none}}
-.oa-pista{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:#fff;color:#111;border-radius:999px;padding:9px 16px 9px 30px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.oa-pista{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:var(--fondo);color:var(--tinta);border-radius:999px;padding:9px 16px 9px 30px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 .oa-pista::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#111;animation:latido 1.6s ease-out infinite}
 .oa-pista.ya{opacity:0}
 @media (prefers-reduced-motion:reduce){.hoja-oa.entra,.hoja-oa.entra .contra{transition:none}.hoja-oa.entra .marco-oa{animation:none}}
@@ -172,17 +193,17 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .entrega .fl-cap:first-child{margin-top:0}
 .entrega .fl-bajada{max-width:52ch}
 /* (02) el kit gráfico */
-.kit-sub{margin:clamp(40px,6vh,72px) 0 0;padding-top:12px;border-top:1px solid #d9d9d9;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
-.jacaranda-titulo{margin:clamp(40px,6vh,72px) 0 0;padding-top:14px;border-top:1px solid #d9d9d9;font-size:clamp(22px,2.4vw,34px);font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
+.kit-sub{margin:clamp(40px,6vh,72px) 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+.jacaranda-titulo{margin:clamp(40px,6vh,72px) 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:clamp(22px,2.4vw,34px);font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
 .jacaranda-titulo + .fl-bajada{margin-top:12px}
 .iconos{display:grid;grid-template-columns:1fr 1fr;row-gap:clamp(36px,6vh,64px);gap:clamp(12px,2vw,28px);margin-top:clamp(24px,4vh,44px)}
 .grupo{margin:0;min-width:0}
 .grupo div{display:flex;gap:clamp(10px,1.6vw,24px);height:clamp(150px,19vw,290px)}
 .grupo img{flex:1;min-width:0;height:100%;object-fit:contain;max-width:none}
-.grupo figcaption{margin-top:12px;padding-top:8px;border-top:1px solid #ececec;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+.grupo figcaption{margin-top:12px;padding-top:8px;border-top:1px solid var(--linea-suave);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .paleta{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.4vw,20px);margin-top:18px}
 .muestra i{display:block;aspect-ratio:1;border-radius:2px}
-.muestra i.claro{box-shadow:inset 0 0 0 1px #ececec}
+.muestra i.claro{box-shadow:inset 0 0 0 1px var(--linea-suave)}
 .muestra b{display:block;margin-top:10px;font-size:13px;font-weight:400}
 .muestra span{display:block;margin-top:2px;font-size:13px;font-weight:300;color:#555;font-variant-numeric:tabular-nums}
 .tipos{display:grid;gap:clamp(28px,4vh,44px);margin-top:18px}
@@ -190,13 +211,13 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .tipo .ej-lectura{margin:0;max-width:30ch;font-size:clamp(22px,2.6vw,36px);font-weight:300;line-height:1.2;letter-spacing:-.01em}
 .tipo small{display:block;margin-top:10px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .material{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);margin-top:clamp(20px,3vh,36px);align-items:start}
-.miniatura{width:100%;height:auto;display:block;box-shadow:0 0 0 1px #ececec}
-.archivos{border-top:1px solid #d9d9d9}
-.archivo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #d9d9d9;color:#111;text-decoration:none;font-size:clamp(18px,1.8vw,24px);font-weight:300}
+.miniatura{width:100%;height:auto;display:block;box-shadow:0 0 0 1px var(--linea-suave)}
+.archivos{border-top:1px solid var(--linea)}
+.archivo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea);color:var(--tinta);text-decoration:none;font-size:clamp(18px,1.8vw,24px);font-weight:300}
 .archivo b{font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.archivo:hover b{color:#696b22}
+.archivo:hover b{opacity:.7}
 /* ===== (3) Pasar, quedarse, mirar: renders casi a todo el ancho, de la plaza desde arriba a la luz sobre el piso ===== */
-.pqm{--acento:#ff5a01;--g1:clamp(34px,7vw,118px);--g2:clamp(54px,12vw,200px);padding:var(--esp-inicio) 0 var(--esp-final)}
+.pqm{--acento:var(--tinta);--g1:clamp(34px,7vw,118px);--g2:clamp(54px,12vw,200px);padding:var(--esp-inicio) 0 var(--esp-final)}
 .pqm-texto{max-width:var(--ancho);margin:0 auto;padding:0 var(--margen)}
 /* las imágenes van con margen arriba; dos imágenes seguidas quedan casi pegadas */
 .foto-ancha{margin:var(--esp-bloque) clamp(8px,1.6vw,24px) 0}
@@ -212,21 +233,108 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .revela.visto > img{clip-path:inset(0);-webkit-clip-path:inset(0);transform:none}
 @media (prefers-reduced-motion:reduce){.revela > img{clip-path:none;-webkit-clip-path:none;transform:none;transition:none}}
 /* ===== (4) Del jacarandá al sistema ===== */
-.sistema{--acento:#696b22;--g1:clamp(40px,8.6vw,140px);--g2:clamp(50px,10vw,170px)}
+.sistema{--acento:var(--tinta);--g1:clamp(40px,8.6vw,140px);--g2:clamp(50px,10vw,170px)}
 /* el ciclo: seis láminas en fila, con flechas, y una flecha que vuelve de la última a la primera */
 .ciclo{position:relative;margin:var(--esp-bloque) clamp(8px,1.6vw,24px) 0}
 .ciclo-fila{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(18px,2.4vw,36px)}
 .etapa{margin:0;position:relative}
-.etapa .lam{aspect-ratio:1;overflow:hidden;background:#fff}
+.etapa .lam{aspect-ratio:1;overflow:hidden;background:var(--fondo)}
 .etapa img{width:100%;height:100%;object-fit:contain;max-width:none;display:block}
 .etapa.cerca img{transform:scale(1.18)}
-.etapa figcaption{margin-top:var(--esp-pie);padding-top:8px;border-top:1px solid #d9d9d9;font-size:var(--t-etiqueta);font-weight:400;text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px}
+.etapa figcaption{margin-top:var(--esp-pie);padding-top:8px;border-top:1px solid var(--linea);font-size:var(--t-etiqueta);font-weight:400;text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px}
 .etapa figcaption b{font-weight:300;color:var(--gris)}
 .etapa:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(18px,2.4vw,36px));top:calc(50% - 30px);width:clamp(18px,2.4vw,36px);text-align:center;font-size:20px;font-weight:300;color:var(--acento)}
 .vuelta{display:block;width:100%;height:60px;margin-top:6px}
+
+
+/* fichas técnicas: una escena que se queda fija y hace pasar las láminas de a una */
+.fichas-escena{position:relative;margin:var(--esp-bloque) 0 0}
+.fichas-pegado{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fichas-pista{position:absolute;inset:0}
+.ficha-lamina{position:absolute;left:0;top:0;padding:0;border:0;background:#fff;border-radius:6px;overflow:hidden;cursor:zoom-in;transform-origin:50% 50%;will-change:transform,opacity;box-shadow:0 0 0 1px var(--linea-suave),0 40px 80px -20px rgba(0,0,0,.18),0 12px 24px -12px rgba(0,0,0,.12);transition:box-shadow .3s}
+.ficha-lamina:hover{box-shadow:0 0 0 1px var(--tinta),0 50px 90px -20px rgba(0,0,0,.22),0 14px 28px -12px rgba(0,0,0,.14)}
+.ficha-lamina:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+.ficha-lamina img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;pointer-events:none;user-select:none}
+.ficha-lupa{position:absolute;right:14px;bottom:14px;background:var(--tinta);color:#fff;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;padding:7px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.ficha-lamina:hover .ficha-lupa,.ficha-lamina:focus-visible .ficha-lupa{opacity:1;transform:none}
+@media (hover:none){.ficha-lupa{opacity:1;transform:none}}
+.fichas-info{position:absolute;z-index:20;left:max(28px,4vw);top:50%;transform:translateY(-50%);height:min(440px,60vh);pointer-events:none}
+.ficha-texto{position:absolute;left:0;right:0;top:0;color:var(--tinta);will-change:transform,opacity}
+.ficha-num{display:block;font-size:var(--t-etiqueta);font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.ficha-nombre{margin:14px 0 0;font-size:clamp(36px,4vw,68px);font-weight:400;line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+.ficha-sub{margin:12px 0 0;font-size:var(--t-etiqueta);text-transform:uppercase;letter-spacing:.02em;opacity:.7}
+.ficha-desc{margin:clamp(18px,3vh,30px) 0 0;font-size:var(--t-texto);font-weight:300;line-height:var(--lh-texto);letter-spacing:-.01em}
+.fichas-indice{position:absolute;z-index:20;left:max(28px,4vw);bottom:clamp(24px,5vh,48px);display:flex;flex-direction:column;gap:2px}
+.fichas-indice button{display:flex;gap:10px;align-items:baseline;border:0;background:none;padding:3px 0;font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:var(--tinta);opacity:.4;cursor:pointer;transition:opacity .3s,transform .3s;text-align:left}
+.fichas-indice button small{font-size:inherit}
+.fichas-indice button:hover{opacity:.75}
+.fichas-indice button.ahora{opacity:1;transform:translateX(8px)}
+@media (max-width:720px){
+  .fichas-info{left:16px;right:16px;top:60px;transform:none;height:auto;width:auto!important}
+  .ficha-texto{position:absolute}
+  .ficha-nombre{font-size:clamp(30px,9vw,44px);margin-top:8px}
+  .ficha-desc{font-size:15px;margin-top:12px}
+  .fichas-indice{left:16px;right:16px;bottom:28px;flex-direction:row;justify-content:space-between}
+  .fichas-indice button{flex:1;flex-direction:column;gap:0;font-size:9px;padding-top:6px;border-top:2px solid var(--linea-suave)}
+  .fichas-indice button.ahora{transform:none;border-top-color:var(--tinta)}
+  .fichas-indice button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.visor-ficha{position:fixed;inset:0;z-index:30;background:rgba(255,255,255,.97);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;color:var(--tinta,#111)}
+.visor-ficha.abierto{opacity:1;visibility:visible;transition:opacity .3s}
+.visor-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.visor-titulo{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.visor-botones{display:flex;gap:6px;flex:none}
+.visor-botones button{border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:#fff;color:inherit;font:inherit;font-size:11px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.visor-botones .visor-cerrar{background:var(--tinta,#111);border-color:var(--tinta,#111);color:#fff}
+.visor-area{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:clamp(10px,2vw,28px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.visor-area img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;cursor:zoom-in;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.visor-ficha.cerca .visor-area{display:block;place-items:initial}
+.visor-ficha.cerca .visor-area img{max-width:none;max-height:none;width:max(2000px,240vw);cursor:zoom-out}
+@media (max-width:720px){
+  .fichas-tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px clamp(16px,2.4vh,26px);padding:0 16px 4px;scrollbar-width:none}
+  .fichas-tabs button{flex:none}
+  .visor-ficha.cerca .visor-area img{width:300vw}
+}
+/* la escena grande del ciclo: la pradera abajo y el jacarandá pasando por todas sus etapas mientras se baja */
+.jaca{position:relative;height:640vh;margin:var(--esp-bloque) 0 0}
+.jaca-pegado{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.jaca-escenario{position:absolute;inset:0}
+.jaca-sp{position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none;user-select:none;will-change:transform,opacity;opacity:0}
+.jaca-pasto{position:absolute;left:-2%;right:-2%;bottom:-2px;z-index:2;background:url("src/flora/pradera.webp") 0 100%/auto 100% repeat-x;transform-origin:50% 100%;pointer-events:none}
+.jaca-pasto.atras{z-index:0;left:-6%;right:-6%;background-position:52% 100%;filter:saturate(.7);bottom:calc(var(--alto-pasto, 0px) * 0)}
+.jaca-texto{position:absolute;z-index:3;left:max(28px,4vw);top:clamp(70px,12vh,130px);width:min(560px,38vw);color:var(--tinta)}
+.jaca-num{display:block;font-size:var(--t-etiqueta);font-weight:400;letter-spacing:.02em}
+.jaca-nombre{margin:10px 0 0;font-size:clamp(44px,5.6vw,104px);font-weight:400;line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+.jaca-frase{margin:clamp(14px,2.4vh,26px) 0 0;max-width:30ch;font-size:var(--t-texto);font-weight:300;line-height:var(--lh-texto);letter-spacing:-.01em}
+.jaca-tira{display:flex;gap:6px;margin-top:clamp(18px,3vh,34px)}
+.jaca-tira i{font-style:normal;font-size:10px;letter-spacing:.02em;padding-top:6px;border-top:2px solid var(--linea-suave);flex:1;min-width:26px;opacity:.45;transition:opacity .3s,border-color .3s}
+.jaca-tira i.paso{border-top-color:var(--tinta);opacity:.7}
+.jaca-tira i.ahora{border-top-color:var(--tinta);opacity:1}
+.jaca-texto.cambia .jaca-nombre,.jaca-texto.cambia .jaca-frase{animation:sube .7s cubic-bezier(.2,.7,.2,1) backwards}
+.jaca-texto.cambia .jaca-frase{animation-delay:.12s}
+@media (max-width:720px){
+  .jaca-texto{left:16px;right:16px;top:64px;width:auto}
+  .jaca-nombre{font-size:clamp(40px,12vw,64px)}
+  .jaca-frase{font-size:15px;max-width:32ch}
+}
+/* el ciclo se arma: cada etapa nace desde abajo, una después de la otra */
+.ciclo{--paso:.8s}
+.ciclo .etapa .lam{opacity:0;transform-origin:50% 100%;transform:translateY(24px) scale(.5);clip-path:inset(100% 0 0 0);-webkit-clip-path:inset(100% 0 0 0)}
+.ciclo .etapa figcaption{opacity:0;transform:translateY(10px)}
+.ciclo .etapa:not(:last-child)::after{opacity:0;transform:translateX(-10px)}
+.ciclo .vuelta{clip-path:inset(0 0 0 100%);-webkit-clip-path:inset(0 0 0 100%)}
+.ciclo.crece .etapa .lam{animation:nace 1.1s cubic-bezier(.2,.8,.25,1.12) forwards;animation-delay:calc(var(--k) * var(--paso))}
+.ciclo.crece .etapa figcaption{animation:asoma-pie .6s ease-out forwards;animation-delay:calc(var(--k) * var(--paso) + .45s)}
+.ciclo.crece .etapa:not(:last-child)::after{animation:flecha .5s ease-out forwards;animation-delay:calc(var(--k) * var(--paso) + .65s)}
+.ciclo.crece .vuelta{animation:traza 1.4s cubic-bezier(.6,0,.3,1) forwards;animation-delay:calc(6 * var(--paso))}
+@keyframes nace{0%{opacity:0;transform:translateY(24px) scale(.5);clip-path:inset(100% 0 0 0);-webkit-clip-path:inset(100% 0 0 0)}55%{opacity:1;clip-path:inset(0);-webkit-clip-path:inset(0)}100%{opacity:1;transform:none;clip-path:inset(0);-webkit-clip-path:inset(0)}}
+@keyframes asoma-pie{to{opacity:1;transform:none}}
+@keyframes flecha{to{opacity:1;transform:none}}
+@keyframes traza{to{clip-path:inset(0);-webkit-clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.ciclo .etapa .lam,.ciclo .etapa figcaption,.ciclo .etapa::after{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;animation:none!important}.ciclo .vuelta{clip-path:none!important;-webkit-clip-path:none!important;animation:none!important}}
 .diptico-fruto{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-imagenes);margin:var(--esp-bloque) clamp(8px,1.6vw,24px) 0}
 .diptico-fruto figure{margin:0}
-.diptico-fruto .lam{aspect-ratio:4/3;background:#fff;overflow:hidden}
+.diptico-fruto .lam{aspect-ratio:4/3;background:var(--fondo);overflow:hidden}
 .diptico-fruto img{width:100%;height:100%;object-fit:contain;max-width:none;display:block}
 .diptico-fruto figcaption{margin:var(--esp-pie) 0 0;font-size:var(--t-pie);font-weight:300;line-height:var(--lh-pie);color:var(--gris-texto)}
 /* la hoja del jacarandá junto al calado de la cubierta */
@@ -241,9 +349,9 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .planta > img{display:block;width:100%;height:auto;max-width:none}
 .llamada{position:absolute;width:0;height:0;opacity:0;transition:opacity .5s}
 .llamada.ver{opacity:1}
-.llamada i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 4px #fff,0 2px 10px rgba(0,0,0,.25);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.llamada i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 4px var(--fondo),0 2px 10px rgba(0,0,0,.25);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .llamada.ver i{transform:scale(1)}
-.llamada div{position:absolute;left:0;width:230px;margin-left:-115px;background:#fff;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:var(--t-pie);font-weight:300;line-height:var(--lh-pie);transform:translateY(8px);transition:transform .5s}
+.llamada div{position:absolute;left:0;width:230px;margin-left:-115px;background:var(--fondo);padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:var(--t-pie);font-weight:300;line-height:var(--lh-pie);transform:translateY(8px);transition:transform .5s}
 .llamada.ver div{transform:none}
 .llamada.arriba div{bottom:22px}
 .llamada.abajo div{top:22px}
@@ -254,7 +362,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .render-ancho{margin:0}
 .render-ancho img{display:block;width:100%;height:auto;max-width:none}
 .render-ancho figcaption{max-width:1360px;margin:0 auto;padding:12px clamp(16px,4vw,56px) 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
-.siguiente{display:flex;align-items:baseline;gap:14px;margin:var(--esp-cap) 0 0;padding:18px 0 0;border:0;border-top:1px solid #d9d9d9;background:none;width:100%;font:inherit;color:#111;cursor:pointer;text-align:left}
+.siguiente{display:flex;align-items:baseline;gap:14px;margin:var(--esp-cap) 0 0;padding:18px 0 0;border:0;border-top:1px solid var(--linea);background:none;width:100%;font:inherit;color:var(--tinta);cursor:pointer;text-align:left}
 .siguiente b{font-size:var(--t-num);font-weight:400}
 .siguiente span{font-size:var(--t-cap);font-weight:400;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
 .siguiente i{margin-left:auto;font-style:normal;font-weight:300;font-size:var(--t-cap);transition:transform .25s}
@@ -267,20 +375,20 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .pradera{position:relative;margin:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pradera > img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
 .punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
-.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.25);transition:transform .25s,background .25s}
-.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;animation:latido 2.2s ease-out infinite}
+.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px var(--fondo),0 2px 8px rgba(0,0,0,.25);transition:transform .25s,background .25s}
+.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--fondo);animation:latido 2.2s ease-out infinite}
 .punto:hover::before,.punto.elegido::before{transform:scale(1.35)}
-.punto.elegido::before{background:#111}
+.punto.elegido::before{background:var(--fondo);box-shadow:0 0 0 3px var(--tinta)}
 .punto.elegido::after{animation:none;opacity:0}
-.punto:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:50%}
+.punto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:50%}
 @keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.ficha{position:absolute;z-index:3;width:min(330px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:0 20px 20px;border-top:10px solid var(--acento);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.ficha{position:absolute;z-index:3;width:min(330px,86vw);background:var(--fondo);border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:0 20px 20px;border-top:10px solid var(--acento);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
 .ficha.ver{opacity:1;transform:none;pointer-events:auto}
 .ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:14px 0 10px;transform-origin:50% 100%}
 .ficha .n{font-size:11px;font-weight:400;margin-top:12px}
 .ficha.ver .foto{animation:brota .55s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes brota{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
-.ficha h3{margin:0;color:#111;font-size:28px;font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+.ficha h3{margin:0;color:var(--tinta);font-size:28px;font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
 .ficha .cientifico{margin:6px 0 0;font-size:17px;font-weight:300;color:#555}
 .ficha .origen{margin:12px 0 0;font-size:13px;font-weight:400;line-height:1.4}
 .ficha .meses{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:14px 0 4px}
@@ -291,16 +399,16 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .floracion{margin-top:var(--esp-bloque)}
 .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tabla-grilla{min-width:760px;display:grid;grid-template-columns:minmax(200px,1.35fr) repeat(12,1fr);font-size:13px;font-weight:300}
-.tabla-grilla .mes{text-align:left;padding:10px 6px 8px;border-left:1px solid #ececec;border-bottom:1px solid #111;text-transform:uppercase;font-size:12px;font-weight:400}
+.tabla-grilla .mes{text-align:left;padding:10px 6px 8px;border-left:1px solid var(--linea-suave);border-bottom:1px solid var(--tinta);text-transform:uppercase;font-size:12px;font-weight:400}
 .tabla-grilla .mes.frio{color:#bbb;font-weight:300}
-.tabla-grilla .vacio{border-bottom:1px solid #111}
+.tabla-grilla .vacio{border-bottom:1px solid var(--tinta)}
 .fila{display:contents;cursor:pointer}
-.fila .nombre{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 0;border-bottom:1px solid #d9d9d9;text-transform:uppercase;font-weight:400;letter-spacing:-.01em;font-size:14px;transition:color .2s}
+.fila .nombre{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 0;border-bottom:1px solid var(--linea);text-transform:uppercase;font-weight:400;letter-spacing:-.01em;font-size:14px;transition:color .2s}
 .fila .nombre small{display:block;font-size:12px;font-weight:300;text-transform:none;color:#777;letter-spacing:0}
 .fila .nombre img{width:38px;height:42px;object-fit:contain;max-width:none}
-.fila .celda{border-bottom:1px solid #d9d9d9;border-left:1px solid #ececec;position:relative}
-.fila .celda:last-child{border-right:1px solid #ececec}
-.fila:hover .nombre{color:#111}
+.fila .celda{border-bottom:1px solid var(--linea);border-left:1px solid var(--linea-suave);position:relative}
+.fila .celda:last-child{border-right:1px solid var(--linea-suave)}
+.fila:hover .nombre{color:var(--tinta)}
 .barra-flor{align-self:center;height:26px;border-radius:999px;margin:0 2px;pointer-events:none;transform-origin:left center;transition:transform .3s}
 .fila:hover .barra-flor{transform:scaleY(1.25)}
 @media (max-width:720px){
@@ -325,7 +433,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .llamada div{display:none}
   .llamada i::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
   .acercamientos{display:grid;gap:var(--esp-bloque);margin:var(--esp-bloque) var(--margen) 0}
-  .acerca .zoom{aspect-ratio:4/3;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #ececec}
+  .acerca .zoom{aspect-ratio:4/3;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--linea-suave)}
   .acerca p{margin:var(--esp-pie) 0 0;font-size:var(--t-pie);font-weight:300;line-height:var(--lh-pie)}
   .acerca b{display:block;font-size:var(--t-etiqueta);font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--acento)}
   .diptico{display:block;margin-left:0;margin-right:0}
@@ -340,20 +448,41 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 }
 
 /* ===== (6) Bitácora digital: un libro de hojas A4 apaisadas que se abre y se hojea ===== */
-.bitacora{--acento:#55383c;--g1:clamp(58px,13vw,210px);--g2:clamp(50px,11vw,180px)}
-.libro-zona{margin-top:var(--esp-bloque);perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none;padding:12px 0 20px}
-.libro-zona:focus-visible .libro{box-shadow:0 0 0 3px #111}
+.bitacora{--acento:var(--tinta);--g1:clamp(58px,13vw,210px);--g2:clamp(50px,11vw,180px)}
+.flora.bitacora{overflow:visible}
+.libro-escena{width:var(--cw,100%);margin:var(--esp-bloque) 0 0 calc(50% - var(--cw,100%) / 2);overflow:hidden;overflow-x:clip;overflow-y:visible;padding-bottom:8px}
+.libro-zona{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none;padding:clamp(40px,7.5vw,120px) 0 clamp(52px,8.5vw,136px)}
+/* sombra en el piso, debajo del libro */
+.libro.cerrado-inicio::after{left:52%}
+.libro.cerrado-fin::after{right:52%}
+.libro::after{content:"";position:absolute;left:6%;right:6%;top:100%;height:clamp(24px,4vw,56px);background:radial-gradient(closest-side,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none}
+.libro-zona:focus-visible .libro{box-shadow:0 0 0 3px var(--tinta)}
 /* abierto, el libro muestra dos A4 apaisadas una al lado de la otra */
-.libro{position:relative;width:100%;aspect-ratio:594/210;margin:0 auto;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.libro{position:relative;width:100%;max-width:100%;perspective:1500px;perspective-origin:50% 50%;aspect-ratio:594/210;margin:0 auto;transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .libro.cerrado-inicio{transform:translateX(-25%)}
 .libro.cerrado-fin{transform:translateX(25%)}
 .hoja-lib{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.55,.05,.25,1)}
 .hoja-lib.vuelta{transform:rotateY(-180deg)}
+/* las hojas de papel son un poco más chicas que las tapas */
+.hoja-lib:not(.dura){top:1.6%;height:96.8%;width:calc(50% - 1.2%)}
+/* tapa dura: un cartón con grosor (las dos caras separadas y los cantos de color) */
+.hoja-lib.dura{--d:clamp(7px,1.3vw,20px)}
+.hoja-lib.dura>.cara{transform:translateZ(calc(var(--d) / 2))}
+.hoja-lib.dura>.cara.atras{transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.canto{position:absolute;background:linear-gradient(90deg,#7c72b6,#968dcc 50%,#7c72b6);pointer-events:none}
+.canto.der{top:0;bottom:0;width:var(--d);left:calc(100% - var(--d) / 2);transform:rotateY(90deg)}
+.canto.sup,.canto.inf{left:0;right:0;height:var(--d);transform:rotateX(90deg)}
+.canto.sup{top:calc(var(--d) / -2)}
+.canto.inf{top:calc(100% - var(--d) / 2)}
 .cara{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fbfaf8;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05)}
 .cara.atras{transform:rotateY(180deg)}
 /* tapa calada: el papel es transparente donde está la flor y se ve la página de abajo */
 .cara.calada{background:transparent;box-shadow:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.14))}
 .cara.calada::after{display:none}
+/* filmina: acetato transparente; sin sombra para que no ensucie el mapa de abajo, solo un filo de luz en el borde */
+.cara.filmina{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.06)}
+.cara.filmina::after{background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 6%)}
+.cara.filmina.atras::after{background:linear-gradient(270deg,rgba(255,255,255,.25),rgba(255,255,255,0) 6%)}
 .cara img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
 /* sombra del lomo: oscurece apenas el borde que va hacia el centro del libro */
 .cara::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,0) 9%)}
@@ -366,18 +495,19 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .pag-vacia b{font-size:clamp(40px,7vw,110px);font-weight:300;line-height:.9;letter-spacing:-.04em}
 .pag-vacia.tapa{background:var(--acento);color:#fff}
 .pag-vacia.tapa b{font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px)}
-.libro-control{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:var(--esp-pie);padding-top:var(--esp-pie);border-top:1px solid #d9d9d9}
-.libro-control button{border:0;background:none;font:inherit;font-size:var(--t-cap);font-weight:300;line-height:1;color:#111;cursor:pointer;padding:0 4px;transition:opacity .2s,transform .2s}
+.libro-control{margin-left:auto;margin-right:auto;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:var(--esp-pie);padding-top:var(--esp-pie);border-top:1px solid var(--linea)}
+.libro-control button{border:0;background:none;font:inherit;font-size:var(--t-cap);font-weight:300;line-height:1;color:var(--tinta);cursor:pointer;padding:0 4px;transition:opacity .2s,transform .2s}
 .libro-control button:disabled{opacity:.18;cursor:default}
 .libro-control button:not(:disabled):hover{transform:translateX(var(--dx,0))}
 .libro-control span{font-size:var(--t-etiqueta);text-transform:uppercase;letter-spacing:.02em;color:var(--gris);text-align:center}
 @media (prefers-reduced-motion:reduce){.libro,.hoja-lib{transition-duration:.01s}}
 @media (max-width:720px){
   /* en el celular se ve una hoja por vez; la hoja que se pasa sale girando hacia la izquierda */
-  .libro-zona{overflow:hidden;margin-left:calc(-1 * var(--margen));margin-right:calc(-1 * var(--margen));padding:12px var(--margen) 20px}
+  .libro-zona{overflow:hidden;padding:28px 0 40px}
   .libro{aspect-ratio:297/210}
   .libro.cerrado-inicio,.libro.cerrado-fin{transform:none}
   .hoja-lib{left:0;width:100%}
+  .hoja-lib:not(.dura){width:98.4%}
 }
 
 /* Hojas blancas de la intro */
@@ -391,12 +521,28 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 @media (max-width:720px){
   .barra{font-size:10px;padding-top:14px}
 }
+/* Todo entra animado: la portada al aparecer, y adentro de cada sección cada bloque cuando llega a la vista */
+@keyframes sube{from{opacity:0;transform:translateY(16px)}}
+@keyframes asoma{from{opacity:0}}
+@keyframes acerca{from{scale:.86}}
+#pagina:not(.entra) #cabecera span,#pagina:not(.entra) #indice button,#pagina:not(.entra) .lamina{opacity:0}
+#pagina:not(.entra) #oa-chico{opacity:0}
+#oa-chico{transition:opacity .8s .15s}
+#pagina.entra #cabecera span{animation:sube .8s cubic-bezier(.2,.7,.2,1) backwards}
+#pagina.entra #cabecera span:last-child{animation-delay:.25s}
+#pagina.entra #indice button{animation:sube .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.3s + var(--k) * .07s)}
+#pagina.entra .lamina{animation:asoma .7s ease-out backwards;animation-delay:calc(.1s + var(--k) * .09s)}
+#pagina.entra .lamina img{animation:acerca 1.1s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.1s + var(--k) * .09s)}
+#contenido .aparece{opacity:0!important}
+#contenido .apareciendo{animation:sube .9s cubic-bezier(.2,.7,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){#pagina .lamina,#pagina .lamina img,#cabecera span,#indice button,#contenido .apareciendo{animation:none!important}#contenido .aparece{opacity:1!important}#oa-chico{transition:none}}
 </style>
 
 <section id="escena">
   <div id="pegado">
     <div id="pagina">
-      <header class="barra"><span>Oasis Artificiales</span><span>2026</span><span>Plaza Australia</span></header>
+      <header id="cabecera"><span>Buenos Aires</span><i id="oa-chico" role="img" aria-label="Oasis Artificiales"></i><span>Plaza Australia</span></header>
+      <nav id="indice" aria-label="Secciones"></nav>
       <div id="columna"></div>
     </div>
     <div id="mapa"><div id="lienzo"><img id="plano" src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><img id="render" src="src/render.webp" alt="Render de la Plaza Australia" width="1870" height="841"></div><div id="lupa"></div><div id="pista"></div></div>
@@ -593,33 +739,32 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
    el orden cuenta el relato: el lugar, el jacarandá, la experiencia de la luz y el oasis; después, la identidad y la bitácora
    guia = la pregunta que responde cada capítulo */
 var SECCIONES = [
-  {nombre: 'Un lugar de paso',         guia: 'Por qué Plaza Australia',     imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111', contenido: 'paso'},
-  {nombre: 'Del jacarandá al sistema', guia: 'De dónde salen las formas',   imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff', contenido: 'sistema'},
-  {nombre: 'Pasar, quedarse, mirar',   guia: 'Qué hace el sol',             imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff', contenido: 'mirar'},
-  {nombre: 'El oasis',                 guia: 'Cómo cambia la plaza',        imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true, contenido: 'flora'},
-  {nombre: 'Identidad y entrega',                                           imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111', contenido: 'entrega'},
-  {nombre: 'Bitácora digital',         guia: 'Cómo llegamos hasta acá',     imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff', contenido: 'bitacora'}
+  {nombre: 'Un lugar de paso',         guia: 'Por qué Plaza Australia',     imagen: 'src/seccion-1.jpg', sinTitulo: 'src/seccion-1-lamina.webp', color: '#b4abe7', texto: '#111', icono: '#fc571a', contenido: 'paso'},
+  {nombre: 'Del jacarandá al sistema', guia: 'De dónde salen las formas',   imagen: 'src/seccion-4.jpg', sinTitulo: 'src/seccion-4-lamina.webp', color: '#686b21', texto: '#fff', icono: '#b4abe7', contenido: 'sistema'},
+  {nombre: 'Pasar, quedarse, mirar',   guia: 'Qué hace el sol',             imagen: 'src/seccion-3.jpg', sinTitulo: 'src/seccion-3-lamina.webp', color: '#fc571a', texto: '#fff', icono: '#dadb2e', contenido: 'mirar'},
+  {nombre: 'El oasis',                 guia: 'Cómo cambia la plaza',        imagen: 'src/seccion-6.jpg', sinTitulo: 'src/seccion-6-lamina.webp', color: '#a7c1e6', texto: '#111', redondeada: true, icono: '#fc571a', contenido: 'flora'},
+  {nombre: 'Identidad y entrega',                                           imagen: 'src/seccion-2.jpg', sinTitulo: 'src/seccion-2-lamina.webp', color: '#dadb2e', texto: '#111', icono: '#686b21', contenido: 'entrega'},
+  {nombre: 'Bitácora digital',         guia: 'Cómo llegamos hasta acá',     imagen: 'src/seccion-5.jpg', sinTitulo: 'src/seccion-5-lamina.webp', color: '#54383d', texto: '#fff', icono: '#a7c1e6', contenido: 'bitacora'}
 ];
 
 /* ===== El oasis: flora nativa =====
    x, y = dónde está cada planta en la pradera (en % del ancho y del alto de la imagen)
    meses = cuándo florece (1 = enero … 12 = diciembre) */
 var OASIS_TEXTO = [
-  'Oasis Artificiales propone para Plaza Australia un lugar donde detenerse, descansar y contemplar la luz en medio de un recorrido de todos los días.',
-  'Lo llamamos oasis porque aparece en medio del paso, como un respiro. Y es artificial porque lo construimos: una copa hecha de cubiertas caladas, un piso que crece como raíces, una pradera plantada a propósito.'
+  'Oasis Artificiales propone para Plaza Australia un lugar donde detenerse, respirar y contemplar la luz en medio del recorrido de todos los días.',
+  'Lo llamamos oasis porque aparece donde nadie lo espera, en medio del paso, como un respiro. Y es artificial porque lo construimos: una copa hecha de cubiertas caladas, un piso que crece como raíces, una pradera plantada a propósito. Al lado de la Floralis, esa flor de metal que se abre con el sol, el oasis florece a su manera: con luz, con sombra y con tierra.'
 ];
-var FLORA_TEXTO = 'Para que el oasis esté vivo, plantamos una pradera de especies nativas de los pastizales pampeanos y de las orillas del río. Piden poco riego, llaman a los polinizadores y florecen por turnos a lo largo del año.';
-var FLORACION_TEXTO = 'El oasis también cambia con las estaciones. De septiembre a mayo siempre hay algo en flor; en invierno la pradera descansa y espera.';
+var FLORA_TEXTO = 'Para que el oasis esté vivo, plantamos una pradera de especies nativas de los pastizales pampeanos y de las orillas del río: la flora que esta tierra conocía antes que la ciudad. Piden poco riego, llaman a mariposas y abejas y florecen por turnos a lo largo del año.';
+var FLORACION_TEXTO = 'El oasis también cambia con las estaciones. De septiembre a mayo siempre hay algo en flor; en invierno la pradera descansa, se dora y espera.';
 var OASIS_FRASE = 'Un oasis artificial en medio del paso';
-var OASIS_CIERRE = 'Antes, la plaza se cruzaba sin mirarla. Ahora, al bajar del puente, se cruza un umbral y se entra en un oasis: la luz cambia con las horas y la pradera con las estaciones.';
+var OASIS_CIERRE = 'Antes, la plaza se cruzaba sin mirarla. Ahora, al bajar del puente, se cruza un umbral y se entra en un oasis: la luz cambia con las horas, la pradera con las estaciones, y quien pasa puede, por fin, quedarse.';
 /* ===== (1) Un lugar de paso =====
    x, y = dónde va cada referencia sobre el mapa previo (en % del ancho y del alto) */
 var PASO_TEXTO = [
-  'Plaza Australia es un espacio amplio y muy transitado, junto a la Facultad de Derecho de la UBA y la avenida Figueroa Alcorta. Todos los días la cruzan muchas personas, casi siempre apuradas.',
-  'Al seguir sus recorridos entre el puente, la facultad y el subte, entendimos que la plaza se vive como un pasillo: se entra por un lado y se sale por el otro.',
-  'Ahí vimos una oportunidad. No cortar ese recorrido, sino abrir dentro de él un lugar donde quedarse.'
+  'Plaza Australia se abre junto a la Facultad de Derecho, entre el puente peatonal, el subte y la avenida Figueroa Alcorta. Por ella pasan miles de personas cada día, casi siempre con la mirada puesta en otra parte.',
+  'Es un lugar que todos atraviesan y pocos habitan. Se entra por un lado, se sale por el otro, y en el medio queda un espacio enorme esperando que alguien se detenga.'
 ];
-var PASO_MAPA = 'Tres puntos marcan el pulso de la plaza: el puente, la facultad y el subte. Entre ellos, todo es paso.';
+var PASO_MAPA = 'Tres puntos marcan el pulso de la plaza: el puente, la facultad y el subte. Entre ellos, todo es tránsito; nada invita a la pausa.';
 var PASO_LUGARES = [
   {nombre: 'Puente peatonal', x: 12, y: 51},
   {nombre: 'Facultad de Derecho', x: 50, y: 4},
@@ -628,16 +773,18 @@ var PASO_LUGARES = [
 /* las dos vistas: cómo cambia el espacio al bajar del puente
    (por ahora son recortes del mapa con el recorrido; se pueden cambiar por fotos del relevamiento en "imagen") */
 var PASO_VISTAS = [
-  {titulo: 'Desde el puente', texto: 'Arriba, el trayecto es angosto, elevado y va en una sola dirección. Todavía estamos en la avenida.', imagen: 'src/paso-puente.webp',
+  {titulo: 'Desde el puente', texto: 'Arriba, el trayecto es angosto, elevado y va en una sola dirección. Todavía pertenecemos a la avenida y a su ritmo.', imagen: 'src/paso-puente.webp',
    ancho: 600, alto: 450, recorridos: ['M30 225 L430 225']},
-  {titulo: 'Al llegar a la plaza', texto: 'Al bajar, el espacio se abre y los caminos se separan. Acabamos de cruzar el umbral.', imagen: 'src/paso-plaza.webp',
+  {titulo: 'Al llegar a la plaza', texto: 'Al bajar, el espacio se abre, el cielo se agranda y los caminos se separan. Acabamos de cruzar un umbral.', imagen: 'src/paso-plaza.webp',
    ancho: 800, alto: 600, recorridos: ['M30 185 Q300 150 430 40', 'M30 185 Q420 200 760 165', 'M30 185 Q250 300 350 500']}
 ];
 var PASO_DESPUES = [
-  'Esa bajada es un umbral. En pocos metros pasamos de la avenida a la plaza, de lo angosto a lo abierto, del apuro a la posibilidad de una pausa.',
-  'Decidimos trabajar ahí. Quisimos que cruzar ese umbral fuera entrar en otro lugar: un oasis artificial en medio del recorrido de todos los días.'
+  'Esa bajada es un umbral. En pocos metros pasamos de lo angosto a lo abierto, del ruido al aire, del apuro a la posibilidad de una pausa.',
+  'Ahí, en ese cambio de escala, encontramos algo más que un cruce.'
 ];
-var PASO_TRANSICION = 'Para construirlo, buscamos en el lugar algo que ya supiera dar sombra, color y luz: los jacarandás de la avenida.';
+var PASO_TRANSICION = 'Para construirlo, buscamos en el lugar algo que ya supiera dar sombra, color y luz. Lo encontramos sobre la avenida: los jacarandás.';
+var PASO_PROBLEMATICA = 'Plaza Australia funciona como un pasillo a cielo abierto. Su escala, su tránsito constante y la falta de lugares donde sentarse, resguardarse del sol o simplemente mirar la vuelven un espacio de pura circulación: se la cruza con apuro, se la usa sin vivirla. Un umbral urbano que lo conecta todo, pero que no invita a quedarse.';
+var PASO_OPORTUNIDAD = 'Plaza Australia, un umbral urbano de alto tránsito pero poco aprovechado, presenta la oportunidad de sumar nuevos espacios de encuentro, espera y contemplación. La cercanía con la Floralis, la flora nativa y la luz solar como materia de diseño permiten resignificar este territorio, enriquecer la experiencia cotidiana e invitar a habitarlo de nuevas maneras.';
 var PASO_PREGUNTA = '¿Cómo se diseña una pausa en un lugar de paso?';
 var FLORA = [
   {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
@@ -674,14 +821,15 @@ var H = window.innerHeight, W = window.innerWidth;
 function dormir(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function transformar(el, t) { el.style.webkitTransform = t; el.style.transform = t; }
 
-/* Hojas de color con su rótulo arriba */
+/* Hojas de color (sin el título: los títulos van en la lista del costado) */
 var laminas = SECCIONES.map(function (s, i) {
   var b = document.createElement('button');
-  b.className = 'lamina'; b.type = 'button';
+  b.className = 'lamina'; b.type = 'button'; b.style.setProperty('--k', i);
   b.style.background = s.color;
   if (s.redondeada) b.style.borderRadius = '1.2%/2.5%';
   var img = document.createElement('img');
-  img.src = s.imagen; img.alt = ''; img.width = 1600; img.height = 770;
+  img.src = s.sinTitulo; img.alt = ''; img.width = 1600; img.height = 770;
+  if (s.redondeada) b.style.background = 'transparent';   /* la imagen ya trae las esquinas redondeadas */
   b.appendChild(img);
   b.setAttribute('aria-label', 'Abrir ' + s.nombre);
   b.addEventListener('click', function () { abrir(i); });
@@ -701,11 +849,11 @@ function medir() {
   var anchoHoja = Math.min(W * 2.5, H * PROPORCION);
   hojas.forEach(function (h) { h.style.width = anchoHoja + 'px'; h.style.height = (anchoHoja / PROPORCION) + 'px'; });
   /* Hojas bien grandes, centradas, entre la barra de arriba y el borde de abajo */
-  var barraAbajo = document.querySelector('.barra').getBoundingClientRect().bottom;
   var margen = W <= 720 ? 16 : 48;
   centroX = W / 2;
-  centroY = barraAbajo + (H - barraAbajo) / 2 + 10;
-  anchoLamina = Math.min(W - 2 * margen, (H - barraAbajo) * 0.66 * 2);
+  centroY = H / 2;
+  /* en la compu se deja lugar a la izquierda para la lista de títulos */
+  anchoLamina = Math.min(W <= 720 ? W - 2 * margen : W - 2 * Math.max(300, W * 0.27), H * 0.62 * 2);
   altoLamina = anchoLamina * 963 / 2000;   /* misma proporción que las pantallas de cada sección */
   laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
   medirPlano();
@@ -713,7 +861,7 @@ function medir() {
   alScrollear();
 }
 
-/* Coloca la columna según la posición (0 = primera hoja en el centro) */
+/* Columna de hojas: la del centro grande, las de arriba y abajo más chicas (la columna del principio) */
 var posActual = 0;
 function tamano(d) { return Math.max(0.3, 1 - 0.35 * Math.abs(d)); }
 function colocar(pos) {
@@ -732,19 +880,25 @@ function colocar(pos) {
   });
   pintarFondo(pos);
 }
+/* lista de títulos a la izquierda: el de la hoja del centro grande, los demás chiquitos; tocando uno se va a esa hoja */
+var indice = document.getElementById('indice');
+var miniaturas = SECCIONES.map(function (s, i) {
+  var d = document.createElement('button'); d.type = 'button'; d.style.setProperty('--k', i); d.setAttribute('aria-label', 'Ir a ' + s.nombre);
+  d.appendChild(document.createElement('small')).textContent = '(' + (i + 1) + ')';
+  d.appendChild(document.createTextNode(s.nombre));
+  d.addEventListener('click', function () { irA(i); }); indice.appendChild(d); return d;
+});
 
 /* El fondo de la página toma el color de la hoja del centro (y pasa suave de un color al otro) */
 function hexARgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
 var coloresRgb = SECCIONES.map(function (s) { return hexARgb(s.color); });
-var barra = document.querySelector('.barra');
 function pintarFondo(pos) {
   var a = Math.floor(pos), b = Math.min(SECCIONES.length - 1, a + 1), t = pos - a;
   t = t * t * (3 - 2 * t);
   var c = coloresRgb[a].map(function (v, k) { return Math.round(v + (coloresRgb[b][k] - v) * t); });
   var fondo = 'rgb(' + c.join(',') + ')';
-  pagina.style.background = fondo;
-  barra.style.background = fondo;
-  barra.style.color = SECCIONES[Math.round(pos)].texto;
+  pagina.style.background = '#fff';   /* la página de las láminas es blanca */
+  miniaturas.forEach(function (d, i) { d.classList.toggle('activo', i === Math.round(pos)); });
 }
 
 /* Scroll: primero sube la hoja calada, después sube el plano y al final pasan las hojas de color */
@@ -756,6 +910,8 @@ function alScrollear() {
   transformar(marco, 'scale(' + escala + ')');
   var q = Math.min(1, Math.max(0, (y - H) / H));            /* el plano sube y aparece la página */
   planoActivo(p >= 0.9 && q <= 0.1);
+  var entra = q > 0.55;   /* la portada se anima cada vez que aparece */
+  if (entra !== pagina.classList.contains('entra')) pagina.classList.toggle('entra', entra);
   if (cerca && Math.abs(y - yCerca) > 30) alejar();
   transformar(mapa, 'translate(0,' + (-q * 101) + '%)');
   var pos = Math.max(0, Math.min(SECCIONES.length - 1, (y - 2 * H) / (H * SCROLL_POR_HOJA)));
@@ -852,6 +1008,8 @@ function cabecera(cont, clave, g1, g2) {
   h.appendChild(el('span', 'g1', g1)); if (g2) h.appendChild(el('span', 'g2', g2));
   cont.appendChild(h);
 }
+/* un bloque con el título entre paréntesis, como (PROBLEMÁTICA) u (OPORTUNIDAD) */
+function enParentesis(cont, titulo, texto) { var b = el('div', 'en-parentesis'); b.appendChild(el('h3', '', '(' + titulo + ')')); b.appendChild(el('p', 'fl-bajada', texto)); cont.appendChild(b); }
 function frase(cont, texto) { var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(texto)); q.appendChild(el('span', '', ')')); cont.appendChild(q); }
 /* frase que prepara el capítulo siguiente y botón para pasar a él (según el orden de SECCIONES) */
 function cierre(cont, clave, texto) {
@@ -916,7 +1074,7 @@ function armarFlora() {
     n.style.gridRow = (i + 2); fila.appendChild(n);
     for (var m = 1; m <= 12; m++) { var c = el('div', 'celda'); c.style.gridRow = (i + 2); c.style.gridColumn = (m + 1); fila.appendChild(c); }
     f.meses.forEach(function (rango) {
-      var b = el('div', 'barra-flor'); b.style.background = '#a8c2e5';
+      var b = el('div', 'barra-flor'); b.style.background = 'var(--tinta)';
       b.style.gridRow = (i + 2); b.style.gridColumn = (rango[0] + 1) + ' / ' + (rango[1] + 2);
       fila.appendChild(b);
     });
@@ -947,6 +1105,7 @@ function armarPaso() {
   });
   var marco = el('div', 'pradera-marco'); marco.appendChild(mapa); caja.appendChild(marco);
   caja.appendChild(el('p', 'pie', PASO_MAPA));
+  enParentesis(caja, 'Problemática', PASO_PROBLEMATICA);
   /* (02) dos vistas lado a lado: desde el puente / al llegar a la plaza */
   var capV = el('div', 'fl-cap'); capV.appendChild(el('b', '', '(02)'));
   var tV = el('h3', '', 'El umbral '); tV.appendChild(el('i', '', 'del puente')); capV.appendChild(tV);
@@ -959,19 +1118,19 @@ function armarPaso() {
     if (v.recorridos) {
       var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + v.ancho + ' ' + v.alto); svg.setAttribute('aria-hidden', 'true');
       var id = 'flecha-' + v.ancho;
-      svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aae6"/></marker></defs>';
+      svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>';
       v.recorridos.forEach(function (d, k) {
-        var pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', '#b5aae6');
+        var pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', 'currentColor');
         pth.setAttribute('stroke-width', '7'); pth.setAttribute('stroke-linecap', 'round'); pth.setAttribute('pathLength', '1');
         pth.setAttribute('class', 'trazo'); pth.id = id + '-r' + k; svg.appendChild(pth);
         /* una persona (punto) que recorre el camino una y otra vez */
-        var cam = document.createElementNS(NS, 'circle'); cam.setAttribute('r', '9'); cam.setAttribute('fill', '#111'); cam.setAttribute('stroke', '#fff'); cam.setAttribute('stroke-width', '3'); cam.setAttribute('class', 'caminante');
+        var cam = document.createElementNS(NS, 'circle'); cam.setAttribute('r', '9'); cam.setAttribute('fill', 'var(--fondo)'); cam.setAttribute('stroke', 'currentColor'); cam.setAttribute('stroke-width', '3'); cam.setAttribute('class', 'caminante');
         var mov = document.createElementNS(NS, 'animateMotion'); mov.setAttribute('dur', '3.2s'); mov.setAttribute('repeatCount', 'indefinite'); mov.setAttribute('begin', 'indefinite'); mov.setAttribute('calcMode', 'spline'); mov.setAttribute('keyTimes', '0;1'); mov.setAttribute('keySplines', '.45 0 .55 1');
         var mp = document.createElementNS(NS, 'mpath'); mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#' + pth.id); mp.setAttribute('href', '#' + pth.id);
         mov.appendChild(mp); cam.appendChild(mov); svg.appendChild(cam); movimientos.push(mov);
       });
       var c0 = document.createElementNS(NS, 'circle'); var m0 = v.recorridos[0].match(/M(\d+) (\d+)/);
-      c0.setAttribute('cx', m0[1]); c0.setAttribute('cy', m0[2]); c0.setAttribute('r', '11'); c0.setAttribute('fill', '#b5aae6'); c0.setAttribute('stroke', '#fff'); c0.setAttribute('stroke-width', '4'); c0.setAttribute('class', 'inicio'); svg.appendChild(c0);
+      c0.setAttribute('cx', m0[1]); c0.setAttribute('cy', m0[2]); c0.setAttribute('r', '11'); c0.setAttribute('fill', 'currentColor'); c0.setAttribute('stroke', 'var(--fondo)'); c0.setAttribute('stroke-width', '4'); c0.setAttribute('class', 'inicio'); svg.appendChild(c0);
       caja2.appendChild(svg);
     }
     f.appendChild(caja2);
@@ -997,6 +1156,7 @@ function armarPaso() {
     new IntersectionObserver(function (es) { es.forEach(function (e) { animarVistas(e.isIntersecting); }); }, {root: contenido, threshold: 0.45}).observe(vistas);
   } else animarVistas(true);
   parrafos(caja, PASO_DESPUES);
+  enParentesis(caja, 'Oportunidad', PASO_OPORTUNIDAD);
   frase(caja, PASO_PREGUNTA);
   cierre(caja, 'paso', PASO_TRANSICION);
   todo.appendChild(caja);
@@ -1038,23 +1198,306 @@ var ENTREGA_ARCHIVOS = [
 /* ===== (3) Pasar, quedarse, mirar =====
    cada bloque es un texto o una imagen; 'total' = de borde a borde, 'ancha' = casi todo el ancho */
 var MIRAR_TEXTO = [
-  'Bajamos a la altura de quien camina. Cruzar la plaza puede ser solo eso, o puede ser el comienzo de otra cosa: el piso guía, los bancos y las gradas invitan a quedarse y las cubiertas caladas hacen visible el paso de la luz.'
+  'Bajamos a la altura de quien camina. Cruzar la plaza puede ser solo eso, o puede ser el comienzo de otra cosa: el piso guía, los bancos y las gradas invitan a quedarse, y sobre todo eso el sol escribe, hora tras hora, con la sombra de las cubiertas.'
 ];
 var PQM = [
   {cap: ['01', 'Pasar']},
   {texto: 'Al bajar del puente cruzamos el umbral. Las líneas violetas del piso nos reciben y nos acompañan hacia la facultad, el subte o la avenida. Se puede seguir de largo: el oasis no obliga, invita.'},
   {foto: 'src/pqm/caminos.webp', clase: 'ancha', alt: 'Los caminos violetas a la escala de quien camina'},
   {cap: ['02', 'Quedarse']},
-  {texto: 'En algún momento, el paso se afloja. Los bancos bajos ofrecen una pausa breve; las gradas junto a los canteros, un lugar para sentarse, esperar o encontrarse con alguien.'},
-  {diptico: [{foto: 'src/pqm/bancos.webp', w: 1663, h: 946, alt: 'Bancos bajos junto al camino, bajo la cubierta ondulante'},
-             {foto: 'src/pqm/gradas.webp', w: 1601, h: 982, alt: 'Una persona sentada en las gradas, junto a los canteros'}]},
+  {texto: 'En algún momento, el paso se afloja. Los bancos bajos ofrecen una pausa breve; las gradas junto a los canteros, un lugar para sentarse, esperar a alguien o simplemente dejar que el tiempo pase distinto.'},
+  {diptico: [{foto: 'src/pqm/bancos.webp', w: 1585, h: 992, alt: 'Una persona sentada en el banco semilla, sobre las líneas violetas del piso y a la sombra de las hojas'},
+             {foto: 'src/pqm/gradas.webp', w: 1672, h: 941, alt: 'Una persona lee sentada en las gradas, junto a los canteros y bajo el parasol ondulado'}]},
   {cap: ['03', 'Mirar']},
-  {texto: 'La luz del sol atraviesa los calados con forma de hoja. A medida que cambia la posición del sol, las proyecciones se desplazan. Quedarse un rato permite observar ese cambio.'},
+  {texto: 'El sol atraviesa los calados con forma de hoja y los dibuja en el piso. A medida que avanza el día, esas hojas de luz se mueven, se estiran, se apagan. Quedarse un rato es ver pasar la hora sin mirar el reloj.'},
   {texto: 'Como bajo la copa de un jacarandá, la sombra se llena de manchas de luz. Pero esta copa la construimos nosotros: es la sombra de un oasis artificial.'},
-  {foto: 'src/pqm/luz.webp', clase: 'total protagonista', alt: 'La luz atraviesa la cubierta calada y dibuja hojas de sol sobre el piso, junto a una persona sentada',
-   pie: 'Hojas de luz sobre el piso y las gradas: el oasis cambia con cada hora del día.'}
+  {foto: 'src/pqm/luz.webp', clase: 'total protagonista', alt: 'La luz atraviesa los calados y dibuja una rama de hojas de sol sobre el piso, entre las líneas violetas',
+   pie: 'Hojas de luz sobre el piso: el oasis cambia con cada hora del día.'}
 ];
 var MIRAR_TRANSICION = 'Pasar, quedarse, mirar. Quien cruza el umbral ya no está solo de paso.';
+/* ===== El ciclo del jacarandá, en grande: sobre la pradera cae una semilla, nace el brote, crece el árbol,
+   florece, caen las flores, cae el fruto, se abre y vuelan las semillas. Lo mueve el scroll. ===== */
+var JACA_IMG = {semilla: 'src/ciclo-anim/semilla.webp', brote: 'src/ciclo-anim/brote.webp', arbol: 'src/ciclo-anim/arbol.webp',
+  flor: 'src/ciclo-anim/flor.webp', cerrado: 'src/ciclo-anim/fruto-cerrado.webp', abierto: 'src/ciclo-anim/fruto-abierto.webp'};
+var JACA_PROP = {semilla: 835 / 838, brote: 622 / 845, arbol: 852 / 774, flor: 848 / 737, cerrado: 837 / 803, abierto: 841 / 809};   /* ancho / alto */
+var JACA_ETAPAS = [
+  {desde: 0,    nombre: 'Semilla',        frase: 'Todo empieza pequeño. Una semilla cae sobre la pradera y espera.'},
+  {desde: 0.18, nombre: 'Brote y raíces', frase: 'Abajo, las raíces buscan; arriba, asoma el brote.'},
+  {desde: 0.33, nombre: 'Árbol',          frase: 'Crece la copa que un día va a filtrar el sol.'},
+  {desde: 0.46, nombre: 'Flor',           frase: 'En primavera florece y la avenida se tiñe de violeta. Después, las flores caen.'},
+  {desde: 0.65, nombre: 'Fruto',          frase: 'El fruto madura, cae y se abre como una mano.'},
+  {desde: 0.85, nombre: 'Semilla',        frase: 'Suelta sus semillas al viento, y todo vuelve a empezar.'}
+];
+/* dónde florece la copa y por dónde caen las flores (en fracciones de la caja del árbol) */
+var JACA_FLORES = [[0.22, 0.2], [0.42, 0.08], [0.6, 0.14], [0.8, 0.26], [0.32, 0.36], [0.55, 0.3], [0.72, 0.42], [0.14, 0.42], [0.48, 0.48]];
+var JACA_SEMILLAS = [[-0.34, 0.5], [-0.18, 0.75], [0.12, 0.62], [0.27, 0.45], [-0.06, 0.9]];   /* [hacia dónde vuela (fracción del ancho), qué tan alto] */
+function armarEscenaJacaranda(destino) {
+  var esc = el('div', 'jaca'), peg = el('div', 'jaca-pegado');
+  esc.setAttribute('role', 'img'); esc.setAttribute('aria-label', 'Animación del ciclo del jacarandá sobre la pradera: semilla, brote, árbol, flor, fruto y semilla');
+  var fondoPasto = el('div', 'jaca-pasto atras'), escenario = el('div', 'jaca-escenario'), pasto = el('div', 'jaca-pasto');
+  function sprite(cual, clase) { var i = el('img', 'jaca-sp' + (clase ? ' ' + clase : '')); i.src = JACA_IMG[cual]; i.alt = ''; i.draggable = false; escenario.appendChild(i); return i; }
+  var arbol = sprite('arbol', 'crece'), brote = sprite('brote', 'crece'), semilla = sprite('semilla');
+  var flores = JACA_FLORES.map(function () { return sprite('flor'); });
+  var cerrado = sprite('cerrado'), abierto = sprite('abierto');
+  var semillas = JACA_SEMILLAS.map(function () { return sprite('semilla'); });
+  /* el texto: número, nombre y frase de la etapa, y una tira con las seis */
+  var texto = el('div', 'jaca-texto'), num = el('b', 'jaca-num'), nom = el('h3', 'jaca-nombre'), fr = el('p', 'jaca-frase'), tira = el('div', 'jaca-tira');
+  JACA_ETAPAS.forEach(function (e, k) { tira.appendChild(el('i', '', String(k + 1).padStart(2, '0'))); });
+  texto.appendChild(num); texto.appendChild(nom); texto.appendChild(fr); texto.appendChild(tira);
+  peg.appendChild(fondoPasto); peg.appendChild(escenario); peg.appendChild(pasto); peg.appendChild(texto);
+  esc.appendChild(peg); destino.appendChild(esc);
+
+  var Wd = 0, Hd = 0, G = 0, cx = 0, pastoH = 0, wT = 0, hT = 0, etapa = -1;
+  function medirJaca() {
+    Wd = peg.clientWidth; Hd = peg.clientHeight; if (!Wd || !Hd) return;
+    var cel = Wd <= 720;
+    pastoH = Math.min(Hd * (cel ? 0.3 : 0.36), Wd * 0.4);
+    pasto.style.height = pastoH + 'px'; fondoPasto.style.height = pastoH * 0.8 + 'px';
+    G = Hd - pastoH * 0.4;
+    cx = cel ? Wd * 0.5 : Wd * 0.64;
+    hT = Math.min(Hd * (cel ? 0.56 : 0.8), (cel ? Wd * 0.95 : Wd * 0.56) / JACA_PROP.arbol); wT = hT * JACA_PROP.arbol;
+    function tam(img, w, prop) { img.style.width = w + 'px'; img.style.height = w / prop + 'px'; }
+    tam(arbol, wT, JACA_PROP.arbol);
+    var hB = hT * 0.66; tam(brote, hB * JACA_PROP.brote, JACA_PROP.brote); brote._h = hB;
+    tam(semilla, hT * 0.16, 1);
+    flores.forEach(function (f) { tam(f, wT * 0.12, JACA_PROP.flor); });
+    tam(cerrado, wT * 0.19, JACA_PROP.cerrado); tam(abierto, wT * 0.3, JACA_PROP.abierto);
+    semillas.forEach(function (s) { tam(s, wT * 0.1, 1); });
+    pintarJaca();
+  }
+  function tramo(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
+  function suave(x) { return x * x * (3 - 2 * x); }
+  function caida(x) { return x * x; }
+  function poner(img, x, y, rot, esc, op) {
+    img.style.transform = 'translate(' + (x - img.offsetWidth / 2) + 'px,' + (y - img.offsetHeight / 2) + 'px) rotate(' + (rot || 0) + 'deg) scale(' + (esc == null ? 1 : esc) + ')';
+    img.style.opacity = op == null ? 1 : op;
+  }
+  var tAct = 0;
+  function pintarJaca() {
+    if (!Wd) return;
+    var tt = tAct, reloj = performance.now() / 1000;
+    /* el pasto crece desde abajo al empezar */
+    var tp = suave(tramo(tt, 0, 0.07));
+    pasto.style.transform = 'scaleY(' + (0.15 + 0.85 * tp) + ') skewX(' + (Math.sin(reloj * 0.9) * 0.6) + 'deg)'; pasto.style.opacity = Math.min(1, tp * 2);
+    fondoPasto.style.transform = 'scaleY(' + (0.15 + 0.85 * suave(tramo(tt, 0.02, 0.1))) + ') skewX(' + (Math.sin(reloj * 0.7 + 1) * 0.9) + 'deg)'; fondoPasto.style.opacity = 0.55 * tramo(tt, 0.02, 0.08);
+    /* 01 la semilla cae planeando y se hunde en la tierra */
+    var s1 = tramo(tt, 0.03, 0.15), s2 = tramo(tt, 0.16, 0.22);
+    var ys = -Hd * 0.1 + (G - pastoH * 0.22 + Hd * 0.1) * suave(s1);
+    poner(semilla, cx + Math.sin(s1 * Math.PI * 3) * Wd * 0.07 * (1 - s1), ys + s2 * semilla.offsetHeight * 0.5,
+      Math.sin(s1 * Math.PI * 4) * 28 * (1 - s1), 1 - 0.55 * s2, s1 > 0 ? 1 - s2 : 0);
+    /* 02 nace el brote: crece desde la tierra (las raíces quedan dentro del pasto) */
+    var b1 = tramo(tt, 0.17, 0.32), b2 = tramo(tt, 0.3, 0.4);
+    var hB = brote._h; brote.style.transformOrigin = '50% 62%';
+    brote.style.transform = 'translate(' + (cx - brote.offsetWidth / 2) + 'px,' + (G - pastoH * 0.12 - hB * 0.62) + 'px) scale(' + ((0.05 + 0.95 * suave(b1)) * (1 + 0.6 * suave(b2))) + ') rotate(' + (Math.sin(reloj * 1.3) * 1.6 * suave(b1)) + 'deg)';
+    brote.style.opacity = b1 > 0 ? (1 - suave(b2)) : 0;
+    /* 03 el árbol: toma el lugar del brote y crece hasta ser grande */
+    var a1 = tramo(tt, 0.3, 0.47);
+    arbol.style.transformOrigin = '50% 97%';
+    arbol.style.transform = 'translate(' + (cx - wT / 2) + 'px,' + (G - hT * 0.97) + 'px) scale(' + (0.4 + 0.6 * suave(a1)) + ') rotate(' + (Math.sin(reloj * 0.6) * 0.45) + 'deg)';
+    arbol.style.opacity = suave(tramo(tt, 0.3, 0.38));
+    var top = G - hT * 0.97, izq = cx - wT / 2;
+    /* 04 florece: aparecen flores en la copa… y después caen girando hasta el pasto */
+    flores.forEach(function (f, k) {
+      var px = izq + JACA_FLORES[k][0] * wT, py = top + JACA_FLORES[k][1] * hT;
+      var aparece = suave(tramo(tt, 0.46 + k * 0.012, 0.51 + k * 0.012));
+      var cae = tramo(tt, 0.53 + k * 0.014, 0.62 + k * 0.014);
+      var suelo = G - pastoH * 0.3 + ((k * 37) % 5) * pastoH * 0.05;
+      var x = px + Math.sin(cae * Math.PI * 2.4 + k) * wT * 0.08 + suave(cae) * (k % 2 ? 1 : -1) * wT * 0.12 + Math.sin(reloj * 1.1 + k) * wT * 0.006 * (1 - cae);
+      var y = py + (suelo - py) * (0.35 * cae + 0.65 * caida(cae));
+      var esc = (0.3 + 0.7 * aparece) * (1 - 0.15 * cae);
+      var se = tramo(tt, 0.84, 0.92);
+      poner(f, x, y, cae * (k % 2 ? 220 : -180) + (1 - aparece) * 40, aparece > 0 ? esc : 0.3, aparece * (1 - se));
+    });
+    /* 05 el fruto: cuelga de una rama, madura, cae y se abre */
+    var hx = izq + wT * 0.66, hy = top + hT * 0.46;
+    var f1 = suave(tramo(tt, 0.66, 0.72)), f2 = tramo(tt, 0.74, 0.8), f3 = suave(tramo(tt, 0.8, 0.86));
+    var sueloF = G - pastoH * 0.38;
+    var rebote = f2 >= 1 ? Math.sin(tramo(tt, 0.8, 0.83) * Math.PI) * cerrado.offsetHeight * 0.12 : 0;
+    var yf = hy + (sueloF - hy) * caida(f2) - rebote, xf = hx + f2 * wT * 0.06;
+    poner(cerrado, xf, yf, Math.sin(tt * 90) * 4 * (1 - f2) + f2 * 14, 0.2 + 0.8 * f1, f1 > 0 ? 1 - f3 : 0);
+    poner(abierto, xf, sueloF - abierto.offsetHeight * 0.1, 8, 0.9 + 0.1 * f3, f3 * (1 - tramo(tt, 0.95, 1) * 0.3));
+    /* 06 las semillas vuelan desde el fruto y bajan planeando; la última vuelve al centro, donde empezó todo */
+    semillas.forEach(function (s, k) {
+      var v = tramo(tt, 0.86 + k * 0.018, 0.97 + k * 0.006);
+      var dx = JACA_SEMILLAS[k][0] * Wd, alto = JACA_SEMILLAS[k][1] * Hd * 0.35;
+      if (k === JACA_SEMILLAS.length - 1) dx = cx - xf;   /* esta cae donde nació el árbol */
+      var x = xf + dx * suave(v) + Math.sin(v * Math.PI * 3 + k) * Wd * 0.02;
+      var y = sueloF + (G - pastoH * 0.25 - sueloF) * v - Math.sin(v * Math.PI) * alto;
+      poner(s, x, y, v * (k % 2 ? 300 : -260), 0.5 + 0.5 * Math.min(1, v * 3), v > 0 ? 1 : 0);
+    });
+    /* el texto sigue a la etapa */
+    var e = 0; JACA_ETAPAS.forEach(function (x, k) { if (tt >= x.desde) e = k; });
+    if (e !== etapa) {
+      etapa = e; var d = JACA_ETAPAS[e];
+      num.textContent = String(e + 1).padStart(2, '0');
+      nom.textContent = d.nombre + (e === JACA_ETAPAS.length - 1 ? ' ↺' : '');
+      fr.textContent = d.frase;
+      Array.prototype.forEach.call(tira.children, function (i, k) { i.className = k < e ? 'paso' : (k === e ? 'ahora' : ''); });
+      texto.classList.remove('cambia'); texto.offsetWidth; texto.classList.add('cambia');
+    }
+  }
+  var tObj = 0, andando = false, enVista = false;
+  function leerJaca() {
+    var r = esc.getBoundingClientRect(), rc = contenido.getBoundingClientRect();
+    var recorrido = esc.offsetHeight - peg.offsetHeight;
+    tObj = recorrido > 0 ? Math.max(0, Math.min(1, (rc.top - r.top) / recorrido)) : 0;
+  }
+  function cuadroJaca() {
+    leerJaca();
+    tAct += (tObj - tAct) * 0.075;   /* inercia: la escena llega suave a donde está el scroll */
+    if (Math.abs(tObj - tAct) < 0.0002) tAct = tObj;
+    pintarJaca();
+    if (enVista) requestAnimationFrame(cuadroJaca); else andando = false;
+  }
+  function alMover() { if (andando) return; andando = true; requestAnimationFrame(cuadroJaca); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { enVista = e.isIntersecting; if (enVista) alMover(); }); }, {root: contenido}).observe(esc);
+  else enVista = true;
+  contenido.addEventListener('scroll', alMover, {passive: true});
+  window.addEventListener('resize', function () { medirJaca(); alMover(); });
+  var listas = 0, todas = escenario.querySelectorAll('img');
+  todas.forEach(function (i) { if (i.complete) listas++; else i.addEventListener('load', function () { if (++listas >= todas.length) medirJaca(); }); });
+  setTimeout(function () { medirJaca(); alMover(); }, 0);
+  setTimeout(function () { medirJaca(); alMover(); }, 700);   /* después de que la sección terminó de abrirse */
+}
+/* fichas técnicas: las cinco láminas del anteproyecto */
+var FICHAS = [
+  {nombre: 'Flor central',          sub: 'Cubierta y gradas',    texto: 'El corazón del oasis. Cinco pétalos de chapa calada se abren sobre tres columnas cada uno. Debajo, las gradas brotan del piso alrededor del cantero, como las raíces de la flor que asoman a la superficie.', imagen: 'src/fichas/ficha-1.webp'},
+  {nombre: 'Parasol ondulado',      sub: 'Cubierta modular',     texto: 'Una rama de hojas que acompaña el paso. Cinco módulos ondulan sobre el recorrido, cada uno con sus propias columnas; abajo, la grada sube del suelo siguiendo la misma onda.', imagen: 'src/fichas/ficha-2.webp'},
+  {nombre: 'Banco semilla',         sub: 'Mobiliario de cemento', texto: 'Donde empieza la pausa. Dos piezas de cemento, una larga y curva y otra cóncava, se apoyan juntas como una semilla abierta sobre las líneas del piso.', imagen: 'src/fichas/ficha-3.webp'},
+  {nombre: 'Grada ondulada',        sub: 'Gradas y canteros',    texto: 'Las gradas nunca se apoyan: nacen del piso. Suben en tres niveles, como raíces que emergen de la tierra, y entre ellas dejan canteros donde crece la flora nativa.', imagen: 'src/fichas/ficha-4.webp'},
+  {nombre: 'Encastres y fijaciones', sub: 'Detalles de montaje', texto: 'Lo que no se ve sostiene todo. Placas, pernos y juntas abiertas para que cada pieza se afirme en la tierra y deje correr el agua.', imagen: 'src/fichas/ficha-5.webp'}
+];
+var FICHAS_TEXTO = 'Del árbol salieron las formas; de las formas, las piezas. Nada se apoya sobre la plaza como un objeto ajeno: las gradas brotan del piso como las raíces de la flor que asoman a la superficie, los bancos descansan como semillas y las cubiertas se abren como pétalos y ramas. Chapa calada, acero y cemento: un oasis que se puede construir, apoyar y habitar.';
+/* Fichas técnicas: pestañas, una lámina grande y un visor a pantalla completa con zoom */
+var visorFicha = null;
+function abrirVisorFicha(i) {
+  if (!visorFicha) {
+    visorFicha = el('div', 'visor-ficha'); visorFicha.setAttribute('role', 'dialog'); visorFicha.setAttribute('aria-modal', 'true');
+    var barra = el('div', 'visor-barra'), titulo = el('span', 'visor-titulo'), cont = el('div', 'visor-botones');
+    var ant = el('button', '', '←'), sig = el('button', '', '→'), zoom = el('button', 'visor-zoom', 'Acercar'), cer = el('button', 'visor-cerrar', 'Cerrar ×');
+    [ant, sig, zoom, cer].forEach(function (b) { b.type = 'button'; cont.appendChild(b); });
+    ant.setAttribute('aria-label', 'Ficha anterior'); sig.setAttribute('aria-label', 'Ficha siguiente');
+    barra.appendChild(titulo); barra.appendChild(cont);
+    var area = el('div', 'visor-area'), img = el('img'); img.alt = ''; area.appendChild(img);
+    visorFicha.appendChild(barra); visorFicha.appendChild(area); document.body.appendChild(visorFicha);
+    visorFicha._ir = function (n) {
+      n = (n + FICHAS.length) % FICHAS.length; visorFicha._i = n;
+      img.src = FICHAS[n].imagen; img.alt = 'Ficha técnica: ' + FICHAS[n].nombre;
+      titulo.textContent = String(n + 1).padStart(2, '0') + ' / ' + String(FICHAS.length).padStart(2, '0') + '  ·  ' + FICHAS[n].nombre;
+    };
+    function zoomear(si, ev) {
+      var r = area.getBoundingClientRect();
+      var fx = ev ? (ev.clientX - r.left + area.scrollLeft) / area.scrollWidth : 0.5, fy = ev ? (ev.clientY - r.top + area.scrollTop) / area.scrollHeight : 0.5;
+      visorFicha.classList.toggle('cerca', si); zoom.textContent = si ? 'Alejar' : 'Acercar';
+      if (si) { area.scrollLeft = fx * area.scrollWidth - area.clientWidth / 2; area.scrollTop = fy * area.scrollHeight - area.clientHeight / 2; }
+    }
+    img.addEventListener('click', function (ev) { zoomear(!visorFicha.classList.contains('cerca'), ev); });
+    zoom.addEventListener('click', function () { zoomear(!visorFicha.classList.contains('cerca')); });
+    ant.addEventListener('click', function () { zoomear(false); visorFicha._ir(visorFicha._i - 1); });
+    sig.addEventListener('click', function () { zoomear(false); visorFicha._ir(visorFicha._i + 1); });
+    cer.addEventListener('click', cerrarVisorFicha);
+    /* Escape cierra el visor (y no la sección); las flechas pasan de ficha */
+    window.addEventListener('keydown', function (e) {
+      if (!visorFicha.classList.contains('abierto')) return;
+      if (e.key === 'Escape') { cerrarVisorFicha(); e.stopImmediatePropagation(); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { sig.click(); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { ant.click(); e.preventDefault(); }
+    }, true);
+  }
+  visorFicha.classList.remove('cerca'); visorFicha.querySelector('.visor-zoom').textContent = 'Acercar';
+  visorFicha._ir(i);
+  visorFicha.style.setProperty('--tinta', getComputedStyle(abierta).getPropertyValue('--tinta'));
+  visorFicha.classList.add('abierto');
+  visorFicha.querySelector('.visor-cerrar').focus();
+}
+function cerrarVisorFicha() { if (visorFicha) visorFicha.classList.remove('abierto'); }
+function armarFichas(destino) {
+  /* las fichas pasan de a una mientras se baja: la lámina grande a la derecha, su texto a la izquierda */
+  var esc = el('div', 'fichas-escena'), peg = el('div', 'fichas-pegado'), info = el('div', 'fichas-info'), pista = el('div', 'fichas-pista'), indice = el('div', 'fichas-indice');
+  var N = FICHAS.length, hojas = [], textos = [], puntos = [];
+  esc.style.height = (N * 90 + 30) + 'vh';
+  FICHAS.forEach(function (f, k) {
+    var nn = String(k + 1).padStart(2, '0');
+    var h = el('button', 'ficha-lamina'); h.type = 'button'; h.setAttribute('aria-label', 'Ver en grande la ficha ' + nn + ': ' + f.nombre);
+    var im = el('img'); im.src = f.imagen; im.alt = 'Ficha técnica ' + nn + ': ' + f.nombre + ' (' + f.sub + ')'; im.draggable = false; h.appendChild(im);
+    h.appendChild(el('span', 'ficha-lupa', W <= 720 ? 'Tocá para ver en grande' : 'Ver en grande'));
+    h.addEventListener('click', function () { abrirVisorFicha(k); });
+    pista.appendChild(h); hojas.push(h);
+    var tx = el('div', 'ficha-texto'); tx.appendChild(el('b', 'ficha-num', 'Lámina ' + nn + ' / ' + String(N).padStart(2, '0')));
+    tx.appendChild(el('h4', 'ficha-nombre', f.nombre)); tx.appendChild(el('p', 'ficha-sub', f.sub)); tx.appendChild(el('p', 'ficha-desc', f.texto));
+    info.appendChild(tx); textos.push(tx);
+    var pu = el('button'); pu.type = 'button'; pu.appendChild(el('small', '', nn)); pu.appendChild(document.createTextNode(f.nombre));
+    pu.addEventListener('click', function () { irFicha(k); }); indice.appendChild(pu); puntos.push(pu);
+  });
+  peg.appendChild(info); peg.appendChild(pista); peg.appendChild(indice);
+  esc.appendChild(peg); destino.appendChild(esc);
+  var Wd = 0, Hd = 0, lamW = 0, lamH = 0, x0 = 0, y0 = 0, paso = 0, cel = false;
+  function medir() {
+    Wd = peg.clientWidth; Hd = peg.clientHeight; if (!Wd) return;
+    cel = Wd <= 720;
+    if (cel) {
+      lamW = Wd - 32; lamH = lamW / 1.4144;
+      x0 = Wd / 2; y0 = Math.min(Hd - lamH / 2 - 92, Hd * 0.6);
+      paso = lamW + 18;
+    } else {
+      var textoW = Math.min(420, Wd * 0.28), margen = Math.max(28, Wd * 0.04);
+      lamW = Math.min(Wd - textoW - margen * 2 - 48, (Hd - 190) * 1.4144); lamH = lamW / 1.4144;
+      x0 = Wd - margen - lamW / 2; y0 = Hd / 2 - 10;
+      paso = lamW * 0.62;
+      info.style.width = textoW + 'px';
+    }
+    hojas.forEach(function (h) { h.style.width = lamW + 'px'; h.style.height = lamH + 'px'; });
+    pintar();
+  }
+  function suave(x) { return x * x * (3 - 2 * x); }
+  var pos = 0, obj = 0, andando = false, visible = false, activa = -1;
+  function leer() {
+    var r = esc.getBoundingClientRect(), rc = contenido.getBoundingClientRect();
+    var rec = esc.offsetHeight - peg.offsetHeight;
+    var t = rec > 0 ? Math.max(0, Math.min(1, (rc.top - r.top) / rec)) : 0;
+    /* cada lámina se queda quieta un momento antes de pasar a la siguiente */
+    var v = t * (N - 1), k = Math.floor(v), f = v - k;
+    obj = Math.min(N - 1, k + suave(Math.max(0, Math.min(1, (f - 0.2) / 0.6))));
+  }
+  function pintar() {
+    if (!Wd) return;
+    hojas.forEach(function (h, k) {
+      var d = k - pos, ad = Math.abs(d);
+      var x = x0 + d * paso + (d < 0 ? d * paso * 0.35 : 0);
+      var s = 1 - 0.22 * Math.min(1, ad), op = d < 0 ? Math.max(0, 1 - ad * 2.6) : Math.max(0, 1 - Math.max(0, ad - 0.15) * 0.75);
+      if (cel) { x = x0 + d * paso; s = 1 - 0.08 * Math.min(1, ad); op = Math.max(0, 1 - ad * 0.9); }
+      h.style.transform = 'translate(' + (x - lamW / 2) + 'px,' + (y0 - lamH / 2) + 'px) scale(' + s + ') rotate(' + (d * -1.2) + 'deg)';
+      h.style.opacity = op; h.style.zIndex = String(10 - Math.round(ad * 2));
+      h.style.pointerEvents = ad < 0.5 ? 'auto' : 'none'; h.tabIndex = ad < 0.5 ? 0 : -1;
+    });
+    textos.forEach(function (tx, k) {
+      var d = k - pos, ad = Math.abs(d);
+      tx.style.opacity = Math.max(0, 1 - ad * (cel ? 2.4 : 1.7));
+      tx.style.transform = 'translateY(' + (d * 40) + 'px)';
+      tx.style.visibility = ad < 0.6 ? 'visible' : 'hidden';
+    });
+    var a = Math.round(pos);
+    if (a !== activa) { activa = a; puntos.forEach(function (p, k) { p.className = k === a ? 'ahora' : (k < a ? 'paso' : ''); }); }
+  }
+  function cuadro() {
+    leer();
+    pos += (obj - pos) * 0.1;
+    if (Math.abs(obj - pos) < 0.001) pos = obj;
+    pintar();
+    if (visible && pos !== obj) requestAnimationFrame(cuadro); else andando = false;
+  }
+  function mover() { if (andando) return; andando = true; requestAnimationFrame(cuadro); }
+  function irFicha(k) {
+    var r = esc.getBoundingClientRect(), rc = contenido.getBoundingClientRect();
+    var rec = esc.offsetHeight - peg.offsetHeight;
+    contenido.scrollTo({top: contenido.scrollTop + (r.top - rc.top) + rec * (k / (N - 1)), behavior: 'smooth'});
+  }
+  contenido.addEventListener('scroll', mover, {passive: true});
+  window.addEventListener('resize', function () { medir(); mover(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) mover(); }); }, {root: contenido}).observe(esc);
+  else visible = true;
+  setTimeout(medir, 0); setTimeout(medir, 700);
+}
 /* ===== (4) Del jacarandá al sistema ===== */
 var CICLO = [
   {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'},
@@ -1065,16 +1508,16 @@ var CICLO = [
   {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'}
 ];
 var SISTEMA_TEXTO = [
-  'Sobre Figueroa Alcorta, los jacarandás acompañan a quienes van y vienen. En primavera tiñen la avenida de violeta y, bajo sus copas, la luz llega filtrada, en manchas.',
-  'Si íbamos a construir un oasis artificial, tenía que nacer de un árbol del lugar. Del jacarandá tomamos dos cosas: su ciclo, para ordenar el recorrido, y su hoja, para dar forma a los calados.'
+  'Sobre Figueroa Alcorta, los jacarandás acompañan a quienes van y vienen. En primavera tiñen la avenida de violeta y, bajo sus copas, el sol no cae: se filtra, se quiebra, llega en manchas.',
+  'Si íbamos a construir un oasis artificial, tenía que nacer de un árbol del lugar. Del jacarandá tomamos dos cosas: su ciclo, para ordenar el recorrido, y su hoja, para darle forma a la luz.'
 ];
-var CICLO_TEXTO = 'Un jacarandá también cruza umbrales: de semilla a brote, de brote a árbol, de flor a fruto. El fruto se abre, suelta sus semillas y todo vuelve a empezar.';
-var PLAZA_TEXTO = 'Llevamos ese ciclo al recorrido que empieza en el umbral del puente. Los bancos del inicio son semillas: el primer lugar donde detenerse. Las líneas del piso crecen como raíces y nos llevan hacia adentro. Al final, el recorrido florece en la cubierta central.';
-var HOJA_TEXTO = 'La hoja del jacarandá está hecha de muchas hojitas alargadas que dejan pasar la luz entre ellas. Esa forma se volvió el calado de nuestras cubiertas: cada abertura es una hoja, y por cada hoja entra el sol.';
+var CICLO_TEXTO = 'Un jacarandá también cruza umbrales: de semilla a brote, de brote a árbol, de flor a fruto. El fruto se abre, suelta sus semillas y todo vuelve a empezar. Nada en él es quieto; todo es tránsito, como la plaza.';
+var PLAZA_TEXTO = 'Llevamos ese ciclo al recorrido que nace en el umbral del puente. Los bancos del inicio son semillas: el primer lugar donde detenerse. Las líneas del piso crecen como raíces y nos llevan hacia adentro; y donde esas raíces asoman a la superficie, el suelo se levanta y se vuelve grada. Al final, el recorrido florece en la cubierta central, donde el sol se vuelve sombra.';
+var HOJA_TEXTO = 'La hoja del jacarandá está hecha de muchas hojitas alargadas que dejan pasar el sol entre ellas. Esa forma se volvió el calado de nuestras cubiertas: cada abertura es una hoja, y por cada hoja entra un pedazo de cielo.';
 /* llamadas sobre la planta de implantación (x, y en % de la imagen); aparecen en este orden siguiendo el recorrido desde el puente */
 var LLAMADAS = [
   {nombre: 'Semilla', texto: 'Los bancos del umbral, donde empieza la pausa.', x: 41.5, y: 31, lado: 'arriba'},
-  {nombre: 'Raíces', texto: 'Las líneas del piso, que llevan del paso a la estadía.', x: 57.2, y: 31.8, lado: 'abajo'},
+  {nombre: 'Raíces', texto: 'Las líneas del piso y las gradas que brotan del suelo: llevan del paso a la estadía.', x: 57.2, y: 31.8, lado: 'abajo'},
   {nombre: 'Floración', texto: 'La cubierta central, el corazón del oasis.', x: 72.5, y: 39.4, lado: 'arriba'}
 ];
 var PIEZA_CIERRE = 'Así, el árbol se volvió sistema: un ciclo que se recorre y una hoja que filtra la luz. Faltaba lo más importante: estar ahí cuando el sol la atraviesa.';
@@ -1087,19 +1530,7 @@ function armarSistema() {
   var b0 = bloque(); cabecera(b0, 'sistema', 'Del jacarandá', 'al sistema'); parrafos(b0, SISTEMA_TEXTO);
   /* (01) el ciclo */
   var b1 = bloque(); b1.appendChild(capitulo('01', 'El ciclo ', 'del jacarandá')); b1.appendChild(el('p', 'fl-bajada', CICLO_TEXTO));
-  var ciclo = el('div', 'ciclo'), fila = el('div', 'ciclo-fila');
-  CICLO.forEach(function (e, k) {
-    var f = el('figure', 'etapa' + (e.cerca ? ' cerca' : '')), lam = revela(el('div', 'lam')), im = el('img');
-    im.src = e.imagen; im.alt = e.nombre + ' del jacarandá'; lam.appendChild(im); f.appendChild(lam);
-    var cap = el('figcaption'); cap.appendChild(el('b', '', String(k + 1).padStart(2, '0'))); cap.appendChild(document.createTextNode(e.nombre + (k === CICLO.length - 1 ? ' ↺' : ''))); f.appendChild(cap);
-    fila.appendChild(f);
-  });
-  ciclo.appendChild(fila);
-  /* flecha de vuelta: de la última semilla a la primera */
-  var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
-  sv.setAttribute('class', 'vuelta'); sv.setAttribute('viewBox', '0 0 1000 60'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('aria-hidden', 'true');
-  sv.innerHTML = '<path d="M917 4 C917 52, 917 52, 860 52 L140 52 C83 52, 83 52, 83 10" fill="none" stroke="#696b22" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M76 18 L83 4 L90 18" fill="none" stroke="#696b22" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
-  ciclo.appendChild(sv); todo.appendChild(ciclo);
+  armarEscenaJacaranda(todo);
   var dip = el('div', 'diptico-fruto');
   [['src/ciclo/fruto-cerrado.webp', 'Fruto cerrado de jacarandá'], ['src/ciclo/fruto-abierto.webp', 'Cápsula abierta de jacarandá']].forEach(function (d) {
     var f = el('figure'), lam = revela(el('div', 'lam')), im = el('img'); im.src = d[0]; im.alt = d[1]; lam.appendChild(im); f.appendChild(lam); f.appendChild(el('figcaption', '', d[1])); dip.appendChild(f);
@@ -1143,6 +1574,11 @@ function armarSistema() {
     var f = el('figure', d[0]), lam = revela(el('div', 'lam')), im = el('img'); im.src = d[1]; im.alt = d[2]; lam.appendChild(im); f.appendChild(lam); f.appendChild(el('figcaption', '', d[3])); det.appendChild(f);
   });
   todo.appendChild(det);
+  /* (04) de la idea al detalle: la foto de la pieza construida y las fichas técnicas */
+  var b4 = bloque(); var c4 = capitulo('04', 'De la idea ', 'al detalle'); c4.appendChild(el('p', '', 'Fichas técnicas del anteproyecto')); b4.appendChild(c4); b4.appendChild(el('p', 'fl-bajada', FICHAS_TEXTO));
+  var fc = revela(el('figure', 'foto-ancha ancha')), fci = el('img'); fci.src = 'src/pqm/columna-grada.webp'; fci.alt = 'Una columna del parasol se apoya sobre la grada de cemento, entre los canteros con flora nativa'; fc.appendChild(fci); todo.appendChild(fc);
+  todo.appendChild(el('p', 'pie-render', 'La columna apoya sobre la grada; el cantero acompaña su curva.'));
+  armarFichas(todo);
   cierre(bloque(), 'sistema', PIEZA_CIERRE);
   contenido.appendChild(todo);
   if ('IntersectionObserver' in window) {
@@ -1192,7 +1628,8 @@ function armarMirar() {
 /* ===== (6) Bitácora digital =====
    cada página es una A4 apaisada (una imagen por página, en orden). Mientras la lista esté vacía se ve un libro de muestra. */
 /* calada = la página tiene un calado: por la flor se ve la página de abajo
-   soloDoble = el dorso de la tapa (se ve solo con el libro abierto en dos páginas) */
+   filmina = hoja transparente (acetato): se ve el mapa de la página de abajo y, al pasarla, queda sola del otro lado
+   soloDoble = el dorso de una hoja calada o de una filmina (se ve solo con el libro abierto en dos páginas) */
 var BITACORA_PAGINAS = [
   {src: 'src/bitacora/pag-01.webp', calada: true},
   {src: 'src/bitacora/pag-02.webp', calada: true, soloDoble: true},
@@ -1206,18 +1643,22 @@ var BITACORA_PAGINAS = [
   {src: 'src/bitacora/pag-10.webp'},
   {src: 'src/bitacora/pag-11.webp'},
   {src: 'src/bitacora/pag-12.webp'},
-  {src: 'src/bitacora/pag-13.webp'},
-  {src: 'src/bitacora/pag-14.webp'},
+  {src: 'src/bitacora/pag-13.webp', filmina: true},
+  {src: 'src/bitacora/pag-14.webp', filmina: true, soloDoble: true},
   {src: 'src/bitacora/pag-15.webp'},
   {src: 'src/bitacora/pag-16.webp'},
   {src: 'src/bitacora/pag-17.webp'},
   {src: 'src/bitacora/pag-18.webp'},
   {src: 'src/bitacora/pag-19.webp'},
   {src: 'src/bitacora/pag-20.webp'},
-  {src: 'src/bitacora/pag-21.webp'}
+  {src: 'src/bitacora/pag-21.webp', filmina: true},
+  {src: 'src/bitacora/pag-22.webp', filmina: true, soloDoble: true},
+  {src: 'src/bitacora/pag-23.webp'},
+  {src: 'src/bitacora/pag-24.webp'},
+  {src: 'src/bitacora/pag-25.webp'}
 ];
 var BITACORA_TEXTO = [
-  'La bitácora guarda el camino hasta el oasis: los recorridos por la plaza, los dibujos del jacarandá, las pruebas de calado y las decisiones que fuimos tomando.',
+  'La bitácora es el recorrido de toda la tesis. Empieza en los lagos de los Bosques de Palermo, atraviesa una ciudad que no se detiene y llega al umbral de Plaza Australia. Acá quedaron las preguntas, los mapas, los desvíos y las decisiones que nos trajeron hasta el oasis artificial.',
   'Hojeala a tu ritmo: tocá el lado derecho para pasar la página y el izquierdo para volver.'
 ];
 var bitacoraLista = false, libroIr = null;
@@ -1228,20 +1669,21 @@ function armarBitacora() {
   parrafos(caja, BITACORA_TEXTO);
   var muestra = !BITACORA_PAGINAS.length;
   var todas = muestra ? (function () { var l = [{tapa: true}]; for (var k = 1; k <= 11; k++) l.push({n: k}); return l; })() : BITACORA_PAGINAS, paginas = todas;
-  var zona = el('div', 'libro-zona'); zona.tabIndex = 0; zona.setAttribute('role', 'region'); zona.setAttribute('aria-label', 'Bitácora: tocá a la derecha para pasar la página, a la izquierda para volver');
-  var libro = el('div', 'libro'); zona.appendChild(libro); caja.appendChild(zona);
+  var escena = el('div', 'libro-escena'), zona = el('div', 'libro-zona'); zona.tabIndex = 0; zona.setAttribute('role', 'region'); zona.setAttribute('aria-label', 'Bitácora: tocá a la derecha para pasar la página, a la izquierda para volver');
+  var libro = el('div', 'libro'); zona.appendChild(libro); escena.appendChild(zona); caja.appendChild(escena);
   var ctl = el('div', 'libro-control'), ant = el('button', '', '←'), sig = el('button', '', '→'), rot = el('span');
   ant.type = sig.type = 'button'; ant.setAttribute('aria-label', 'Página anterior'); sig.setAttribute('aria-label', 'Página siguiente');
   ant.style.setProperty('--dx', '-6px'); sig.style.setProperty('--dx', '6px');
-  ctl.appendChild(ant); ctl.appendChild(rot); ctl.appendChild(sig); caja.appendChild(ctl);
+  ctl.appendChild(ant); ctl.appendChild(rot); ctl.appendChild(sig); escena.appendChild(ctl);
   if (muestra) caja.appendChild(el('p', 'pie', 'Libro de muestra: las páginas de la bitácora se suman acá.'));
   contenido.appendChild(caja);
 
   function cara(pg, atras) {
-    var c = el('div', 'cara' + (atras ? ' atras' : '') + (pg && pg.calada ? ' calada' : ''));
+    var c = el('div', 'cara' + (atras ? ' atras' : '') + (pg && pg.calada ? ' calada' : '') + (pg && pg.filmina ? ' filmina' : ''));
     if (pg && pg.src) { var im = el('img'); im.src = pg.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; c.appendChild(im); }
     else if (pg && pg.tapa) { var t = el('div', 'pag-vacia tapa'); t.appendChild(el('small', '', 'Oasis Artificiales · Plaza Australia · 2026')); t.appendChild(el('b', '', 'Bitácora digital')); c.appendChild(t); }
-    else if (pg && !pg.blanca) { var v = el('div', 'pag-vacia'); v.appendChild(el('small', '', 'Bitácora digital')); v.appendChild(el('b', '', String(pg.n).padStart(2, '0'))); c.appendChild(v); }
+    else if (pg && pg.blanca) c.style.background = '#b4abe7';   /* la contratapa: el mismo lila de la tapa */
+    else if (pg) { var v = el('div', 'pag-vacia'); v.appendChild(el('small', '', 'Bitácora digital')); v.appendChild(el('b', '', String(pg.n).padStart(2, '0'))); c.appendChild(v); }
     return c;
   }
   var modo = '', hojas = [], t = 0, max = 0;
@@ -1260,13 +1702,40 @@ function armarBitacora() {
       if (modo === 'doble') h.appendChild(cara(paginas[k * por + 1] || {n: 0, blanca: true}, true));
       libro.appendChild(h); hojas.push(h);
     }
+    /* la tapa (y en la compu también la última hoja, que cierra el libro) es de cartón duro */
+    hojas.forEach(function (h, k) {
+      if (k === 0 || (modo === 'doble' && k === hojas.length - 1)) {
+        h.classList.add('dura'); ['der', 'sup', 'inf'].forEach(function (c) { h.appendChild(el('i', 'canto ' + c)); });
+      }
+    });
     max = modo === 'doble' ? hojas.length : hojas.length - 1;
     t = modo === 'doble' ? Math.min(max, Math.ceil(pagina / 2)) : Math.min(max, pagina);
     pintar(-1);
   }
+  /* el libro es lo más grande posible: todo el ancho disponible, sin pasarse del alto de la pantalla */
+  function medir() {
+    var cw = contenido.clientWidth; if (!cw) return;
+    var gut = W <= 720 ? 16 : 24, prop = modo === 'doble' ? 594 / 210 : 297 / 210;
+    var ancho = Math.round(Math.min(W <= 720 ? cw - 2 * gut : cw * 0.8, Math.max(260, innerHeight - 230) * prop));
+    escena.style.setProperty('--cw', cw + 'px');
+    libro.style.width = ctl.style.width = ancho + 'px';
+  }
   function capas() { hojas.forEach(function (h, k) { h.style.zIndex = k < t ? k + 1 : hojas.length - k; }); }
+  /* abanico: las hojas no quedan planas, se abren desde el lomo; las de más arriba se levantan más.
+     al pasar el mouse, la hoja que se va a pasar se levanta un poco más */
+  var lado = 0;
+  function angulos() {
+    var doble = modo === 'doble', L = doble ? 30 : 6, paso = doble ? 5 : 2;
+    hojas.forEach(function (h, k) {
+      var a, j;
+      if (k < t) { j = t - 1 - k; a = doble ? -180 + Math.max(0.6, L - j * paso) + (j === 0 && lado < 0 ? 13 : 0) : -180; }
+      else { j = k - t; a = -Math.max(doble ? 0.6 : 0, L - j * paso) - (doble && j === 0 && lado > 0 ? 13 : 0); }
+      h.style.transform = (doble ? 'rotateX(14deg) ' : 'rotateX(10deg) ') + 'rotateY(' + a + 'deg)';
+    });
+  }
   function pintar(mueve) {
     hojas.forEach(function (h, k) { h.classList.toggle('vuelta', k < t); });
+    angulos();
     capas();
     if (mueve > -1) {
       var h = hojas[mueve]; h.style.zIndex = hojas.length + 2; h.classList.add('gira');
@@ -1290,6 +1759,11 @@ function armarBitacora() {
     var r = libro.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
     ir(x < 0.5 ? -1 : 1);
   });
+  zona.addEventListener('mousemove', function (e) {
+    var r = libro.getBoundingClientRect(), nl = (e.clientX - r.left) / r.width < 0.5 ? -1 : 1;
+    if (nl !== lado) { lado = nl; angulos(); }
+  });
+  zona.addEventListener('mouseleave', function () { lado = 0; angulos(); });
   zona.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(1); } });
   var x0 = null;
   zona.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
@@ -1297,8 +1771,8 @@ function armarBitacora() {
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) { ir(dx < 0 ? 1 : -1); e.preventDefault(); }
   });
-  window.addEventListener('resize', construir);
-  construir();
+  window.addEventListener('resize', function () { construir(); medir(); });
+  construir(); medir(); requestAnimationFrame(medir); setTimeout(medir, 700);
 }
 var entregaLista = false;
 function capitulo(n, titulo, fina, id) {
@@ -1330,7 +1804,7 @@ function armarEntrega() {
   /* el OA conserva sus proporciones: se agranda hasta que las letras ocupan buena parte de la pantalla */
   function medirOA() {
     var w = pant.clientWidth, hh = pant.clientHeight;
-    var ancho = Math.min(w * (w <= 720 ? 1.5 : 1.12), hh * 0.72 / 0.573 * 1600 / 770);
+    var ancho = Math.min(w * (w <= 720 ? 1.75 : 2.3), hh * 3.9);   /* las letras ocupan ~80% del ancho (o ~70% del alto) */
     tamOA = [ancho, ancho * 770 / 1600];
     marcos = marcos.filter(function (m) { return m.isConnected; }); marcos.forEach(medirUno);
   }
@@ -1432,7 +1906,7 @@ function mostrarFlor(i) {
   ficha.appendChild(el('p', 'cientifico', f.cientifico));
   ficha.appendChild(el('p', 'origen', 'Origen: ' + f.origen));
   var meses = el('div', 'meses');
-  for (var m = 1; m <= 12; m++) { var c = el('i'); if (enFlor(f, m)) c.style.background = '#a8c2e5'; meses.appendChild(c); }
+  for (var m = 1; m <= 12; m++) { var c = el('i'); if (enFlor(f, m)) c.style.background = 'var(--tinta)'; meses.appendChild(c); }
   ficha.appendChild(meses);
   var mt = el('div', 'meses-txt'); mt.appendChild(el('span', '', 'ene')); mt.appendChild(el('span', '', 'jun')); mt.appendChild(el('span', '', 'dic'));
   ficha.appendChild(mt);
@@ -1454,6 +1928,35 @@ function ocultarFlor(e) {
   if (eco) eco.textContent = 'Pastizal pampeano';
   puntos.forEach(function (p) { p.classList.remove('elegido'); });
   florActual = -1;
+}
+
+
+/* Cada bloque de la sección abierta entra animado cuando llega a la vista */
+var APARECEN = 'h1,h2,h3,h4,p,figure,ul,ol,table,img,svg,.guia,.etapa,.lam,.libro-escena,.vista,.grupo,.archivo,.fila,.muestra,.pregunta,.lugar,.tipo,.material,.planta,.paleta,.iconos,.pie,.siguiente,.tabla,.oa-pantalla';
+var NO_APARECEN = '.fichas-escena,.jaca,.ciclo,.revela,.ficha,.llamada,.libro,.punto,.fl-eco,#cerrar';
+var vigia = null;
+function prepararApariciones(sec) {
+  if (vigia) vigia.disconnect();
+  if (!sec || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var elegidos = [];
+  Array.prototype.forEach.call(sec.querySelectorAll(APARECEN), function (e) {
+    if (e.closest(NO_APARECEN)) return;
+    for (var a = e.parentElement; a && a !== sec; a = a.parentElement) if (elegidos.indexOf(a) > -1) return;
+    var pos = getComputedStyle(e).position; if (pos === 'absolute' || pos === 'fixed') return;
+    elegidos.push(e);
+  });
+  elegidos.forEach(function (e) { e.classList.remove('apareciendo'); e.classList.add('aparece'); });
+  vigia = new IntersectionObserver(function (entradas) {
+    var n = 0;
+    entradas.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var e = en.target; vigia.unobserve(e);
+      e.style.animationDelay = (n++ * 0.08) + 's';
+      e.classList.remove('aparece'); e.classList.add('apareciendo');
+      e.addEventListener('animationend', function fin(ev) { if (ev.target !== e) return; e.removeEventListener('animationend', fin); e.classList.remove('apareciendo'); e.style.animationDelay = ''; });
+    });
+  }, {root: contenido, rootMargin: '0px 0px -8% 0px'});
+  setTimeout(function () { elegidos.forEach(function (e) { vigia.observe(e); }); }, 380);
 }
 
 /* Abrir una sección (simulación) */
@@ -1487,10 +1990,12 @@ function abrir(i) {
   ponerRect(rectDe(laminas[i].el));
   abierta.style.display = 'block';
   contenido.scrollTop = 0;   /* recién acá, cuando ya se ve, el scroll vuelve al principio */
+  prepararApariciones(contenido.querySelector('[data-seccion="' + s.contenido + '"]'));
   abierta.offsetWidth;
   abierta.style.transition = '';
   ponerRect({top: 0, left: 0, width: W, height: H});
-  abierta.style.backgroundColor = '#fff'; abierta.style.color = '#111';   /* …y adentro siempre es blanca */
+  abierta.style.backgroundColor = '#fff'; abierta.style.color = s.color;   /* …y adentro: fondo blanco, tipografía del color de la hoja */
+  abierta.style.setProperty('--fondo', '#fff'); abierta.style.setProperty('--tinta', s.color); abierta.style.setProperty('--gris', s.color); abierta.style.setProperty('--gris-texto', s.color);
   root.className += ' bloqueado';
   var extra = s.contenido ? ' con-contenido' : '';
   abierta.className = extra.trim();
