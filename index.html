@@ -351,6 +351,9 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .hoja-lib.vuelta{transform:rotateY(-180deg)}
 .cara{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fbfaf8;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05)}
 .cara.atras{transform:rotateY(180deg)}
+/* tapa calada: el papel es transparente donde está la flor y se ve la página de abajo */
+.cara.calada{background:transparent;box-shadow:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.14))}
+.cara.calada::after{display:none}
 .cara img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
 /* sombra del lomo: oscurece apenas el borde que va hacia el centro del libro */
 .cara::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,0) 9%)}
@@ -1188,8 +1191,31 @@ function armarMirar() {
 }
 /* ===== (6) Bitácora digital =====
    cada página es una A4 apaisada (una imagen por página, en orden). Mientras la lista esté vacía se ve un libro de muestra. */
-var BITACORA_PAGINAS = [];
-for (var _k = 1; _k <= 20; _k++) BITACORA_PAGINAS.push('src/bitacora/pag-' + String(_k).padStart(2, '0') + '.webp');
+/* calada = la página tiene un calado: por la flor se ve la página de abajo
+   soloDoble = el dorso de la tapa (se ve solo con el libro abierto en dos páginas) */
+var BITACORA_PAGINAS = [
+  {src: 'src/bitacora/pag-01.webp', calada: true},
+  {src: 'src/bitacora/pag-02.webp', calada: true, soloDoble: true},
+  {src: 'src/bitacora/pag-03.webp'},
+  {src: 'src/bitacora/pag-04.webp'},
+  {src: 'src/bitacora/pag-05.webp'},
+  {src: 'src/bitacora/pag-06.webp'},
+  {src: 'src/bitacora/pag-07.webp'},
+  {src: 'src/bitacora/pag-08.webp'},
+  {src: 'src/bitacora/pag-09.webp'},
+  {src: 'src/bitacora/pag-10.webp'},
+  {src: 'src/bitacora/pag-11.webp'},
+  {src: 'src/bitacora/pag-12.webp'},
+  {src: 'src/bitacora/pag-13.webp'},
+  {src: 'src/bitacora/pag-14.webp'},
+  {src: 'src/bitacora/pag-15.webp'},
+  {src: 'src/bitacora/pag-16.webp'},
+  {src: 'src/bitacora/pag-17.webp'},
+  {src: 'src/bitacora/pag-18.webp'},
+  {src: 'src/bitacora/pag-19.webp'},
+  {src: 'src/bitacora/pag-20.webp'},
+  {src: 'src/bitacora/pag-21.webp'}
+];
 var BITACORA_TEXTO = [
   'La bitácora guarda el camino hasta el oasis: los recorridos por la plaza, los dibujos del jacarandá, las pruebas de calado y las decisiones que fuimos tomando.',
   'Hojeala a tu ritmo: tocá el lado derecho para pasar la página y el izquierdo para volver.'
@@ -1201,7 +1227,7 @@ function armarBitacora() {
   cabecera(caja, 'bitacora', 'Bitácora', 'digital');
   parrafos(caja, BITACORA_TEXTO);
   var muestra = !BITACORA_PAGINAS.length;
-  var paginas = muestra ? (function () { var l = [{tapa: true}]; for (var k = 1; k <= 11; k++) l.push({n: k}); return l; })() : BITACORA_PAGINAS.map(function (src) { return {src: src}; });
+  var todas = muestra ? (function () { var l = [{tapa: true}]; for (var k = 1; k <= 11; k++) l.push({n: k}); return l; })() : BITACORA_PAGINAS, paginas = todas;
   var zona = el('div', 'libro-zona'); zona.tabIndex = 0; zona.setAttribute('role', 'region'); zona.setAttribute('aria-label', 'Bitácora: tocá a la derecha para pasar la página, a la izquierda para volver');
   var libro = el('div', 'libro'); zona.appendChild(libro); caja.appendChild(zona);
   var ctl = el('div', 'libro-control'), ant = el('button', '', '←'), sig = el('button', '', '→'), rot = el('span');
@@ -1212,7 +1238,7 @@ function armarBitacora() {
   contenido.appendChild(caja);
 
   function cara(pg, atras) {
-    var c = el('div', 'cara' + (atras ? ' atras' : ''));
+    var c = el('div', 'cara' + (atras ? ' atras' : '') + (pg && pg.calada ? ' calada' : ''));
     if (pg && pg.src) { var im = el('img'); im.src = pg.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; c.appendChild(im); }
     else if (pg && pg.tapa) { var t = el('div', 'pag-vacia tapa'); t.appendChild(el('small', '', 'Oasis Artificiales · Plaza Australia · 2026')); t.appendChild(el('b', '', 'Bitácora digital')); c.appendChild(t); }
     else if (pg && !pg.blanca) { var v = el('div', 'pag-vacia'); v.appendChild(el('small', '', 'Bitácora digital')); v.appendChild(el('b', '', String(pg.n).padStart(2, '0'))); c.appendChild(v); }
@@ -1225,6 +1251,8 @@ function armarBitacora() {
     /* al cambiar de modo se conserva la página que se estaba mirando */
     var pagina = modo === 'doble' ? Math.max(0, t * 2 - 1) : t;
     modo = nuevo; libro.innerHTML = ''; hojas = [];
+    /* en el celular (una hoja por vez) el dorso de la tapa no se ve: por la flor se ve directo la pradera */
+    paginas = modo === 'doble' ? todas : todas.filter(function (pg) { return !pg.soloDoble; });
     var por = modo === 'doble' ? 2 : 1;
     for (var k = 0; k * por < paginas.length; k++) {
       var h = el('div', 'hoja-lib');
