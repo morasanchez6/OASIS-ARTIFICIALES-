@@ -100,6 +100,19 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .lugar span{background:#fff;padding:5px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .pregunta{margin:clamp(110px,18vh,220px) auto;max-width:24ch;text-align:center;color:var(--acento);font-size:clamp(26px,3.6vw,54px);font-weight:400;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.25em}
 .pregunta span{font-weight:300;font-size:2.2em;line-height:1}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin:clamp(90px,14vh,170px) 0 0}
+.vista{margin:0}
+.vista-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fafafa}
+.vista-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.vista-img svg{position:absolute;inset:0;width:100%;height:100%}
+.vista figcaption{padding-top:14px;border-top:1px solid #d9d9d9;margin-top:14px}
+.vista h4{margin:0;font-size:clamp(18px,1.8vw,26px);font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
+.vista p{margin:6px 0 0;max-width:38ch;font-size:14px;font-weight:300;line-height:1.35}
+.paso .fl-bajada.despues{margin-top:clamp(40px,6vh,72px)}
+.entrega{--acento:#d8db34}
+.entrega .fl-titulo .g1{font-size:clamp(50px,11vw,180px)}
+.entrega .fl-titulo .g2{font-size:clamp(44px,9.5vw,150px)}
+.en-preparacion{margin:clamp(40px,6vh,72px) 0 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .render-ancho{margin:0}
 .render-ancho img{display:block;width:100%;height:auto;max-width:none}
 .render-ancho figcaption{max-width:1360px;margin:0 auto;padding:12px clamp(16px,4vw,56px) 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
@@ -159,6 +172,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .pradera-marco{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * clamp(16px,4vw,48px));padding:0 16px}
   .pradera{width:820px}
   .mapa-previo{width:900px}
+  .vistas{grid-template-columns:1fr;gap:40px}
   .pregunta{max-width:none}
 }
 
@@ -373,7 +387,7 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
 /* ===== Secciones: nombre y color de cada hoja ===== */
 var SECCIONES = [
   {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111', contenido: 'paso'},
-  {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111'},
+  {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111', contenido: 'entrega'},
   {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
   {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
   {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'},
@@ -392,6 +406,15 @@ var PASO_LUGARES = [
   {nombre: 'Facultad de Derecho', x: 50, y: 4},
   {nombre: 'Subte · Línea H', x: 40, y: 86}
 ];
+/* las dos vistas: cómo cambia el espacio al bajar del puente
+   (por ahora son recortes del mapa con el recorrido; se pueden cambiar por fotos del relevamiento en "imagen") */
+var PASO_VISTAS = [
+  {titulo: 'Desde el puente', texto: 'El trayecto es elevado, angosto y tiene una dirección clara.', imagen: 'src/paso-puente.webp',
+   ancho: 600, alto: 450, recorridos: ['M30 225 L430 225']},
+  {titulo: 'Al llegar a la plaza', texto: 'El espacio se abre y el recorrido se divide hacia distintos destinos.', imagen: 'src/paso-plaza.webp',
+   ancho: 800, alto: 600, recorridos: ['M30 185 Q300 150 430 40', 'M30 185 Q420 200 760 165', 'M30 185 Q250 300 350 500']}
+];
+var PASO_DESPUES = 'Elegimos la llegada del puente porque, en unos pocos metros, cambia la escala del espacio y cambia también la forma en que percibimos la luz. Ahí vimos la posibilidad de incorporar un momento de pausa para mirar cómo incide el sol en la plaza.';
 var PASO_PREGUNTA = '¿Cómo se diseña una pausa en un lugar de paso?';
 var FLORA = [
   {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
@@ -680,18 +703,54 @@ function armarPaso() {
     m.appendChild(el('b', '', String(k + 1))); m.appendChild(el('span', '', l.nombre)); mapa.appendChild(m);
   });
   var marco = el('div', 'pradera-marco'); marco.appendChild(mapa); caja.appendChild(marco);
+  /* dos vistas lado a lado: desde el puente / al llegar a la plaza */
+  var vistas = el('div', 'vistas'), NS = 'http://www.w3.org/2000/svg';
+  PASO_VISTAS.forEach(function (v) {
+    var f = el('figure', 'vista'), caja2 = el('div', 'vista-img');
+    var im2 = el('img'); im2.src = v.imagen; im2.alt = v.titulo; caja2.appendChild(im2);
+    if (v.recorridos) {
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + v.ancho + ' ' + v.alto); svg.setAttribute('aria-hidden', 'true');
+      var id = 'flecha-' + v.ancho;
+      svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aae6"/></marker></defs>';
+      v.recorridos.forEach(function (d) {
+        var pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', '#b5aae6');
+        pth.setAttribute('stroke-width', '7'); pth.setAttribute('stroke-linecap', 'round'); pth.setAttribute('marker-end', 'url(#' + id + ')'); svg.appendChild(pth);
+      });
+      var c0 = document.createElementNS(NS, 'circle'); var m0 = v.recorridos[0].match(/M(\d+) (\d+)/);
+      c0.setAttribute('cx', m0[1]); c0.setAttribute('cy', m0[2]); c0.setAttribute('r', '11'); c0.setAttribute('fill', '#b5aae6'); c0.setAttribute('stroke', '#fff'); c0.setAttribute('stroke-width', '4'); svg.appendChild(c0);
+      caja2.appendChild(svg);
+    }
+    f.appendChild(caja2);
+    var cap2 = el('figcaption'); cap2.appendChild(el('h4', '', v.titulo)); cap2.appendChild(el('p', '', v.texto)); f.appendChild(cap2);
+    vistas.appendChild(f);
+  });
+  caja.appendChild(vistas);
+  caja.appendChild(el('p', 'fl-bajada despues', PASO_DESPUES));
   var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(PASO_PREGUNTA)); q.appendChild(el('span', '', ')'));
   caja.appendChild(q);
   todo.appendChild(caja);
-  var fig = el('figure', 'render-ancho');
-  var ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Render de la Plaza Floral: pétalos y jardines lavanda'; fig.appendChild(ri);
-  fig.appendChild(el('figcaption', '', 'Plaza Floral · propuesta'));
-  todo.appendChild(fig);
   var pie = el('div', 'flora paso'); pie.style.paddingTop = '0';
   var sig = el('button', 'siguiente'); sig.type = 'button';
   sig.appendChild(el('b', '', '(02)')); sig.appendChild(el('span', '', SECCIONES[1].nombre)); sig.appendChild(el('i', '', '→'));
   sig.addEventListener('click', function () { cerrar(); setTimeout(function () { abrir(1); }, 680); });
   pie.appendChild(sig); todo.appendChild(pie);
+  contenido.appendChild(todo);
+}
+/* capítulo 02: la respuesta empieza con el render general a todo el ancho */
+var entregaLista = false;
+function armarEntrega() {
+  if (entregaLista) return; entregaLista = true;
+  var todo = el('div'); todo.setAttribute('data-seccion', 'entrega');
+  var fig = el('figure', 'render-ancho');
+  var ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Render de la Plaza Floral: pétalos y jardines lavanda'; fig.appendChild(ri);
+  fig.appendChild(el('figcaption', '', 'Plaza Floral · propuesta'));
+  todo.appendChild(fig);
+  var caja = el('div', 'flora entrega');
+  var h = el('h2', 'fl-titulo'); h.id = 'entrega-titulo';
+  h.appendChild(el('span', 'g1', 'Identidad')); h.appendChild(el('span', 'g2', 'y entrega'));
+  caja.appendChild(h);
+  caja.appendChild(el('p', 'en-preparacion', 'Contenido en preparación'));
+  todo.appendChild(caja);
   contenido.appendChild(todo);
 }
 var florActual = -1;
@@ -754,6 +813,7 @@ function abrir(i) {
   document.getElementById('abierta-titulo').textContent = s.nombre;
   if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
   else if (s.contenido === 'paso') { armarPaso(); abierta.setAttribute('aria-labelledby', 'paso-titulo'); }
+  else if (s.contenido === 'entrega') { armarEntrega(); abierta.setAttribute('aria-labelledby', 'entrega-titulo'); }
   else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
   /* dentro de #contenido se ve solo el capítulo de esta sección */
   Array.prototype.forEach.call(contenido.children, function (c) { c.hidden = c.getAttribute('data-seccion') !== s.contenido; });
@@ -761,6 +821,7 @@ function abrir(i) {
   abierta.style.transition = 'none';
   ponerRect(rectDe(laminas[i].el));
   abierta.style.display = 'block';
+  contenido.scrollTop = 0;   /* recién acá, cuando ya se ve, el scroll vuelve al principio */
   abierta.offsetWidth;
   abierta.style.transition = '';
   ponerRect({top: 0, left: 0, width: W, height: H});
