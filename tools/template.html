@@ -48,9 +48,10 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .barra span:nth-child(2){text-align:center}
 .barra span:nth-child(3){text-align:right}
 #columna{position:absolute;inset:0;z-index:1}
-.lamina{position:absolute;left:0;top:0;border:0;padding:0;margin:0;cursor:pointer;transform-origin:50% 50%;will-change:transform}
+.lamina{position:absolute;left:0;top:0;border:0;padding:0;margin:0;cursor:pointer;transform-origin:50% 50%;will-change:transform;overflow:hidden}
+.lamina img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
 .lamina:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
-.rotulo{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--tinta);white-space:nowrap;overflow:hidden;border-top:1px solid rgba(17,17,17,.28);padding-top:5px;z-index:2;pointer-events:none}
+.rotulo{position:absolute;left:0;top:0;display:flex;justify-content:flex-end;gap:8px;font-size:10px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--tinta);white-space:nowrap;overflow:hidden;border-top:1px solid rgba(17,17,17,.28);padding-top:5px;z-index:2;pointer-events:none}
 
 /* La hoja calada: el marco tiene el OA y una sombra enorme que pinta el resto de la hoja */
 #hoja{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:4}
@@ -126,12 +127,12 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
 
 /* ===== Secciones: nombre y color de cada hoja ===== */
 var SECCIONES = [
-  {nombre: 'Un lugar de paso',         color: '#b4abe7', texto: '#111'},
-  {nombre: 'Identidad y entrega',      color: '#d7dc34', texto: '#111'},
-  {nombre: 'Pasar, quedarse, mirar',   color: '#ff5a00', texto: '#fff'},
-  {nombre: 'Del jacarandá al sistema', color: '#686b21', texto: '#fff'},
-  {nombre: 'Bitácora digital',         color: '#54383d', texto: '#fff'},
-  {nombre: 'El oasis',                 color: '#a8c3e7', texto: '#111'}
+  {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b4abe7', texto: '#111'},
+  {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d7dc34', texto: '#111'},
+  {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a00', texto: '#fff'},
+  {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#686b21', texto: '#fff'},
+  {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#54383d', texto: '#fff'},
+  {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c3e7', texto: '#111', redondeada: true}
 ];
 
 var PROPORCION = 2000 / 963;
@@ -159,14 +160,17 @@ var laminas = SECCIONES.map(function (s, i) {
   var b = document.createElement('button');
   b.className = 'lamina'; b.type = 'button';
   b.style.background = s.color;
+  if (s.redondeada) b.style.borderRadius = '1.2%/2.5%';
+  var img = document.createElement('img');
+  img.src = s.imagen; img.alt = ''; img.width = 1600; img.height = 770;
+  b.appendChild(img);
   b.setAttribute('aria-label', 'Abrir ' + s.nombre);
   b.addEventListener('click', function () { abrir(i); });
   columna.appendChild(b);
   var n = document.createElement('span');
   n.className = 'rotulo';
-  var a1 = document.createElement('span'); a1.textContent = s.nombre;
   var a2 = document.createElement('span'); a2.textContent = '(' + (i + 1) + ')';
-  n.appendChild(a1); n.appendChild(a2);
+  n.appendChild(a2);
   columna.appendChild(n);
   return {el: b, num: n};
 });
@@ -188,7 +192,7 @@ function medir() {
   centroX = W / 2;
   centroY = barraAbajo + (H - barraAbajo) / 2 + 10;
   anchoLamina = Math.min(W - 2 * margen, (H - barraAbajo) * 0.66 * 2);
-  altoLamina = anchoLamina * 0.5;
+  altoLamina = anchoLamina * 959 / 1996;   /* misma proporción que las pantallas de cada sección */
   laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
   medirPlano();
   transformar(marco, 'scale(' + escala + ')');
