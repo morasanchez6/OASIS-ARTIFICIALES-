@@ -1039,6 +1039,7 @@ function armarMirar() {
 /* ===== (6) Bitácora digital =====
    cada página es una A4 apaisada (una imagen por página, en orden). Mientras la lista esté vacía se ve un libro de muestra. */
 var BITACORA_PAGINAS = [];
+for (var _k = 1; _k <= 20; _k++) BITACORA_PAGINAS.push('src/bitacora/pag-' + String(_k).padStart(2, '0') + '.webp');
 var BITACORA_TEXTO = [
   'La bitácora guarda el camino hasta el oasis: los recorridos por la plaza, los dibujos del jacarandá, las pruebas de calado y las decisiones que fuimos tomando.',
   'Hojeala a tu ritmo: tocá el lado derecho para pasar la página y el izquierdo para volver.'

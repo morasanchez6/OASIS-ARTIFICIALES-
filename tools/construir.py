@@ -22,6 +22,9 @@ for f in ['semilla', 'brote', 'arbol', 'flor', 'fruto-abierto', 'fruto-cerrado',
     s = s.replace(f'src/ciclo/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/ciclo/{f}.webp', 'rb').read()).decode())
 for f in ['caminos', 'bancos', 'gradas', 'luz', 'flor-aerea', 'cubierta-ola', 'semillas', 'petalo-calado']:
     s = s.replace(f'src/pqm/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/pqm/{f}.webp', 'rb').read()).decode())
+# la bitácora: en el archivo único las páginas van adentro (la lista se arma con un for, así que se reemplaza esa línea)
+paginas = ', '.join("'data:image/webp;base64," + base64.b64encode(open(f'src/bitacora/pag-{k:02d}.webp', 'rb').read()).decode() + "'" for k in range(1, 21))
+s = s.replace("for (var _k = 1; _k <= 20; _k++) BITACORA_PAGINAS.push('src/bitacora/pag-' + String(_k).padStart(2, '0') + '.webp');", 'BITACORA_PAGINAS = [' + paginas + '];', 1)
 s = s.replace('src/pradera-canteros.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/pradera-canteros.webp', 'rb').read()).decode())
 s = s.replace('src/oa-letras.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-letras.png', 'rb').read()).decode())
 s = s.replace('src/kit/jacaranda-3.svg', 'data:image/svg+xml;base64,' + base64.b64encode(open('src/kit/jacaranda-3.svg', 'rb').read()).decode())   # la hoja junto al calado
