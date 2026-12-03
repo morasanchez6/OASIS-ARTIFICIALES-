@@ -62,9 +62,9 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta{position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),background-color .6s ease,color .6s ease}
 #abierta .dentro{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
 #abierta.lista .dentro{opacity:1;transition-delay:.15s}
-#abierta .num{font-size:13px;font-weight:400;margin-bottom:12px}
-#abierta h2{margin:0;font-size:clamp(40px,8vw,120px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
-#abierta p{margin:20px 0 0;font-size:15px;font-weight:300;max-width:40ch}
+#abierta .dentro .num{font-size:13px;font-weight:400;margin-bottom:12px}
+#abierta .dentro h2{margin:0;font-size:clamp(40px,8vw,120px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
+#abierta .dentro p{margin:20px 0 0;font-size:15px;font-weight:300;max-width:40ch}
 #cerrar{position:absolute;z-index:2;top:18px;right:max(24px,env(safe-area-inset-right,0px));border:0;background:none;font:inherit;font-size:11px;font-weight:600;text-transform:uppercase;color:inherit;cursor:pointer;padding:8px 0}
 
 /* Contenido de una sección abierta (por ahora: El oasis → flora nativa) */
@@ -73,11 +73,18 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta.con-contenido #contenido{display:block}
 #abierta.lista #contenido{opacity:1;transition-delay:.15s}
 #abierta.con-contenido #cerrar{background:#fff;padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
-.flora{max-width:1240px;margin:0 auto;padding:clamp(64px,9vh,110px) clamp(16px,4vw,48px) 96px}
-.flora .num{font-size:13px;font-weight:400;margin-bottom:14px}
-.flora h2{margin:0;color:#ea5c0f;font-size:clamp(40px,7vw,96px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
-.flora .bajada{margin:24px 0 0;font-size:clamp(16px,1.5vw,20px);font-weight:300;line-height:1.45;max-width:46ch}
-.flora .pista{margin:clamp(28px,5vh,56px) 0 0;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris)}
+.flora{max-width:1360px;margin:0 auto;padding:18px clamp(16px,4vw,56px) 120px}
+/* barra de tres textos, como en las páginas de la bitácora */
+.fl-barra{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:600;text-transform:uppercase;padding-right:110px}
+.fl-barra span{flex:1}
+.fl-barra span:nth-child(2){text-align:center}
+.fl-barra span:nth-child(3){text-align:right}
+/* título numerado: (6) grande y fino + título apilado en mayúsculas */
+.fl-titulo{display:flex;align-items:center;justify-content:center;gap:.18em;margin:clamp(80px,14vh,160px) 0 0;color:#ea5c0f;font-size:clamp(34px,5.4vw,78px);text-transform:uppercase}
+.fl-titulo .numero-grande{font-size:2.3em;font-weight:300;line-height:1;letter-spacing:-.04em}
+.fl-titulo .apilado{font-weight:600;line-height:.92;letter-spacing:-.03em}
+.fl-texto{margin:clamp(28px,5vh,48px) auto 0;max-width:62ch;text-align:center;font-size:14px;font-weight:400;line-height:1.45;color:#ea5c0f}
+.fl-pista{margin:clamp(56px,9vh,96px) 0 0;text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#ea5c0f}
 .pradera{position:relative;margin:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pradera > img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
 .punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
@@ -87,13 +94,13 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .punto.elegido::after{animation:none;opacity:0}
 .punto:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:50%}
 @keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.ficha{position:absolute;z-index:3;width:min(320px,86vw);background:#fff;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:18px 20px 20px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.ficha{position:absolute;z-index:3;width:min(320px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.14);padding:4px 20px 20px;border-left:1px solid #ea5c0f;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
 .ficha.ver{opacity:1;transform:none;pointer-events:auto}
-.ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:0 0 10px;transform-origin:50% 100%}
+.ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:14px 0 10px;transform-origin:50% 100%}
 .ficha.ver .foto{animation:brota .55s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes brota{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
-.ficha h3{margin:0;color:#ea5c0f;font-size:22px;font-weight:300;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
-.ficha .cientifico{margin:4px 0 0;font-size:14px;font-weight:300;color:#777}
+.ficha h3{margin:0;color:#ea5c0f;font-size:24px;font-weight:300;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.ficha .cientifico{margin:2px 0 0;font-size:15px;font-weight:300;color:#777}
 .ficha .origen{margin:12px 0 0;font-size:13px;font-weight:400;line-height:1.4}
 .ficha .meses{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:14px 0 4px}
 .ficha .meses i{height:8px;border-radius:2px;background:#eee}
@@ -101,19 +108,20 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .ficha .florece{margin:8px 0 0;font-size:12px;font-weight:400}
 .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;font:inherit;font-size:16px;cursor:pointer;color:#999;padding:4px}
 .floracion{margin-top:clamp(56px,9vh,96px)}
-.floracion h3{margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
 .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tabla-grilla{min-width:760px;display:grid;grid-template-columns:minmax(200px,1.35fr) repeat(12,1fr);font-size:13px;font-weight:300}
-.tabla-grilla .mes{text-align:center;padding:10px 0;border:1px solid #d9d9d9;border-width:1px 0 1px 1px;text-transform:uppercase;font-size:12px}
+.tabla-grilla .mes{text-align:center;padding:10px 0;border:1px solid #bdbdbd;border-width:1px 0 1px 1px;text-transform:uppercase;font-size:13px;font-weight:300}
 .tabla-grilla .mes:last-child{border-right-width:1px}
+.tabla-grilla .vacio{border-bottom:1px solid #bdbdbd}
 .fila{display:contents;cursor:pointer}
-.fila .nombre{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 0;border-bottom:1px solid #d9d9d9;text-transform:uppercase}
-.fila .nombre img{width:30px;height:34px;object-fit:contain;max-width:none}
-.fila .celda{border-bottom:1px solid #d9d9d9;border-left:1px solid #ececec;position:relative}
+.fila .nombre{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 0;border-bottom:1px solid #bdbdbd;text-transform:uppercase;font-weight:300;font-size:15px;transition:color .2s}
+.fila .nombre img{width:32px;height:36px;object-fit:contain;max-width:none}
+.fila .celda{border-bottom:1px solid #bdbdbd;border-left:1px solid #ececec;position:relative}
 .fila .celda:last-child{border-right:1px solid #ececec}
 .fila:hover .nombre{color:#ea5c0f}
-.barra-flor{align-self:center;height:22px;border-radius:999px;margin:0 1px;pointer-events:none}
+.barra-flor{align-self:center;height:24px;border-radius:999px;margin:0 1px;pointer-events:none}
 @media (max-width:720px){
+  .fl-barra{padding-right:96px;font-size:9px}
   .ficha{position:fixed;left:12px !important;right:12px;bottom:12px !important;top:auto !important;width:auto}
   .ficha .foto{height:120px}
   .pradera-marco{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * clamp(16px,4vw,48px));padding:0 16px}
@@ -548,10 +556,15 @@ function enFlor(f, mes) { return f.meses.some(function (m) { return mes >= m[0] 
 function armarFlora() {
   if (floraLista) return; floraLista = true;
   var caja = el('div', 'flora');
-  caja.appendChild(el('div', 'num', '(6) El oasis'));
-  var h = el('h2', '', 'Flora nativa'); h.id = 'flora-titulo'; caja.appendChild(h);
-  caja.appendChild(el('p', 'bajada', FLORA_TEXTO));
-  caja.appendChild(el('p', 'pista', W <= 720 ? 'Deslizá y tocá la pradera para conocer cada especie' : 'Tocá la pradera para conocer cada especie'));
+  var barra = el('div', 'fl-barra');
+  ['Buenos Aires', 'Oasis Artificiales', 'Plaza Australia'].forEach(function (t) { barra.appendChild(el('span', '', t)); });
+  caja.appendChild(barra);
+  var h = el('h2', 'fl-titulo'); h.id = 'flora-titulo';
+  h.appendChild(el('span', 'numero-grande', '(6)'));
+  var ap = el('span', 'apilado'); ap.appendChild(document.createTextNode('Flora')); ap.appendChild(el('br')); ap.appendChild(document.createTextNode('nativa'));
+  h.appendChild(ap); caja.appendChild(h);
+  caja.appendChild(el('p', 'fl-texto', FLORA_TEXTO));
+  caja.appendChild(el('p', 'fl-pista', W <= 720 ? 'Deslizá y tocá la pradera' : 'Tocá la pradera para conocer cada especie'));
   pradera = el('figure', 'pradera');
   var img = el('img'); img.src = 'src/flora/pradera.webp'; img.alt = 'Pradera de flora nativa'; img.width = 1448; img.height = 492;
   pradera.appendChild(img);
@@ -576,13 +589,13 @@ function armarFlora() {
   var marco = el('div', 'pradera-marco'); marco.appendChild(pradera); caja.appendChild(marco);
   /* calendario de floración */
   var cal = el('section', 'floracion');
-  cal.appendChild(el('h3', '', 'Calendario de floración'));
   var tabla = el('div', 'tabla'), grilla = el('div', 'tabla-grilla');
-  grilla.appendChild(el('div'));
+  grilla.appendChild(el('div', 'vacio'));
   MESES.forEach(function (m) { grilla.appendChild(el('div', 'mes', m)); });
   FLORA.forEach(function (f, i) {
     var fila = el('div', 'fila');
-    var n = el('div', 'nombre'); var mini = el('img'); mini.src = f.foto; mini.alt = ''; n.appendChild(mini); n.appendChild(el('span', '', f.nombre));
+    var n = el('div', 'nombre'); var mini = el('img'); mini.src = f.foto; mini.alt = ''; n.appendChild(mini);
+    n.appendChild(el('span', '', f.nombre));
     n.style.gridRow = (i + 2); fila.appendChild(n);
     for (var m = 1; m <= 12; m++) { var c = el('div', 'celda'); c.style.gridRow = (i + 2); c.style.gridColumn = (m + 1); fila.appendChild(c); }
     f.meses.forEach(function (rango) {
@@ -605,6 +618,7 @@ function mostrarFlor(i) {
   var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar ficha');
   x.addEventListener('click', ocultarFlor); ficha.appendChild(x);
   var foto = el('img', 'foto'); foto.src = f.foto; foto.alt = f.nombre; ficha.appendChild(foto);
+
   ficha.appendChild(el('h3', '', f.nombre));
   ficha.appendChild(el('p', 'cientifico', f.cientifico));
   ficha.appendChild(el('p', 'origen', 'Origen: ' + f.origen));
