@@ -5,7 +5,7 @@
 <title>Oasis Artificiales</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,600;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: tesis de diseño, hushed y botánica
    IDEA un cuaderno de hojas: se pasan, se levanta la hoja calada y quedan las hojas de color, una por sección
@@ -73,55 +73,87 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta.con-contenido #contenido{display:block}
 #abierta.lista #contenido{opacity:1;transition-delay:.15s}
 #abierta.con-contenido #cerrar{background:#fff;padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
-.flora{max-width:1360px;margin:0 auto;padding:18px clamp(16px,4vw,56px) 120px}
-/* barra de tres textos, como en las páginas de la bitácora */
-.fl-barra{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:600;text-transform:uppercase;padding-right:110px}
-.fl-barra span{flex:1}
-.fl-barra span:nth-child(2){text-align:center}
-.fl-barra span:nth-child(3){text-align:right}
-/* título numerado: (6) grande y fino + título apilado en mayúsculas */
-.fl-titulo{display:flex;align-items:center;justify-content:center;gap:.18em;margin:clamp(80px,14vh,160px) 0 0;color:#ea5c0f;font-size:clamp(34px,5.4vw,78px);text-transform:uppercase}
-.fl-titulo .numero-grande{font-size:2.3em;font-weight:300;line-height:1;letter-spacing:-.04em}
-.fl-titulo .apilado{font-weight:600;line-height:.92;letter-spacing:-.03em}
-.fl-texto{margin:clamp(28px,5vh,48px) auto 0;max-width:62ch;text-align:center;font-size:14px;font-weight:400;line-height:1.45;color:#ea5c0f}
-.fl-pista{margin:clamp(56px,9vh,96px) 0 0;text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#ea5c0f}
+/* El oasis usa un solo color, el celeste de su portada, más la tinta negra:
+   celeste = lo grande y lo que se toca (título, números, eco, resaltados, puntos, barras); negro = todo lo que se lee */
+.flora{--celeste:#a8c2e5;
+  max-width:1360px;margin:0 auto;padding:clamp(80px,12vh,140px) clamp(16px,4vw,56px) 160px;overflow:hidden}
+.fl-top{display:flex;justify-content:space-between;gap:16px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding-bottom:14px;border-bottom:1px solid #111}
+/* Título: FLORA enorme y sólida, nativa en itálica fina corrida a la derecha */
+.fl-titulo{margin:clamp(18px,3vh,36px) 0 0;line-height:.8;letter-spacing:-.055em;text-transform:uppercase}
+.fl-titulo span{display:block}
+.fl-titulo .g1{font-size:clamp(84px,21vw,330px);font-weight:800;color:var(--celeste)}
+.fl-titulo .g2{font-size:clamp(70px,17vw,270px);font-weight:300;font-style:italic;text-transform:lowercase;letter-spacing:-.05em;text-align:right;margin-top:-.04em;color:#111}
+.fl-titulo .g2 b{font-weight:300;color:var(--celeste)}
+/* Bajada grande con palabras resaltadas en los colores de las secciones */
+.fl-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(56px,10vh,130px);align-items:end}
+.fl-bajada{margin:0;font-size:clamp(22px,2.5vw,38px);font-weight:300;line-height:1.22;letter-spacing:-.02em}
+.fl-bajada mark{color:#111;background:var(--celeste);padding:0 .22em .04em;border-radius:999px;font-weight:400;white-space:nowrap}
+.fl-bajada em{font-style:italic}
+.fl-datos{display:grid;gap:18px}
+.fl-dato{border-top:1px solid #111;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fl-dato b{font-size:clamp(64px,8vw,128px);font-weight:800;line-height:.85;letter-spacing:-.06em;color:var(--celeste)}
+.fl-dato span{font-size:12px;font-weight:400;text-transform:uppercase;text-align:right;max-width:12ch;line-height:1.2}
+/* Cinta con los nombres de las especies que corre sola */
+.fl-cinta{margin:clamp(80px,13vh,160px) calc(-1 * clamp(16px,4vw,56px)) 0;border-top:1px solid #111;border-bottom:1px solid #111;overflow:hidden;white-space:nowrap;padding:14px 0}
+.fl-cinta div{display:inline-block;animation:correr 38s linear infinite}
+.fl-cinta span{font-size:clamp(28px,4vw,60px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;margin-right:.35em}
+.fl-cinta i{font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.03em;margin-right:.35em;font-size:clamp(28px,4vw,60px)}
+.fl-cinta .chispa{display:inline-block;color:var(--celeste);font-style:normal;margin-right:.35em;font-size:clamp(24px,3.4vw,50px);vertical-align:.08em}
+@keyframes correr{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.fl-cinta div{animation:none}}
+/* Encabezados numerados */
+.fl-cap{display:flex;align-items:baseline;gap:14px;margin:clamp(90px,14vh,170px) 0 0;flex-wrap:wrap}
+.fl-cap b{font-size:13px;font-weight:400}
+.fl-cap h3{margin:0;font-size:clamp(34px,5vw,72px);font-weight:800;letter-spacing:-.045em;text-transform:uppercase;line-height:.9}
+.fl-cap h3 i{font-weight:300;text-transform:lowercase}
+.fl-cap p{margin:0 0 0 auto;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+/* Escenario de la pradera: el nombre de la especie elegida aparece enorme detrás */
+.fl-escena{position:relative;margin-top:clamp(28px,5vh,56px)}
+.fl-eco{position:absolute;left:0;right:0;top:-2%;text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:-.06em;line-height:.82;font-size:clamp(70px,13vw,210px);color:var(--celeste);opacity:.8;pointer-events:none;transition:opacity .4s;white-space:normal;z-index:0}
+.fl-eco.cambia{opacity:0}
+.fl-escena .pradera-marco{position:relative;z-index:1}
 .pradera{position:relative;margin:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pradera > img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
 .punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
-.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#ea5c0f;box-shadow:0 0 0 3px rgba(255,255,255,.85);transition:transform .25s}
-.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #ea5c0f;animation:latido 2.2s ease-out infinite}
+.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--celeste);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.25);transition:transform .25s,background .25s}
+.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;animation:latido 2.2s ease-out infinite}
 .punto:hover::before,.punto.elegido::before{transform:scale(1.35)}
+.punto.elegido::before{background:#111}
 .punto.elegido::after{animation:none;opacity:0}
 .punto:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:50%}
 @keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.ficha{position:absolute;z-index:3;width:min(320px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.14);padding:4px 20px 20px;border-left:1px solid #ea5c0f;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.ficha{position:absolute;z-index:3;width:min(330px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:0 20px 20px;border-top:10px solid var(--celeste);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
 .ficha.ver{opacity:1;transform:none;pointer-events:auto}
 .ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:14px 0 10px;transform-origin:50% 100%}
+.ficha .n{font-size:11px;font-weight:400;margin-top:12px}
 .ficha.ver .foto{animation:brota .55s cubic-bezier(.2,.9,.3,1.25)}
 @keyframes brota{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
-.ficha h3{margin:0;color:#ea5c0f;font-size:24px;font-weight:300;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
-.ficha .cientifico{margin:2px 0 0;font-size:15px;font-weight:300;color:#777}
+.ficha h3{margin:0;color:#111;font-size:28px;font-weight:800;line-height:.92;text-transform:uppercase;letter-spacing:-.045em}
+.ficha .cientifico{margin:6px 0 0;font-size:17px;font-weight:300;font-style:italic;color:#555}
 .ficha .origen{margin:12px 0 0;font-size:13px;font-weight:400;line-height:1.4}
 .ficha .meses{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:14px 0 4px}
 .ficha .meses i{height:8px;border-radius:2px;background:#eee}
 .ficha .meses-txt{display:flex;justify-content:space-between;font-size:9px;color:#999;text-transform:uppercase}
 .ficha .florece{margin:8px 0 0;font-size:12px;font-weight:400}
 .ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;font:inherit;font-size:16px;cursor:pointer;color:#999;padding:4px}
-.floracion{margin-top:clamp(56px,9vh,96px)}
+.floracion{margin-top:clamp(28px,5vh,56px)}
 .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tabla-grilla{min-width:760px;display:grid;grid-template-columns:minmax(200px,1.35fr) repeat(12,1fr);font-size:13px;font-weight:300}
-.tabla-grilla .mes{text-align:center;padding:10px 0;border:1px solid #bdbdbd;border-width:1px 0 1px 1px;text-transform:uppercase;font-size:13px;font-weight:300}
-.tabla-grilla .mes:last-child{border-right-width:1px}
-.tabla-grilla .vacio{border-bottom:1px solid #bdbdbd}
+.tabla-grilla .mes{text-align:left;padding:10px 6px 8px;border-left:1px solid #ececec;border-bottom:1px solid #111;text-transform:uppercase;font-size:12px;font-weight:600}
+.tabla-grilla .mes.frio{color:#bbb;font-weight:300}
+.tabla-grilla .vacio{border-bottom:1px solid #111}
 .fila{display:contents;cursor:pointer}
-.fila .nombre{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 0;border-bottom:1px solid #bdbdbd;text-transform:uppercase;font-weight:300;font-size:15px;transition:color .2s}
-.fila .nombre img{width:32px;height:36px;object-fit:contain;max-width:none}
-.fila .celda{border-bottom:1px solid #bdbdbd;border-left:1px solid #ececec;position:relative}
+.fila .nombre{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 0;border-bottom:1px solid #d9d9d9;text-transform:uppercase;font-weight:600;letter-spacing:-.01em;font-size:14px;transition:color .2s}
+.fila .nombre small{display:block;font-size:12px;font-weight:300;font-style:italic;text-transform:none;color:#777;letter-spacing:0}
+.fila .nombre img{width:38px;height:42px;object-fit:contain;max-width:none}
+.fila .celda{border-bottom:1px solid #d9d9d9;border-left:1px solid #ececec;position:relative}
 .fila .celda:last-child{border-right:1px solid #ececec}
-.fila:hover .nombre{color:#ea5c0f}
-.barra-flor{align-self:center;height:24px;border-radius:999px;margin:0 1px;pointer-events:none}
+.fila:hover .nombre{color:#111}
+.barra-flor{align-self:center;height:26px;border-radius:999px;margin:0 2px;pointer-events:none;transform-origin:left center;transition:transform .3s}
+.fila:hover .barra-flor{transform:scaleY(1.25)}
 @media (max-width:720px){
-  .fl-barra{padding-right:96px;font-size:9px}
+  .fl-intro{grid-template-columns:1fr}
+  .fl-cap p{margin-left:0;width:100%}
   .ficha{position:fixed;left:12px !important;right:12px;bottom:12px !important;top:auto !important;width:auto}
   .ficha .foto{height:120px}
   .pradera-marco{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * clamp(16px,4vw,48px));padding:0 16px}
@@ -349,7 +381,12 @@ var SECCIONES = [
 /* ===== El oasis: flora nativa =====
    x, y = dónde está cada planta en la pradera (en % del ancho y del alto de la imagen)
    meses = cuándo florece (1 = enero … 12 = diciembre) */
-var FLORA_TEXTO = 'Además de la infraestructura, tuvimos en cuenta la flora. Elegimos especies nativas de los pastizales pampeanos y de los ambientes ribereños de Buenos Aires: plantas adaptadas al clima y al suelo de la región, que necesitan poco riego, atraen polinizadores y florecen en distintos momentos del año para que la plaza tenga color en cada estación.';
+/* la bajada: cada trozo es [texto] o [texto, 1] para resaltarlo en celeste */
+var FLORA_TEXTO = [
+  ['Además de la infraestructura, tuvimos en cuenta la '], ['flora', 1],
+  ['. Elegimos especies '], ['nativas', 1], [' de los pastizales pampeanos y de los ambientes ribereños de Buenos Aires: plantas adaptadas al clima y al suelo de la región, que necesitan poco riego, atraen '],
+  ['polinizadores', 1], [' y florecen en distintos momentos del año para que la plaza tenga color en '], ['cada estación', 1], ['.']
+];
 var FLORA = [
   {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
    foto: 'src/flora/planta-1.webp', color: '#d5aed6', x: 12.0, y: 17.3, meses: [[1, 4], [10, 12]]},
@@ -549,22 +586,47 @@ mapa.addEventListener('click', function (e) {
 
 /* ===== Flora nativa: tocás la pradera y aparece la flor con su ficha ===== */
 var contenido = document.getElementById('contenido');
-var floraLista = false, ficha = null, puntos = [], pradera = null;
+var floraLista = false, ficha = null, puntos = [], pradera = null, eco = null;
 function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
 function florece(f) { return f.meses.map(function (m) { return MESES[m[0] - 1] + '–' + MESES[m[1] - 1]; }).join(' · '); }
 function enFlor(f, mes) { return f.meses.some(function (m) { return mes >= m[0] && mes <= m[1]; }); }
 function armarFlora() {
   if (floraLista) return; floraLista = true;
   var caja = el('div', 'flora');
-  var barra = el('div', 'fl-barra');
-  ['Buenos Aires', 'Oasis Artificiales', 'Plaza Australia'].forEach(function (t) { barra.appendChild(el('span', '', t)); });
-  caja.appendChild(barra);
+  var top = el('div', 'fl-top'); top.appendChild(el('span', '', '(6) El oasis')); top.appendChild(el('span', '', 'Plaza Australia — 2026')); caja.appendChild(top);
   var h = el('h2', 'fl-titulo'); h.id = 'flora-titulo';
-  h.appendChild(el('span', 'numero-grande', '(6)'));
-  var ap = el('span', 'apilado'); ap.appendChild(document.createTextNode('Flora')); ap.appendChild(el('br')); ap.appendChild(document.createTextNode('nativa'));
-  h.appendChild(ap); caja.appendChild(h);
-  caja.appendChild(el('p', 'fl-texto', FLORA_TEXTO));
-  caja.appendChild(el('p', 'fl-pista', W <= 720 ? 'Deslizá y tocá la pradera' : 'Tocá la pradera para conocer cada especie'));
+  h.appendChild(el('span', 'g1', 'Flora'));
+  var g2 = el('span', 'g2', 'nativa'); var ast = el('b', '', '✺'); g2.appendChild(ast); h.appendChild(g2);
+  caja.appendChild(h);
+  /* bajada + datos */
+  var intro = el('div', 'fl-intro'), baj = el('p', 'fl-bajada');
+  FLORA_TEXTO.forEach(function (t) {
+    if (!t[1]) { baj.appendChild(document.createTextNode(t[0])); return; }
+    baj.appendChild(el('mark', '', t[0]));
+  });
+  intro.appendChild(baj);
+  var datos = el('div', 'fl-datos');
+  var mesesEnFlor = 0; for (var mm = 1; mm <= 12; mm++) if (FLORA.some(function (f) { return enFlor(f, mm); })) mesesEnFlor++;
+  [[FLORA.length, 'especies nativas'], [mesesEnFlor, 'meses con flores']].forEach(function (d) {
+    var x = el('div', 'fl-dato'); var n = el('b', '', (d[0] < 10 ? '0' : '') + d[0]);
+    x.appendChild(n); x.appendChild(el('span', '', d[1])); datos.appendChild(x);
+  });
+  intro.appendChild(datos); caja.appendChild(intro);
+  /* cinta con los nombres */
+  var cinta = el('div', 'fl-cinta'), corre = el('div');
+  for (var vuelta = 0; vuelta < 2; vuelta++) FLORA.forEach(function (f, i) {
+    corre.appendChild(el('span', '', f.nombre));
+    corre.appendChild(el('i', '', f.cientifico));
+    corre.appendChild(el('span', 'chispa', '✺'));
+  });
+  cinta.setAttribute('aria-hidden', 'true'); cinta.appendChild(corre); caja.appendChild(cinta);
+  /* (01) la pradera */
+  var cap1 = el('div', 'fl-cap'); cap1.appendChild(el('b', '', '(01)'));
+  var t1 = el('h3', '', 'La pradera '); t1.appendChild(el('i', '', 'viva')); cap1.appendChild(t1);
+  cap1.appendChild(el('p', '', W <= 720 ? 'Deslizá y tocá cada planta' : 'Tocá la pradera para conocer cada especie'));
+  caja.appendChild(cap1);
+  var escena = el('div', 'fl-escena');
+  eco = el('div', 'fl-eco', 'Pastizal pampeano'); eco.setAttribute('aria-hidden', 'true'); escena.appendChild(eco);
   pradera = el('figure', 'pradera');
   var img = el('img'); img.src = 'src/flora/pradera.webp'; img.alt = 'Pradera de flora nativa'; img.width = 1448; img.height = 492;
   pradera.appendChild(img);
@@ -586,20 +648,24 @@ function armarFlora() {
     FLORA.forEach(function (f, i) { var d = Math.pow(f.x - x, 2) + Math.pow((f.y - y) * r.height / r.width, 2); if (d < dist) { dist = d; mejor = i; } });
     mostrarFlor(mejor);
   });
-  var marco = el('div', 'pradera-marco'); marco.appendChild(pradera); caja.appendChild(marco);
+  var marco = el('div', 'pradera-marco'); marco.appendChild(pradera); escena.appendChild(marco); caja.appendChild(escena);
   /* calendario de floración */
+  var cap2 = el('div', 'fl-cap'); cap2.appendChild(el('b', '', '(02)'));
+  var t2 = el('h3', '', 'Calendario '); t2.appendChild(el('i', '', 'de floración')); cap2.appendChild(t2);
+  cap2.appendChild(el('p', '', 'De junio a agosto la pradera descansa'));
+  caja.appendChild(cap2);
   var cal = el('section', 'floracion');
   var tabla = el('div', 'tabla'), grilla = el('div', 'tabla-grilla');
   grilla.appendChild(el('div', 'vacio'));
-  MESES.forEach(function (m) { grilla.appendChild(el('div', 'mes', m)); });
+  MESES.forEach(function (m, k) { grilla.appendChild(el('div', FLORA.some(function (f) { return enFlor(f, k + 1); }) ? 'mes' : 'mes frio', m)); });
   FLORA.forEach(function (f, i) {
     var fila = el('div', 'fila');
     var n = el('div', 'nombre'); var mini = el('img'); mini.src = f.foto; mini.alt = ''; n.appendChild(mini);
-    n.appendChild(el('span', '', f.nombre));
+    var nt = el('span', '', f.nombre); nt.appendChild(el('small', '', f.cientifico)); n.appendChild(nt);
     n.style.gridRow = (i + 2); fila.appendChild(n);
     for (var m = 1; m <= 12; m++) { var c = el('div', 'celda'); c.style.gridRow = (i + 2); c.style.gridColumn = (m + 1); fila.appendChild(c); }
     f.meses.forEach(function (rango) {
-      var b = el('div', 'barra-flor'); b.style.background = f.color;
+      var b = el('div', 'barra-flor'); b.style.background = '#a8c2e5';
       b.style.gridRow = (i + 2); b.style.gridColumn = (rango[0] + 1) + ' / ' + (rango[1] + 2);
       fila.appendChild(b);
     });
@@ -617,13 +683,16 @@ function mostrarFlor(i) {
   ficha.innerHTML = '';
   var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar ficha');
   x.addEventListener('click', ocultarFlor); ficha.appendChild(x);
+  ficha.appendChild(el('div', 'n', '(0' + (i + 1) + ') — ' + FLORA.length));
   var foto = el('img', 'foto'); foto.src = f.foto; foto.alt = f.nombre; ficha.appendChild(foto);
-
+  /* el nombre gigante de atrás cambia al de la especie, en su color */
+  eco.className = 'fl-eco cambia';
+  setTimeout(function () { eco.textContent = f.nombre; eco.className = 'fl-eco'; }, 200);
   ficha.appendChild(el('h3', '', f.nombre));
   ficha.appendChild(el('p', 'cientifico', f.cientifico));
   ficha.appendChild(el('p', 'origen', 'Origen: ' + f.origen));
   var meses = el('div', 'meses');
-  for (var m = 1; m <= 12; m++) { var c = el('i'); if (enFlor(f, m)) c.style.background = f.color; meses.appendChild(c); }
+  for (var m = 1; m <= 12; m++) { var c = el('i'); if (enFlor(f, m)) c.style.background = '#a8c2e5'; meses.appendChild(c); }
   ficha.appendChild(meses);
   var mt = el('div', 'meses-txt'); mt.appendChild(el('span', '', 'ene')); mt.appendChild(el('span', '', 'jun')); mt.appendChild(el('span', '', 'dic'));
   ficha.appendChild(mt);
@@ -642,6 +711,7 @@ function mostrarFlor(i) {
 function ocultarFlor(e) {
   if (e) e.stopPropagation();
   if (ficha) ficha.className = 'ficha';
+  if (eco) eco.textContent = 'Pastizal pampeano';
   puntos.forEach(function (p) { p.classList.remove('elegido'); });
   florActual = -1;
 }
