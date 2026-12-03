@@ -67,6 +67,59 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta p{margin:20px 0 0;font-size:15px;font-weight:300;max-width:40ch}
 #cerrar{position:absolute;z-index:2;top:18px;right:max(24px,env(safe-area-inset-right,0px));border:0;background:none;font:inherit;font-size:11px;font-weight:600;text-transform:uppercase;color:inherit;cursor:pointer;padding:8px 0}
 
+/* Contenido de una sección abierta (por ahora: El oasis → flora nativa) */
+#abierta.con-contenido .dentro{display:none}
+#contenido{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s;display:none}
+#abierta.con-contenido #contenido{display:block}
+#abierta.lista #contenido{opacity:1;transition-delay:.15s}
+#abierta.con-contenido #cerrar{background:#fff;padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
+.flora{max-width:1240px;margin:0 auto;padding:clamp(64px,9vh,110px) clamp(16px,4vw,48px) 96px}
+.flora .num{font-size:13px;font-weight:400;margin-bottom:14px}
+.flora h2{margin:0;color:#ea5c0f;font-size:clamp(40px,7vw,96px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.flora .bajada{margin:24px 0 0;font-size:clamp(16px,1.5vw,20px);font-weight:300;line-height:1.45;max-width:46ch}
+.flora .pista{margin:clamp(28px,5vh,56px) 0 0;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris)}
+.pradera{position:relative;margin:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pradera > img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#ea5c0f;box-shadow:0 0 0 3px rgba(255,255,255,.85);transition:transform .25s}
+.punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #ea5c0f;animation:latido 2.2s ease-out infinite}
+.punto:hover::before,.punto.elegido::before{transform:scale(1.35)}
+.punto.elegido::after{animation:none;opacity:0}
+.punto:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:50%}
+@keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.ficha{position:absolute;z-index:3;width:min(320px,86vw);background:#fff;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:18px 20px 20px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.ficha.ver{opacity:1;transform:none;pointer-events:auto}
+.ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:0 0 10px;transform-origin:50% 100%}
+.ficha.ver .foto{animation:brota .55s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes brota{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.ficha h3{margin:0;color:#ea5c0f;font-size:22px;font-weight:300;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.ficha .cientifico{margin:4px 0 0;font-size:14px;font-weight:300;color:#777}
+.ficha .origen{margin:12px 0 0;font-size:13px;font-weight:400;line-height:1.4}
+.ficha .meses{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:14px 0 4px}
+.ficha .meses i{height:8px;border-radius:2px;background:#eee}
+.ficha .meses-txt{display:flex;justify-content:space-between;font-size:9px;color:#999;text-transform:uppercase}
+.ficha .florece{margin:8px 0 0;font-size:12px;font-weight:400}
+.ficha .x{position:absolute;top:8px;right:10px;border:0;background:none;font:inherit;font-size:16px;cursor:pointer;color:#999;padding:4px}
+.floracion{margin-top:clamp(56px,9vh,96px)}
+.floracion h3{margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.tabla{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabla-grilla{min-width:760px;display:grid;grid-template-columns:minmax(200px,1.35fr) repeat(12,1fr);font-size:13px;font-weight:300}
+.tabla-grilla .mes{text-align:center;padding:10px 0;border:1px solid #d9d9d9;border-width:1px 0 1px 1px;text-transform:uppercase;font-size:12px}
+.tabla-grilla .mes:last-child{border-right-width:1px}
+.fila{display:contents;cursor:pointer}
+.fila .nombre{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 0;border-bottom:1px solid #d9d9d9;text-transform:uppercase}
+.fila .nombre img{width:30px;height:34px;object-fit:contain;max-width:none}
+.fila .celda{border-bottom:1px solid #d9d9d9;border-left:1px solid #ececec;position:relative}
+.fila .celda:last-child{border-right:1px solid #ececec}
+.fila:hover .nombre{color:#ea5c0f}
+.barra-flor{align-self:center;height:22px;border-radius:999px;margin:0 1px;pointer-events:none}
+@media (max-width:720px){
+  .ficha{position:fixed;left:12px !important;right:12px;bottom:12px !important;top:auto !important;width:auto}
+  .ficha .foto{height:120px}
+  .pradera-marco{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * clamp(16px,4vw,48px));padding:0 16px}
+  .pradera{width:820px}
+}
+
 /* Hojas blancas de la intro */
 #intro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:7;background:#fff;transition:opacity .45s ease-in-out}
 #intro.fuera{opacity:0}
@@ -102,6 +155,7 @@ __CUADROS__
     <h2 id="abierta-titulo"></h2>
     <p>Sección en preparación. Acá va a ir el contenido.</p>
   </div>
+  <div id="contenido"></div>
 </div>
 
 <div id="intro" aria-hidden="true">
@@ -131,8 +185,26 @@ var SECCIONES = [
   {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
   {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
   {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'},
-  {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true}
+  {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true, contenido: 'flora'}
 ];
+
+/* ===== El oasis: flora nativa =====
+   x, y = dónde está cada planta en la pradera (en % del ancho y del alto de la imagen)
+   meses = cuándo florece (1 = enero … 12 = diciembre) */
+var FLORA_TEXTO = 'Además de la infraestructura, tuvimos en cuenta la flora. Elegimos especies nativas de los pastizales pampeanos y de los ambientes ribereños de Buenos Aires: plantas adaptadas al clima y al suelo de la región, que necesitan poco riego, atraen polinizadores y florecen en distintos momentos del año para que la plaza tenga color en cada estación.';
+var FLORA = [
+  {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
+   foto: 'src/flora/planta-1.webp', color: '#d5aed6', x: 12.0, y: 17.3, meses: [[1, 4], [10, 12]]},
+  {nombre: 'Salvia azul', cientifico: 'Salvia guaranitica', origen: 'Ambientes húmedos y ribereños de Buenos Aires.',
+   foto: 'src/flora/planta-2.webp', color: '#4f363b', x: 30.5, y: 49.4, meses: [[1, 5], [10, 12]]},
+  {nombre: 'Flechilla fina', cientifico: 'Nassella tenuissima', origen: 'Nativa de la provincia de Buenos Aires. Propia de pastizales pampeanos.',
+   foto: 'src/flora/planta-3.webp', color: '#686b2f', x: 54.1, y: 66.5, meses: [[1, 2], [10, 12]]},
+  {nombre: 'Cortaderita', cientifico: 'Melica macra', origen: 'Pastizales de la región pampeana.',
+   foto: 'src/flora/planta-4.webp', color: '#e85a2a', x: 67.9, y: 34.1, meses: [[1, 4], [9, 12]]},
+  {nombre: 'Lantana rastrera', cientifico: 'Lantana montevidensis', origen: 'Nativa de Sudamérica, presente en Buenos Aires.',
+   foto: 'src/flora/planta-5.webp', color: '#f5e79a', x: 79.1, y: 86.6, meses: [[1, 3], [11, 12]]}
+];
+var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 var PROPORCION = 2000 / 963;
 var root = document.documentElement;
@@ -317,6 +389,99 @@ mapa.addEventListener('click', function (e) {
   else if (dentro(e.clientX, e.clientY)) acercar(e.clientX, e.clientY);
 });
 
+/* ===== Flora nativa: tocás la pradera y aparece la flor con su ficha ===== */
+var contenido = document.getElementById('contenido');
+var floraLista = false, ficha = null, puntos = [], pradera = null;
+function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
+function florece(f) { return f.meses.map(function (m) { return MESES[m[0] - 1] + '–' + MESES[m[1] - 1]; }).join(' · '); }
+function enFlor(f, mes) { return f.meses.some(function (m) { return mes >= m[0] && mes <= m[1]; }); }
+function armarFlora() {
+  if (floraLista) return; floraLista = true;
+  var caja = el('div', 'flora');
+  caja.appendChild(el('div', 'num', '(6) El oasis'));
+  var h = el('h2', '', 'Flora nativa'); h.id = 'flora-titulo'; caja.appendChild(h);
+  caja.appendChild(el('p', 'bajada', FLORA_TEXTO));
+  caja.appendChild(el('p', 'pista', W <= 720 ? 'Deslizá y tocá la pradera para conocer cada especie' : 'Tocá la pradera para conocer cada especie'));
+  pradera = el('figure', 'pradera');
+  var img = el('img'); img.src = 'src/flora/pradera.webp'; img.alt = 'Pradera de flora nativa'; img.width = 1448; img.height = 492;
+  pradera.appendChild(img);
+  FLORA.forEach(function (f, i) {
+    var b = el('button', 'punto'); b.type = 'button';
+    b.style.left = f.x + '%'; b.style.top = f.y + '%';
+    b.setAttribute('aria-label', f.nombre);
+    b.addEventListener('click', function (e) { e.stopPropagation(); mostrarFlor(i); });
+    pradera.appendChild(b); puntos.push(b);
+  });
+  ficha = el('div', 'ficha'); ficha.setAttribute('role', 'region'); ficha.setAttribute('aria-live', 'polite');
+  pradera.appendChild(ficha);
+  ficha.addEventListener('click', function (e) { e.stopPropagation(); });
+  /* tocar cualquier parte de la pradera elige la planta más cercana */
+  pradera.addEventListener('click', function (e) {
+    var r = pradera.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    var mejor = 0, dist = 1e9;
+    FLORA.forEach(function (f, i) { var d = Math.pow(f.x - x, 2) + Math.pow((f.y - y) * r.height / r.width, 2); if (d < dist) { dist = d; mejor = i; } });
+    mostrarFlor(mejor);
+  });
+  var marco = el('div', 'pradera-marco'); marco.appendChild(pradera); caja.appendChild(marco);
+  /* calendario de floración */
+  var cal = el('section', 'floracion');
+  cal.appendChild(el('h3', '', 'Calendario de floración'));
+  var tabla = el('div', 'tabla'), grilla = el('div', 'tabla-grilla');
+  grilla.appendChild(el('div'));
+  MESES.forEach(function (m) { grilla.appendChild(el('div', 'mes', m)); });
+  FLORA.forEach(function (f, i) {
+    var fila = el('div', 'fila');
+    var n = el('div', 'nombre'); var mini = el('img'); mini.src = f.foto; mini.alt = ''; n.appendChild(mini); n.appendChild(el('span', '', f.nombre));
+    n.style.gridRow = (i + 2); fila.appendChild(n);
+    for (var m = 1; m <= 12; m++) { var c = el('div', 'celda'); c.style.gridRow = (i + 2); c.style.gridColumn = (m + 1); fila.appendChild(c); }
+    f.meses.forEach(function (rango) {
+      var b = el('div', 'barra-flor'); b.style.background = f.color;
+      b.style.gridRow = (i + 2); b.style.gridColumn = (rango[0] + 1) + ' / ' + (rango[1] + 2);
+      fila.appendChild(b);
+    });
+    fila.addEventListener('click', function () { pradera.scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(function () { mostrarFlor(i); }, 350); });
+    grilla.appendChild(fila);
+  });
+  tabla.appendChild(grilla); cal.appendChild(tabla); caja.appendChild(cal);
+  contenido.appendChild(caja);
+}
+var florActual = -1;
+function mostrarFlor(i) {
+  var f = FLORA[i];
+  puntos.forEach(function (p, k) { p.classList.toggle('elegido', k === i); });
+  ficha.className = 'ficha';
+  ficha.innerHTML = '';
+  var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar ficha');
+  x.addEventListener('click', ocultarFlor); ficha.appendChild(x);
+  var foto = el('img', 'foto'); foto.src = f.foto; foto.alt = f.nombre; ficha.appendChild(foto);
+  ficha.appendChild(el('h3', '', f.nombre));
+  ficha.appendChild(el('p', 'cientifico', f.cientifico));
+  ficha.appendChild(el('p', 'origen', 'Origen: ' + f.origen));
+  var meses = el('div', 'meses');
+  for (var m = 1; m <= 12; m++) { var c = el('i'); if (enFlor(f, m)) c.style.background = f.color; meses.appendChild(c); }
+  ficha.appendChild(meses);
+  var mt = el('div', 'meses-txt'); mt.appendChild(el('span', '', 'ene')); mt.appendChild(el('span', '', 'jun')); mt.appendChild(el('span', '', 'dic'));
+  ficha.appendChild(mt);
+  ficha.appendChild(el('p', 'florece', 'Florece: ' + florece(f)));
+  /* la ficha aparece al lado de la planta, sin salirse de la pradera */
+  var r = pradera.getBoundingClientRect(), px = f.x / 100 * r.width, py = f.y / 100 * r.height;
+  var ancho = Math.min(320, r.width * 0.86);
+  var izq = Math.max(0, Math.min(r.width - ancho, px - ancho / 2));
+  ficha.style.left = izq + 'px';
+  if (f.y > 45) { ficha.style.top = 'auto'; ficha.style.bottom = (r.height - py + 18) + 'px'; }
+  else { ficha.style.bottom = 'auto'; ficha.style.top = (py + 18) + 'px'; }
+  ficha.offsetWidth;
+  ficha.className = 'ficha ver';
+  florActual = i;
+}
+function ocultarFlor(e) {
+  if (e) e.stopPropagation();
+  if (ficha) ficha.className = 'ficha';
+  puntos.forEach(function (p) { p.classList.remove('elegido'); });
+  florActual = -1;
+}
+
 /* Abrir una sección (simulación) */
 var abiertaIdx = -1;
 function rectDe(el) { var r = el.getBoundingClientRect(); return {top: r.top, left: r.left, width: r.width, height: r.height}; }
@@ -334,6 +499,8 @@ function abrir(i) {
   abierta.style.backgroundColor = s.color; abierta.style.color = s.texto;   /* sale del color de la hoja… */
   document.getElementById('abierta-num').textContent = '(' + (i + 1) + ')';
   document.getElementById('abierta-titulo').textContent = s.nombre;
+  if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); contenido.scrollTop = 0; abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
+  else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
   abierta.style.transition = 'none';
   ponerRect(rectDe(laminas[i].el));
   abierta.style.display = 'block';
@@ -342,12 +509,14 @@ function abrir(i) {
   ponerRect({top: 0, left: 0, width: W, height: H});
   abierta.style.backgroundColor = '#fff'; abierta.style.color = '#111';   /* …y adentro siempre es blanca */
   root.className += ' bloqueado';
-  setTimeout(function () { abierta.className = 'lista'; document.getElementById('cerrar').focus(); }, 450);
+  var extra = s.contenido ? ' con-contenido' : '';
+  abierta.className = extra.trim();
+  setTimeout(function () { abierta.className = 'lista' + extra; document.getElementById('cerrar').focus(); }, 450);
 }
 function cerrar() {
   if (abiertaIdx < 0) return;
   var i = abiertaIdx;
-  abierta.className = '';
+  abierta.className = SECCIONES[i].contenido ? 'con-contenido' : '';
   abierta.style.backgroundColor = SECCIONES[i].color; abierta.style.color = SECCIONES[i].texto;
   ponerRect(rectDe(laminas[i].el));
   setTimeout(function () {
@@ -357,13 +526,16 @@ function cerrar() {
   }, 620);
 }
 document.getElementById('cerrar').addEventListener('click', cerrar);
-window.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+window.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (florActual > -1) ocultarFlor(); else cerrar(); } });
 
 /* ===== Intro ===== */
 root.className += ' bloqueado';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
-function frenar(e) { if (bloqueado || abiertaIdx > -1) e.preventDefault(); }
+function frenar(e) {
+  if (abiertaIdx > -1 && contenido.contains(e.target)) return;   /* adentro de una sección con contenido sí se puede scrollear */
+  if (bloqueado || abiertaIdx > -1) e.preventDefault();
+}
 window.addEventListener('wheel', frenar, {passive: false});
 window.addEventListener('touchmove', frenar, {passive: false});
 window.addEventListener('keydown', function (e) {
