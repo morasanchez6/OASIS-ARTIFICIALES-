@@ -20,7 +20,7 @@ for f in ['paso-puente', 'paso-plaza']:
     s = s.replace(f'src/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/{f}.webp', 'rb').read()).decode())
 for f in ['semilla', 'brote', 'arbol', 'flor', 'fruto-abierto', 'fruto-cerrado', 'implantacion']:
     s = s.replace(f'src/ciclo/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/ciclo/{f}.webp', 'rb').read()).decode())
-for f in ['caminos', 'bancos', 'gradas', 'petalo', 'luz', 'calado']:
+for f in ['caminos', 'bancos', 'gradas', 'luz', 'flor-aerea', 'cubierta-ola', 'semillas', 'petalo-calado']:
     s = s.replace(f'src/pqm/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/pqm/{f}.webp', 'rb').read()).decode())
 s = s.replace('src/pradera-canteros.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/pradera-canteros.webp', 'rb').read()).decode())
 s = s.replace('src/oa-letras.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-letras.png', 'rb').read()).decode())

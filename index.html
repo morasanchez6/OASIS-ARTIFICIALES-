@@ -234,7 +234,8 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .diptico-fruto.detalle .lam{aspect-ratio:1;background:#f4f4f1}
 .diptico-fruto.detalle .hoja-jac img{box-sizing:border-box;padding:8%}
 .diptico-fruto.detalle .chapa img,.diptico-fruto.detalle .petalo img{object-fit:cover}
-.diptico-fruto.detalle .petalo img{object-position:30% 50%}
+.diptico-fruto.detalle .chapa img{object-position:50% 35%}
+.diptico-fruto.detalle .petalo img{object-position:50% 40%}
 /* la planta con las tres llamadas que aparecen al scrollear */
 .planta{position:relative;margin:var(--esp-bloque) clamp(8px,1.6vw,24px) 0}
 .planta > img{display:block;width:100%;height:auto;max-width:none}
@@ -563,20 +564,21 @@ var SECCIONES = [
    x, y = dónde está cada planta en la pradera (en % del ancho y del alto de la imagen)
    meses = cuándo florece (1 = enero … 12 = diciembre) */
 var OASIS_TEXTO = [
-  'Para Plaza Australia proponemos un lugar donde detenerse, descansar y mirar la luz en medio de un recorrido de todos los días.',
-  'El piso guía el paso, los bancos invitan a quedarse y los calados con forma de hoja de jacarandá vuelven visible el sol. La vegetación completa el cambio.'
+  'Oasis Artificiales propone para Plaza Australia un lugar donde detenerse, descansar y contemplar la luz en medio de un recorrido de todos los días.',
+  'Lo llamamos oasis porque aparece en medio del paso, como un respiro. Y es artificial porque lo construimos: una copa hecha de cubiertas caladas, un piso que crece como raíces, una pradera plantada a propósito.'
 ];
-var FLORA_TEXTO = 'Elegimos especies nativas de los pastizales pampeanos y de los ambientes ribereños de Buenos Aires. Necesitan poco riego, atraen polinizadores y florecen en distintos momentos del año.';
-var FLORACION_TEXTO = 'Cada especie florece en su momento. Entre septiembre y mayo siempre hay algo en flor; en invierno la pradera descansa.';
-var OASIS_CIERRE = 'Así, la plaza cambia con las estaciones y con las horas. En primavera florecen los jacarandás de la avenida y la pradera; durante el día, la luz se mueve bajo los calados. Lo que antes era solo un lugar de paso se vuelve un oasis.';
+var FLORA_TEXTO = 'Para que el oasis esté vivo, plantamos una pradera de especies nativas de los pastizales pampeanos y de las orillas del río. Piden poco riego, llaman a los polinizadores y florecen por turnos a lo largo del año.';
+var FLORACION_TEXTO = 'El oasis también cambia con las estaciones. De septiembre a mayo siempre hay algo en flor; en invierno la pradera descansa y espera.';
+var OASIS_FRASE = 'Un oasis artificial en medio del paso';
+var OASIS_CIERRE = 'Antes, la plaza se cruzaba sin mirarla. Ahora, al bajar del puente, se cruza un umbral y se entra en un oasis: la luz cambia con las horas y la pradera con las estaciones.';
 /* ===== (1) Un lugar de paso =====
    x, y = dónde va cada referencia sobre el mapa previo (en % del ancho y del alto) */
 var PASO_TEXTO = [
-  'Plaza Australia es un espacio amplio y muy transitado, junto a la Facultad de Derecho de la UBA y la avenida Figueroa Alcorta.',
-  'Al observar los recorridos entre el puente, la facultad y el subte, vimos que gran parte de la plaza se usa para atravesarla.',
-  'Ahí encontramos una oportunidad: incorporar lugares para quedarse dentro de un recorrido que ya existe.'
+  'Plaza Australia es un espacio amplio y muy transitado, junto a la Facultad de Derecho de la UBA y la avenida Figueroa Alcorta. Todos los días la cruzan muchas personas, casi siempre apuradas.',
+  'Al seguir sus recorridos entre el puente, la facultad y el subte, entendimos que la plaza se vive como un pasillo: se entra por un lado y se sale por el otro.',
+  'Ahí vimos una oportunidad. No cortar ese recorrido, sino abrir dentro de él un lugar donde quedarse.'
 ];
-var PASO_MAPA = 'Los tres puntos que ordenan el movimiento. Entre ellos, la plaza se atraviesa y casi nadie se detiene.';
+var PASO_MAPA = 'Tres puntos marcan el pulso de la plaza: el puente, la facultad y el subte. Entre ellos, todo es paso.';
 var PASO_LUGARES = [
   {nombre: 'Puente peatonal', x: 12, y: 51},
   {nombre: 'Facultad de Derecho', x: 50, y: 4},
@@ -585,16 +587,16 @@ var PASO_LUGARES = [
 /* las dos vistas: cómo cambia el espacio al bajar del puente
    (por ahora son recortes del mapa con el recorrido; se pueden cambiar por fotos del relevamiento en "imagen") */
 var PASO_VISTAS = [
-  {titulo: 'Desde el puente', texto: 'El trayecto es elevado, angosto y tiene una dirección clara.', imagen: 'src/paso-puente.webp',
+  {titulo: 'Desde el puente', texto: 'Arriba, el trayecto es angosto, elevado y va en una sola dirección. Todavía estamos en la avenida.', imagen: 'src/paso-puente.webp',
    ancho: 600, alto: 450, recorridos: ['M30 225 L430 225']},
-  {titulo: 'Al llegar a la plaza', texto: 'El espacio se abre y el recorrido se divide hacia la facultad, el subte y la avenida.', imagen: 'src/paso-plaza.webp',
+  {titulo: 'Al llegar a la plaza', texto: 'Al bajar, el espacio se abre y los caminos se separan. Acabamos de cruzar el umbral.', imagen: 'src/paso-plaza.webp',
    ancho: 800, alto: 600, recorridos: ['M30 185 Q300 150 430 40', 'M30 185 Q420 200 760 165', 'M30 185 Q250 300 350 500']}
 ];
 var PASO_DESPUES = [
-  'Elegimos la llegada del puente. En pocos metros pasamos de un trayecto angosto a una plaza abierta al cielo.',
-  'Ese cambio de escala es el lugar para proponer una pausa, sin cortar el recorrido de quienes pasan.'
+  'Esa bajada es un umbral. En pocos metros pasamos de la avenida a la plaza, de lo angosto a lo abierto, del apuro a la posibilidad de una pausa.',
+  'Decidimos trabajar ahí. Quisimos que cruzar ese umbral fuera entrar en otro lugar: un oasis artificial en medio del recorrido de todos los días.'
 ];
-var PASO_TRANSICION = 'Para responderla, miramos lo que ya estaba en el lugar: los jacarandás de la avenida.';
+var PASO_TRANSICION = 'Para construirlo, buscamos en el lugar algo que ya supiera dar sombra, color y luz: los jacarandás de la avenida.';
 var PASO_PREGUNTA = '¿Cómo se diseña una pausa en un lugar de paso?';
 var FLORA = [
   {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
@@ -809,6 +811,7 @@ function cabecera(cont, clave, g1, g2) {
   h.appendChild(el('span', 'g1', g1)); if (g2) h.appendChild(el('span', 'g2', g2));
   cont.appendChild(h);
 }
+function frase(cont, texto) { var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(texto)); q.appendChild(el('span', '', ')')); cont.appendChild(q); }
 /* frase que prepara el capítulo siguiente y botón para pasar a él (según el orden de SECCIONES) */
 function cierre(cont, clave, texto) {
   var j = indiceDe(clave) + 1, s = SECCIONES[j];
@@ -822,8 +825,9 @@ function cierre(cont, clave, texto) {
 function armarFlora() {
   if (floraLista) return; floraLista = true;
   var caja = el('div', 'flora'); caja.setAttribute('data-seccion', 'flora');
-  cabecera(caja, 'flora', 'El oasis');
+  cabecera(caja, 'flora', 'El oasis', 'artificial');
   parrafos(caja, OASIS_TEXTO);
+  frase(caja, OASIS_FRASE);
   /* (01) la pradera */
   var cap1 = el('div', 'fl-cap'); cap1.appendChild(el('b', '', '(01)'));
   var t1 = el('h3', '', 'La pradera '); t1.appendChild(el('i', '', 'viva')); cap1.appendChild(t1);
@@ -904,8 +908,8 @@ function armarPaso() {
   caja.appendChild(el('p', 'pie', PASO_MAPA));
   /* (02) dos vistas lado a lado: desde el puente / al llegar a la plaza */
   var capV = el('div', 'fl-cap'); capV.appendChild(el('b', '', '(02)'));
-  var tV = el('h3', '', 'Del puente '); tV.appendChild(el('i', '', 'a la plaza')); capV.appendChild(tV);
-  capV.appendChild(el('p', '', 'Dónde proponemos la pausa'));
+  var tV = el('h3', '', 'El umbral '); tV.appendChild(el('i', '', 'del puente')); capV.appendChild(tV);
+  capV.appendChild(el('p', '', 'Donde empieza el oasis'));
   caja.appendChild(capV);
   var vistas = el('div', 'vistas'), NS = 'http://www.w3.org/2000/svg', movimientos = [];
   PASO_VISTAS.forEach(function (v) {
@@ -952,8 +956,7 @@ function armarPaso() {
     new IntersectionObserver(function (es) { es.forEach(function (e) { animarVistas(e.isIntersecting); }); }, {root: contenido, threshold: 0.45}).observe(vistas);
   } else animarVistas(true);
   parrafos(caja, PASO_DESPUES);
-  var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(PASO_PREGUNTA)); q.appendChild(el('span', '', ')'));
-  caja.appendChild(q);
+  frase(caja, PASO_PREGUNTA);
   cierre(caja, 'paso', PASO_TRANSICION);
   todo.appendChild(caja);
   contenido.appendChild(todo);
@@ -994,22 +997,23 @@ var ENTREGA_ARCHIVOS = [
 /* ===== (3) Pasar, quedarse, mirar =====
    cada bloque es un texto o una imagen; 'total' = de borde a borde, 'ancha' = casi todo el ancho */
 var MIRAR_TEXTO = [
-  'Bajamos a la altura de quien camina. En la plaza pasan tres cosas: el piso guía a quien la cruza, los bancos y las gradas permiten quedarse y las cubiertas caladas muestran cómo se mueve la luz del sol.'
+  'Bajamos a la altura de quien camina. Cruzar la plaza puede ser solo eso, o puede ser el comienzo de otra cosa: el piso guía, los bancos y las gradas invitan a quedarse y las cubiertas caladas hacen visible el paso de la luz.'
 ];
 var PQM = [
   {cap: ['01', 'Pasar']},
-  {texto: 'Desde la llegada del puente, las líneas violetas del piso acompañan a quienes atraviesan la plaza y se abren hacia la facultad, el subte y la avenida.'},
+  {texto: 'Al bajar del puente cruzamos el umbral. Las líneas violetas del piso nos reciben y nos acompañan hacia la facultad, el subte o la avenida. Se puede seguir de largo: el oasis no obliga, invita.'},
   {foto: 'src/pqm/caminos.webp', clase: 'ancha', alt: 'Los caminos violetas a la escala de quien camina'},
   {cap: ['02', 'Quedarse']},
-  {texto: 'A lo largo del recorrido hay distintas formas de quedarse. Los bancos bajos permiten una pausa breve. Las gradas junto a los canteros invitan a sentarse, esperar o encontrarse.'},
+  {texto: 'En algún momento, el paso se afloja. Los bancos bajos ofrecen una pausa breve; las gradas junto a los canteros, un lugar para sentarse, esperar o encontrarse con alguien.'},
   {diptico: [{foto: 'src/pqm/bancos.webp', w: 1663, h: 946, alt: 'Bancos bajos junto al camino, bajo la cubierta ondulante'},
              {foto: 'src/pqm/gradas.webp', w: 1601, h: 982, alt: 'Una persona sentada en las gradas, junto a los canteros'}]},
   {cap: ['03', 'Mirar']},
   {texto: 'La luz del sol atraviesa los calados con forma de hoja. A medida que cambia la posición del sol, las proyecciones se desplazan. Quedarse un rato permite observar ese cambio.'},
+  {texto: 'Como bajo la copa de un jacarandá, la sombra se llena de manchas de luz. Pero esta copa la construimos nosotros: es la sombra de un oasis artificial.'},
   {foto: 'src/pqm/luz.webp', clase: 'total protagonista', alt: 'La luz atraviesa la cubierta calada y dibuja hojas de sol sobre el piso, junto a una persona sentada',
-   pie: 'Bajo la cubierta, las hojas de luz se mueven sobre el piso y las gradas a lo largo del día.'}
+   pie: 'Hojas de luz sobre el piso y las gradas: el oasis cambia con cada hora del día.'}
 ];
-var MIRAR_TRANSICION = 'Pasar, quedarse y mirar: con esas tres acciones, la plaza deja de ser solo un lugar de paso.';
+var MIRAR_TRANSICION = 'Pasar, quedarse, mirar. Quien cruza el umbral ya no está solo de paso.';
 /* ===== (4) Del jacarandá al sistema ===== */
 var CICLO = [
   {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'},
@@ -1020,19 +1024,19 @@ var CICLO = [
   {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'}
 ];
 var SISTEMA_TEXTO = [
-  'Los jacarandás acompañan la avenida Figueroa Alcorta, frente a la plaza. Ese árbol del lugar fue nuestro punto de partida.',
-  'De él salen dos decisiones del proyecto: su ciclo ordena el recorrido y su hoja da forma a los calados.'
+  'Sobre Figueroa Alcorta, los jacarandás acompañan a quienes van y vienen. En primavera tiñen la avenida de violeta y, bajo sus copas, la luz llega filtrada, en manchas.',
+  'Si íbamos a construir un oasis artificial, tenía que nacer de un árbol del lugar. Del jacarandá tomamos dos cosas: su ciclo, para ordenar el recorrido, y su hoja, para dar forma a los calados.'
 ];
-var CICLO_TEXTO = 'La semilla germina, las raíces se extienden y el árbol crece hasta florecer. El fruto se abre, libera las semillas y el ciclo vuelve a empezar.';
-var PLAZA_TEXTO = 'Llevamos el ciclo al recorrido que empieza en el puente. La semilla inspira los bancos del inicio. Las raíces se convierten en las líneas del piso. La floración toma forma en la cubierta central.';
-var HOJA_TEXTO = 'La hoja del jacarandá está formada por muchas hojitas alargadas. Tomamos esa forma para dibujar las aberturas de las cubiertas: cada calado es una hoja.';
+var CICLO_TEXTO = 'Un jacarandá también cruza umbrales: de semilla a brote, de brote a árbol, de flor a fruto. El fruto se abre, suelta sus semillas y todo vuelve a empezar.';
+var PLAZA_TEXTO = 'Llevamos ese ciclo al recorrido que empieza en el umbral del puente. Los bancos del inicio son semillas: el primer lugar donde detenerse. Las líneas del piso crecen como raíces y nos llevan hacia adentro. Al final, el recorrido florece en la cubierta central.';
+var HOJA_TEXTO = 'La hoja del jacarandá está hecha de muchas hojitas alargadas que dejan pasar la luz entre ellas. Esa forma se volvió el calado de nuestras cubiertas: cada abertura es una hoja, y por cada hoja entra el sol.';
 /* llamadas sobre la planta de implantación (x, y en % de la imagen); aparecen en este orden siguiendo el recorrido desde el puente */
 var LLAMADAS = [
-  {nombre: 'Semilla', texto: 'Los bancos del inicio, en la llegada del puente.', x: 41.5, y: 31, lado: 'arriba'},
-  {nombre: 'Raíces', texto: 'Las líneas del piso unen los caminos con los lugares de pausa.', x: 57.2, y: 31.8, lado: 'abajo'},
-  {nombre: 'Floración', texto: 'La cubierta central, donde el recorrido se abre.', x: 72.5, y: 39.4, lado: 'arriba'}
+  {nombre: 'Semilla', texto: 'Los bancos del umbral, donde empieza la pausa.', x: 41.5, y: 31, lado: 'arriba'},
+  {nombre: 'Raíces', texto: 'Las líneas del piso, que llevan del paso a la estadía.', x: 57.2, y: 31.8, lado: 'abajo'},
+  {nombre: 'Floración', texto: 'La cubierta central, el corazón del oasis.', x: 72.5, y: 39.4, lado: 'arriba'}
 ];
-var PIEZA_CIERRE = 'El ciclo del jacarandá ordena el recorrido y su hoja da forma a los calados. Falta ver qué pasa cuando el sol los atraviesa.';
+var PIEZA_CIERRE = 'Así, el árbol se volvió sistema: un ciclo que se recorre y una hoja que filtra la luz. Faltaba lo más importante: estar ahí cuando el sol la atraviesa.';
 var sistemaListo = false;
 function armarSistema() {
   if (sistemaListo) return; sistemaListo = true;
@@ -1081,13 +1085,20 @@ function armarSistema() {
   });
   todo.appendChild(acs);
   var ren = revela(el('figure', 'foto-ancha total')), ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Vista aérea de la Plaza Floral: el puente, los caminos y la cubierta central'; ren.appendChild(ri); todo.appendChild(ren);
-  todo.appendChild(el('p', 'pie-render', 'Vista aérea: de los bancos del puente a la cubierta central, siguiendo las líneas del piso.'));
+  todo.appendChild(el('p', 'pie-render', 'Vista aérea: del umbral del puente a la cubierta central, siguiendo las raíces del piso.'));
+  var dr = el('div', 'diptico');
+  [['src/pqm/semillas.webp', 985, 1596, 'Los bancos con forma de semilla, entre las líneas violetas del piso y los canteros'],
+   ['src/pqm/flor-aerea.webp', 1406, 1119, 'La cubierta central con forma de flor, vista desde arriba, y la luz filtrada sobre el piso']].forEach(function (x) {
+    var c = revela(el('div')), im = el('img'); im.src = x[0]; im.alt = x[3]; c.style.flex = (x[1] / x[2]).toFixed(3) + ' 1 0'; c.appendChild(im); dr.appendChild(c);
+  });
+  todo.appendChild(dr);
+  todo.appendChild(el('p', 'pie-render', 'Semillas y raíces: los bancos del umbral entre las líneas del piso. Floración: la cubierta central, el corazón del oasis.'));
   /* (03) segunda decisión: la hoja da forma al calado (una hoja junto al detalle de una perforación) */
   var b3 = bloque(); b3.appendChild(capitulo('03', 'La hoja da forma ', 'al calado')); b3.appendChild(el('p', 'fl-bajada', HOJA_TEXTO));
   var det = el('div', 'diptico-fruto detalle');
-  [['hoja-jac', 'src/kit/jacaranda-3.svg', 'Hoja del jacarandá', '01 · La hoja del jacarandá: muchas hojitas alargadas sobre un mismo eje.'],
-   ['chapa', 'src/pqm/calado.webp', 'Detalle de una perforación en la cubierta', '02 · El calado: cada abertura retoma la forma de una hojita.'],
-   ['petalo', 'src/pqm/petalo.webp', 'Vista inferior de un pétalo de la cubierta, con sus calados', '03 · El pétalo de la cubierta, visto desde abajo: por cada calado pasa el sol.']].forEach(function (d) {
+  [['hoja-jac', 'src/kit/jacaranda-3.svg', 'Hoja del jacarandá', '01 · La hoja del jacarandá: muchas hojitas sobre un mismo eje.'],
+   ['chapa', 'src/pqm/petalo-calado.webp', 'Un pétalo de la cubierta visto desde arriba, con calados en forma de hoja', '02 · El pétalo: los calados se ordenan como las hojitas sobre su eje.'],
+   ['petalo', 'src/pqm/cubierta-ola.webp', 'La cubierta ondulante vista desde arriba, calada de punta a punta', '03 · La cubierta ondulante: una rama de hojas que acompaña el paso.']].forEach(function (d) {
     var f = el('figure', d[0]), lam = revela(el('div', 'lam')), im = el('img'); im.src = d[1]; im.alt = d[2]; lam.appendChild(im); f.appendChild(lam); f.appendChild(el('figcaption', '', d[3])); det.appendChild(f);
   });
   todo.appendChild(det);
