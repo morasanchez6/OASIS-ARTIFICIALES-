@@ -105,6 +105,18 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .vista-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fafafa}
 .vista-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .vista-img svg{position:absolute;inset:0;width:100%;height:100%}
+/* el recorrido se dibuja al llegar a las vistas: primero el puente, después se abre en la plaza */
+.vista-img .trazo{stroke-dasharray:1;stroke-dashoffset:1}
+.vistas.anda .trazo{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.3,1);stroke-dashoffset:0}
+.vistas.anda .vista:nth-child(2) .trazo{transition-delay:1.5s}
+.vistas.anda .vista:nth-child(2) .trazo:nth-of-type(2){transition-delay:1.65s}
+.vistas.anda .vista:nth-child(2) .trazo:nth-of-type(3){transition-delay:1.8s}
+.vista-img .inicio{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s}
+.vistas.anda .inicio{transform:scale(1)}
+.vistas.anda .vista:nth-child(2) .inicio{transition-delay:1.3s}
+.vista-img .caminante{opacity:0;transition:opacity .4s}
+.vistas.camina .caminante{opacity:1}
+@media (prefers-reduced-motion:reduce){.vista-img .trazo{stroke-dashoffset:0}.vista-img .inicio{transform:none}.vista-img .caminante{display:none}}
 .vista figcaption{padding-top:14px;border-top:1px solid #d9d9d9;margin-top:14px}
 .vista h4{margin:0;font-size:clamp(18px,1.8vw,26px);font-weight:400;letter-spacing:-.02em;text-transform:uppercase}
 .vista p{margin:6px 0 0;max-width:38ch;font-size:14px;font-weight:300;line-height:1.35}
@@ -554,7 +566,7 @@ function armarPaso() {
   });
   var marco = el('div', 'pradera-marco'); marco.appendChild(mapa); caja.appendChild(marco);
   /* dos vistas lado a lado: desde el puente / al llegar a la plaza */
-  var vistas = el('div', 'vistas'), NS = 'http://www.w3.org/2000/svg';
+  var vistas = el('div', 'vistas'), NS = 'http://www.w3.org/2000/svg', movimientos = [];
   PASO_VISTAS.forEach(function (v) {
     var f = el('figure', 'vista'), caja2 = el('div', 'vista-img');
     var im2 = el('img'); im2.src = v.imagen; im2.alt = v.titulo; caja2.appendChild(im2);
@@ -562,12 +574,18 @@ function armarPaso() {
       var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + v.ancho + ' ' + v.alto); svg.setAttribute('aria-hidden', 'true');
       var id = 'flecha-' + v.ancho;
       svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aae6"/></marker></defs>';
-      v.recorridos.forEach(function (d) {
+      v.recorridos.forEach(function (d, k) {
         var pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d); pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', '#b5aae6');
-        pth.setAttribute('stroke-width', '7'); pth.setAttribute('stroke-linecap', 'round'); pth.setAttribute('marker-end', 'url(#' + id + ')'); svg.appendChild(pth);
+        pth.setAttribute('stroke-width', '7'); pth.setAttribute('stroke-linecap', 'round'); pth.setAttribute('pathLength', '1');
+        pth.setAttribute('class', 'trazo'); pth.id = id + '-r' + k; svg.appendChild(pth);
+        /* una persona (punto) que recorre el camino una y otra vez */
+        var cam = document.createElementNS(NS, 'circle'); cam.setAttribute('r', '9'); cam.setAttribute('fill', '#111'); cam.setAttribute('stroke', '#fff'); cam.setAttribute('stroke-width', '3'); cam.setAttribute('class', 'caminante');
+        var mov = document.createElementNS(NS, 'animateMotion'); mov.setAttribute('dur', '3.2s'); mov.setAttribute('repeatCount', 'indefinite'); mov.setAttribute('begin', 'indefinite'); mov.setAttribute('calcMode', 'spline'); mov.setAttribute('keyTimes', '0;1'); mov.setAttribute('keySplines', '.45 0 .55 1');
+        var mp = document.createElementNS(NS, 'mpath'); mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#' + pth.id); mp.setAttribute('href', '#' + pth.id);
+        mov.appendChild(mp); cam.appendChild(mov); svg.appendChild(cam); movimientos.push(mov);
       });
       var c0 = document.createElementNS(NS, 'circle'); var m0 = v.recorridos[0].match(/M(\d+) (\d+)/);
-      c0.setAttribute('cx', m0[1]); c0.setAttribute('cy', m0[2]); c0.setAttribute('r', '11'); c0.setAttribute('fill', '#b5aae6'); c0.setAttribute('stroke', '#fff'); c0.setAttribute('stroke-width', '4'); svg.appendChild(c0);
+      c0.setAttribute('cx', m0[1]); c0.setAttribute('cy', m0[2]); c0.setAttribute('r', '11'); c0.setAttribute('fill', '#b5aae6'); c0.setAttribute('stroke', '#fff'); c0.setAttribute('stroke-width', '4'); c0.setAttribute('class', 'inicio'); svg.appendChild(c0);
       caja2.appendChild(svg);
     }
     f.appendChild(caja2);
@@ -575,6 +593,23 @@ function armarPaso() {
     vistas.appendChild(f);
   });
   caja.appendChild(vistas);
+  /* cuando las vistas entran en pantalla se dibuja el recorrido; al terminar aparecen las flechas y las personas caminando */
+  var tiempos = [];
+  function animarVistas(si) {
+    tiempos.forEach(clearTimeout); tiempos = [];
+    var trazos = vistas.querySelectorAll('.trazo');
+    if (si) {
+      vistas.classList.add('anda');
+      tiempos.push(setTimeout(function () { trazos.forEach(function (t) { t.setAttribute('marker-end', 'url(#' + t.id.split('-r')[0] + ')'); }); }, 3200));
+      tiempos.push(setTimeout(function () { vistas.classList.add('camina'); movimientos.forEach(function (m) { try { m.beginElement(); } catch (e) {} }); }, 3300));
+    } else {
+      vistas.classList.remove('anda', 'camina');
+      trazos.forEach(function (t) { t.removeAttribute('marker-end'); });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { animarVistas(e.isIntersecting); }); }, {root: contenido, threshold: 0.45}).observe(vistas);
+  } else animarVistas(true);
   caja.appendChild(el('p', 'fl-bajada despues', PASO_DESPUES));
   var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(PASO_PREGUNTA)); q.appendChild(el('span', '', ')'));
   caja.appendChild(q);
