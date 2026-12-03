@@ -75,10 +75,10 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta.con-contenido #cerrar{background:#fff;padding:8px 12px;border-radius:999px;right:max(16px,env(safe-area-inset-right,0px))}
 /* El oasis usa un solo color, el celeste de su portada, más la tinta negra:
    celeste = lo grande y lo que se toca (título, números, eco, resaltados, puntos, barras); negro = todo lo que se lee */
-.flora{--celeste:#a8c2e5;
+.flora{--acento:#a8c2e5;
   max-width:1360px;margin:0 auto;padding:clamp(80px,12vh,140px) clamp(16px,4vw,56px) 160px;overflow:hidden}
 /* Solo dos pesos: light (300) y roman (400) */
-.fl-titulo{margin:0;line-height:.8;letter-spacing:-.05em;text-transform:uppercase;color:var(--celeste)}
+.fl-titulo{margin:0;line-height:.8;letter-spacing:-.05em;text-transform:uppercase;color:var(--acento)}
 .fl-titulo span{display:block}
 .fl-titulo .g1{font-size:clamp(76px,18vw,280px);font-weight:400}
 .fl-titulo .g2{font-size:clamp(62px,14vw,220px);font-weight:300;text-transform:lowercase;text-align:right;margin-top:-.04em}
@@ -89,22 +89,41 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .fl-cap h3{margin:0;font-size:clamp(34px,5vw,72px);font-weight:400;letter-spacing:-.035em;text-transform:uppercase;line-height:.9}
 .fl-cap h3 i{font-style:normal;font-weight:300;text-transform:lowercase}
 .fl-cap p{margin:0 0 0 auto;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+/* ===== (1) Un lugar de paso: mismo sistema que El oasis, en el lila de su portada ===== */
+.paso{--acento:#b5aae6}
+.paso .fl-titulo .g1{font-size:clamp(58px,13vw,210px)}
+.paso .fl-titulo .g2{font-size:clamp(50px,11vw,180px)}
+.mapa-previo{position:relative;margin:clamp(28px,5vh,56px) 0 0}
+.mapa-previo > img{display:block;width:100%;height:auto;max-width:none}
+.lugar{position:absolute;transform:translate(-11px,-11px);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.lugar b{width:22px;height:22px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;font-size:11px;font-weight:400;color:#111;flex:none}
+.lugar span{background:#fff;padding:5px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.pregunta{margin:clamp(110px,18vh,220px) auto;max-width:24ch;text-align:center;color:var(--acento);font-size:clamp(26px,3.6vw,54px);font-weight:400;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.25em}
+.pregunta span{font-weight:300;font-size:2.2em;line-height:1}
+.render-ancho{margin:0}
+.render-ancho img{display:block;width:100%;height:auto;max-width:none}
+.render-ancho figcaption{max-width:1360px;margin:0 auto;padding:12px clamp(16px,4vw,56px) 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+.siguiente{display:flex;align-items:baseline;gap:14px;margin:clamp(90px,14vh,170px) 0 0;padding:18px 0 0;border:0;border-top:1px solid #d9d9d9;background:none;width:100%;font:inherit;color:#111;cursor:pointer;text-align:left}
+.siguiente b{font-size:13px;font-weight:400}
+.siguiente span{font-size:clamp(28px,4vw,56px);font-weight:400;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
+.siguiente i{margin-left:auto;font-style:normal;font-weight:300;font-size:clamp(28px,4vw,56px);transition:transform .25s}
+.siguiente:hover i{transform:translateX(8px)}
 /* Escenario de la pradera: el nombre de la especie elegida aparece enorme detrás */
 .fl-escena{position:relative;margin-top:clamp(28px,5vh,56px)}
-.fl-eco{position:absolute;left:0;right:0;top:-2%;text-align:center;font-weight:400;text-transform:uppercase;letter-spacing:-.045em;line-height:.82;font-size:clamp(70px,13vw,210px);color:var(--celeste);opacity:.8;pointer-events:none;transition:opacity .4s;white-space:normal;z-index:0}
+.fl-eco{position:absolute;left:0;right:0;top:-2%;text-align:center;font-weight:400;text-transform:uppercase;letter-spacing:-.045em;line-height:.82;font-size:clamp(70px,13vw,210px);color:var(--acento);opacity:.8;pointer-events:none;transition:opacity .4s;white-space:normal;z-index:0}
 .fl-eco.cambia{opacity:0}
 .fl-escena .pradera-marco{position:relative;z-index:1}
 .pradera{position:relative;margin:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pradera > img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
 .punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
-.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--celeste);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.25);transition:transform .25s,background .25s}
+.punto::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.25);transition:transform .25s,background .25s}
 .punto::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;animation:latido 2.2s ease-out infinite}
 .punto:hover::before,.punto.elegido::before{transform:scale(1.35)}
 .punto.elegido::before{background:#111}
 .punto.elegido::after{animation:none;opacity:0}
 .punto:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:50%}
 @keyframes latido{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.ficha{position:absolute;z-index:3;width:min(330px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:0 20px 20px;border-top:10px solid var(--celeste);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
+.ficha{position:absolute;z-index:3;width:min(330px,86vw);background:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.16);padding:0 20px 20px;border-top:10px solid var(--acento);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:default}
 .ficha.ver{opacity:1;transform:none;pointer-events:auto}
 .ficha .foto{display:block;height:150px;width:100%;object-fit:contain;max-width:none;margin:14px 0 10px;transform-origin:50% 100%}
 .ficha .n{font-size:11px;font-weight:400;margin-top:12px}
@@ -139,6 +158,8 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .ficha .foto{height:120px}
   .pradera-marco{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * clamp(16px,4vw,48px));padding:0 16px}
   .pradera{width:820px}
+  .mapa-previo{width:900px}
+  .pregunta{max-width:none}
 }
 
 /* Hojas blancas de la intro */
@@ -201,7 +222,7 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
 
 /* ===== Secciones: nombre y color de cada hoja ===== */
 var SECCIONES = [
-  {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111'},
+  {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111', contenido: 'paso'},
   {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111'},
   {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
   {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
@@ -213,6 +234,15 @@ var SECCIONES = [
    x, y = dónde está cada planta en la pradera (en % del ancho y del alto de la imagen)
    meses = cuándo florece (1 = enero … 12 = diciembre) */
 var FLORA_TEXTO = 'Además de la infraestructura, tuvimos en cuenta la flora. Elegimos especies nativas de los pastizales pampeanos y de los ambientes ribereños de Buenos Aires: plantas adaptadas al clima y al suelo de la región, que necesitan poco riego, atraen polinizadores y florecen en distintos momentos del año para que la plaza tenga color en cada estación.';
+/* ===== (1) Un lugar de paso =====
+   x, y = dónde va cada referencia sobre el mapa previo (en % del ancho y del alto) */
+var PASO_TEXTO = 'Así era Plaza Australia antes de la intervención. Entre la pasarela que cruza la avenida, la Facultad de Derecho y la boca del subte, la plaza funcionaba como un lugar de paso: se la cruzaba todos los días, pero casi nadie se quedaba.';
+var PASO_LUGARES = [
+  {nombre: 'Puente peatonal', x: 12, y: 51},
+  {nombre: 'Facultad de Derecho', x: 50, y: 4},
+  {nombre: 'Subte · Línea H', x: 40, y: 86}
+];
+var PASO_PREGUNTA = '¿Cómo se diseña una pausa en un lugar de paso?';
 var FLORA = [
   {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', origen: 'Pastizales pampeanos y ambientes abiertos de Buenos Aires.',
    foto: 'src/flora/planta-1.webp', color: '#d5aed6', x: 12.0, y: 17.3, meses: [[1, 4], [10, 12]]},
@@ -418,7 +448,7 @@ function florece(f) { return f.meses.map(function (m) { return MESES[m[0] - 1] +
 function enFlor(f, mes) { return f.meses.some(function (m) { return mes >= m[0] && mes <= m[1]; }); }
 function armarFlora() {
   if (floraLista) return; floraLista = true;
-  var caja = el('div', 'flora');
+  var caja = el('div', 'flora'); caja.setAttribute('data-seccion', 'flora');
   var h = el('h2', 'fl-titulo'); h.id = 'flora-titulo';
   h.appendChild(el('span', 'g1', 'Flora'));
   h.appendChild(el('span', 'g2', 'nativa'));
@@ -479,6 +509,41 @@ function armarFlora() {
   tabla.appendChild(grilla); cal.appendChild(tabla); caja.appendChild(cal);
   contenido.appendChild(caja);
 }
+/* arma el capítulo 01: título, texto, mapa previo con referencias, la pregunta y el render a todo el ancho */
+var pasoListo = false;
+function armarPaso() {
+  if (pasoListo) return; pasoListo = true;
+  var todo = el('div'); todo.setAttribute('data-seccion', 'paso');
+  var caja = el('div', 'flora paso');
+  var h = el('h2', 'fl-titulo'); h.id = 'paso-titulo';
+  h.appendChild(el('span', 'g1', 'Un lugar')); h.appendChild(el('span', 'g2', 'de paso'));
+  caja.appendChild(h);
+  caja.appendChild(el('p', 'fl-bajada', PASO_TEXTO));
+  var cap = el('div', 'fl-cap'); cap.appendChild(el('b', '', '(01)'));
+  var t = el('h3', '', 'El sitio '); t.appendChild(el('i', '', 'existente')); cap.appendChild(t);
+  cap.appendChild(el('p', '', W <= 720 ? 'Deslizá para recorrer el mapa' : 'Plaza Australia antes de la intervención'));
+  caja.appendChild(cap);
+  var mapa = el('figure', 'mapa-previo');
+  var im = el('img'); im.src = 'src/mapa-previo.webp'; im.alt = 'Mapa de Plaza Australia antes de la intervención'; mapa.appendChild(im);
+  PASO_LUGARES.forEach(function (l, k) {
+    var m = el('div', 'lugar'); m.style.left = l.x + '%'; m.style.top = l.y + '%';
+    m.appendChild(el('b', '', String(k + 1))); m.appendChild(el('span', '', l.nombre)); mapa.appendChild(m);
+  });
+  var marco = el('div', 'pradera-marco'); marco.appendChild(mapa); caja.appendChild(marco);
+  var q = el('p', 'pregunta'); q.appendChild(el('span', '', '(')); q.appendChild(document.createTextNode(PASO_PREGUNTA)); q.appendChild(el('span', '', ')'));
+  caja.appendChild(q);
+  todo.appendChild(caja);
+  var fig = el('figure', 'render-ancho');
+  var ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Render de la Plaza Floral: pétalos y jardines lavanda'; fig.appendChild(ri);
+  fig.appendChild(el('figcaption', '', 'Plaza Floral · propuesta'));
+  todo.appendChild(fig);
+  var pie = el('div', 'flora paso'); pie.style.paddingTop = '0';
+  var sig = el('button', 'siguiente'); sig.type = 'button';
+  sig.appendChild(el('b', '', '(02)')); sig.appendChild(el('span', '', SECCIONES[1].nombre)); sig.appendChild(el('i', '', '→'));
+  sig.addEventListener('click', function () { cerrar(); setTimeout(function () { abrir(1); }, 680); });
+  pie.appendChild(sig); todo.appendChild(pie);
+  contenido.appendChild(todo);
+}
 var florActual = -1;
 function mostrarFlor(i) {
   var f = FLORA[i];
@@ -537,8 +602,12 @@ function abrir(i) {
   abierta.style.backgroundColor = s.color; abierta.style.color = s.texto;   /* sale del color de la hoja… */
   document.getElementById('abierta-num').textContent = '(' + (i + 1) + ')';
   document.getElementById('abierta-titulo').textContent = s.nombre;
-  if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); contenido.scrollTop = 0; abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
+  if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
+  else if (s.contenido === 'paso') { armarPaso(); abierta.setAttribute('aria-labelledby', 'paso-titulo'); }
   else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
+  /* dentro de #contenido se ve solo el capítulo de esta sección */
+  Array.prototype.forEach.call(contenido.children, function (c) { c.hidden = c.getAttribute('data-seccion') !== s.contenido; });
+  contenido.scrollTop = 0;
   abierta.style.transition = 'none';
   ponerRect(rectDe(laminas[i].el));
   abierta.style.display = 'block';

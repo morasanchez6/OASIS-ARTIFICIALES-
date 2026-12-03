@@ -15,6 +15,7 @@ for i in range(1, 7):
     s = s.replace(f'src/seccion-{i}.jpg', 'data:image/jpeg;base64,' + base64.b64encode(open(f'src/seccion-{i}.jpg', 'rb').read()).decode())
 for f in ['pradera'] + [f'planta-{k}' for k in range(1, 6)]:
     s = s.replace(f'src/flora/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/flora/{f}.webp', 'rb').read()).decode())
+s = s.replace('src/mapa-previo.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/mapa-previo.webp', 'rb').read()).decode())
 for k in range(1, n + 1):
     s = s.replace(f'src="src/oa/{k:02d}.png"', 'src="data:image/png;base64,' + base64.b64encode(open(f'src/oa/{k:02d}.png', 'rb').read()).decode() + '"')
 open('oasis-artificiales.html', 'w').write(s)
