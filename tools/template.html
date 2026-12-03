@@ -187,7 +187,7 @@ function medir() {
   centroX = W / 2;
   centroY = barraAbajo + (H - barraAbajo) / 2 + 10;
   anchoLamina = Math.min(W - 2 * margen, (H - barraAbajo) * 0.66 * 2);
-  altoLamina = anchoLamina * 959 / 1996;   /* misma proporción que las pantallas de cada sección */
+  altoLamina = anchoLamina * 963 / 2000;   /* misma proporción que las pantallas de cada sección */
   laminas.forEach(function (l) { l.el.style.width = anchoLamina + 'px'; l.el.style.height = altoLamina + 'px'; });
   medirPlano();
   transformar(marco, 'scale(' + escala + ')');
