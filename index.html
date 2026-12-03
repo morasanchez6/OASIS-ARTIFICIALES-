@@ -339,6 +339,44 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .diptico-fruto.detalle .petalo .lam{aspect-ratio:4/3}
 }
 
+/* ===== (6) Bitácora digital: un libro de hojas A4 apaisadas que se abre y se hojea ===== */
+.bitacora{--acento:#55383c;--g1:clamp(58px,13vw,210px);--g2:clamp(50px,11vw,180px)}
+.libro-zona{margin-top:var(--esp-bloque);perspective:2600px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none;padding:12px 0 20px}
+.libro-zona:focus-visible .libro{box-shadow:0 0 0 3px #111}
+/* abierto, el libro muestra dos A4 apaisadas una al lado de la otra */
+.libro{position:relative;width:100%;aspect-ratio:594/210;margin:0 auto;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.libro.cerrado-inicio{transform:translateX(-25%)}
+.libro.cerrado-fin{transform:translateX(25%)}
+.hoja-lib{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.55,.05,.25,1)}
+.hoja-lib.vuelta{transform:rotateY(-180deg)}
+.cara{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fbfaf8;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05)}
+.cara.atras{transform:rotateY(180deg)}
+.cara img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
+/* sombra del lomo: oscurece apenas el borde que va hacia el centro del libro */
+.cara::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,0) 9%)}
+.cara.atras::after{background:linear-gradient(270deg,rgba(0,0,0,.14),rgba(0,0,0,0) 9%)}
+/* mientras gira, la hoja se oscurece un poco, como si se levantara */
+.hoja-lib .cara::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#000;opacity:0;transition:opacity .5s}
+.hoja-lib.gira .cara::before{opacity:.1}
+.pag-vacia{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:7%;color:var(--acento)}
+.pag-vacia small{font-size:var(--t-etiqueta);text-transform:uppercase;letter-spacing:.02em}
+.pag-vacia b{font-size:clamp(40px,7vw,110px);font-weight:300;line-height:.9;letter-spacing:-.04em}
+.pag-vacia.tapa{background:var(--acento);color:#fff}
+.pag-vacia.tapa b{font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px)}
+.libro-control{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:var(--esp-pie);padding-top:var(--esp-pie);border-top:1px solid #d9d9d9}
+.libro-control button{border:0;background:none;font:inherit;font-size:var(--t-cap);font-weight:300;line-height:1;color:#111;cursor:pointer;padding:0 4px;transition:opacity .2s,transform .2s}
+.libro-control button:disabled{opacity:.18;cursor:default}
+.libro-control button:not(:disabled):hover{transform:translateX(var(--dx,0))}
+.libro-control span{font-size:var(--t-etiqueta);text-transform:uppercase;letter-spacing:.02em;color:var(--gris);text-align:center}
+@media (prefers-reduced-motion:reduce){.libro,.hoja-lib{transition-duration:.01s}}
+@media (max-width:720px){
+  /* en el celular se ve una hoja por vez; la hoja que se pasa sale girando hacia la izquierda */
+  .libro-zona{overflow:hidden;margin-left:calc(-1 * var(--margen));margin-right:calc(-1 * var(--margen));padding:12px var(--margen) 20px}
+  .libro{aspect-ratio:297/210}
+  .libro.cerrado-inicio,.libro.cerrado-fin{transform:none}
+  .hoja-lib{left:0;width:100%}
+}
+
 /* Hojas blancas de la intro */
 #intro{position:fixed;top:0;left:0;width:100%;height:100%;z-index:7;background:#fff;transition:opacity .45s ease-in-out}
 #intro.fuera{opacity:0}
@@ -557,7 +595,7 @@ var SECCIONES = [
   {nombre: 'Pasar, quedarse, mirar',   guia: 'Qué hace el sol',             imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff', contenido: 'mirar'},
   {nombre: 'El oasis',                 guia: 'Cómo cambia la plaza',        imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true, contenido: 'flora'},
   {nombre: 'Identidad y entrega',                                           imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111', contenido: 'entrega'},
-  {nombre: 'Bitácora digital',                                              imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'}
+  {nombre: 'Bitácora digital',         guia: 'Cómo llegamos hasta acá',     imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff', contenido: 'bitacora'}
 ];
 
 /* ===== El oasis: flora nativa =====
@@ -1148,6 +1186,91 @@ function armarMirar() {
     reveladas.forEach(function (x) { mira.observe(x); });
   } else reveladas.forEach(function (x) { x.classList.add('visto'); });
 }
+/* ===== (6) Bitácora digital =====
+   cada página es una A4 apaisada (una imagen por página, en orden). Mientras la lista esté vacía se ve un libro de muestra. */
+var BITACORA_PAGINAS = [];
+var BITACORA_TEXTO = [
+  'La bitácora guarda el camino hasta el oasis: los recorridos por la plaza, los dibujos del jacarandá, las pruebas de calado y las decisiones que fuimos tomando.',
+  'Hojeala a tu ritmo: tocá el lado derecho para pasar la página y el izquierdo para volver.'
+];
+var bitacoraLista = false, libroIr = null;
+function armarBitacora() {
+  if (bitacoraLista) return; bitacoraLista = true;
+  var caja = el('div', 'flora bitacora'); caja.setAttribute('data-seccion', 'bitacora');
+  cabecera(caja, 'bitacora', 'Bitácora', 'digital');
+  parrafos(caja, BITACORA_TEXTO);
+  var muestra = !BITACORA_PAGINAS.length;
+  var paginas = muestra ? (function () { var l = [{tapa: true}]; for (var k = 1; k <= 11; k++) l.push({n: k}); return l; })() : BITACORA_PAGINAS.map(function (src) { return {src: src}; });
+  var zona = el('div', 'libro-zona'); zona.tabIndex = 0; zona.setAttribute('role', 'region'); zona.setAttribute('aria-label', 'Bitácora: tocá a la derecha para pasar la página, a la izquierda para volver');
+  var libro = el('div', 'libro'); zona.appendChild(libro); caja.appendChild(zona);
+  var ctl = el('div', 'libro-control'), ant = el('button', '', '←'), sig = el('button', '', '→'), rot = el('span');
+  ant.type = sig.type = 'button'; ant.setAttribute('aria-label', 'Página anterior'); sig.setAttribute('aria-label', 'Página siguiente');
+  ant.style.setProperty('--dx', '-6px'); sig.style.setProperty('--dx', '6px');
+  ctl.appendChild(ant); ctl.appendChild(rot); ctl.appendChild(sig); caja.appendChild(ctl);
+  if (muestra) caja.appendChild(el('p', 'pie', 'Libro de muestra: las páginas de la bitácora se suman acá.'));
+  contenido.appendChild(caja);
+
+  function cara(pg, atras) {
+    var c = el('div', 'cara' + (atras ? ' atras' : ''));
+    if (pg && pg.src) { var im = el('img'); im.src = pg.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; c.appendChild(im); }
+    else if (pg && pg.tapa) { var t = el('div', 'pag-vacia tapa'); t.appendChild(el('small', '', 'Oasis Artificiales · Plaza Australia · 2026')); t.appendChild(el('b', '', 'Bitácora digital')); c.appendChild(t); }
+    else if (pg && !pg.blanca) { var v = el('div', 'pag-vacia'); v.appendChild(el('small', '', 'Bitácora digital')); v.appendChild(el('b', '', String(pg.n).padStart(2, '0'))); c.appendChild(v); }
+    return c;
+  }
+  var modo = '', hojas = [], t = 0, max = 0;
+  function construir() {
+    var nuevo = W <= 720 ? 'uno' : 'doble';
+    if (nuevo === modo) return;
+    /* al cambiar de modo se conserva la página que se estaba mirando */
+    var pagina = modo === 'doble' ? Math.max(0, t * 2 - 1) : t;
+    modo = nuevo; libro.innerHTML = ''; hojas = [];
+    var por = modo === 'doble' ? 2 : 1;
+    for (var k = 0; k * por < paginas.length; k++) {
+      var h = el('div', 'hoja-lib');
+      h.appendChild(cara(paginas[k * por], false));
+      if (modo === 'doble') h.appendChild(cara(paginas[k * por + 1] || {n: 0, blanca: true}, true));
+      libro.appendChild(h); hojas.push(h);
+    }
+    max = modo === 'doble' ? hojas.length : hojas.length - 1;
+    t = modo === 'doble' ? Math.min(max, Math.ceil(pagina / 2)) : Math.min(max, pagina);
+    pintar(-1);
+  }
+  function capas() { hojas.forEach(function (h, k) { h.style.zIndex = k < t ? k + 1 : hojas.length - k; }); }
+  function pintar(mueve) {
+    hojas.forEach(function (h, k) { h.classList.toggle('vuelta', k < t); });
+    capas();
+    if (mueve > -1) {
+      var h = hojas[mueve]; h.style.zIndex = hojas.length + 2; h.classList.add('gira');
+      setTimeout(function () { h.classList.remove('gira'); capas(); }, 1000);
+    }
+    libro.classList.toggle('cerrado-inicio', modo === 'doble' && t === 0);
+    libro.classList.toggle('cerrado-fin', modo === 'doble' && t === max);
+    ant.disabled = t === 0; sig.disabled = t === max;
+    var n = paginas.length;
+    if (modo === 'doble') rot.textContent = t === 0 ? 'Tapa · ' + n + ' páginas' : t === max ? 'Fin' : 'Páginas ' + (2 * t) + '–' + Math.min(n, 2 * t + 1) + ' de ' + n;
+    else rot.textContent = 'Página ' + (t + 1) + ' de ' + n;
+  }
+  function ir(d) {
+    var nt = Math.max(0, Math.min(max, t + d)); if (nt === t) return;
+    var mueve = d > 0 ? t : nt; t = nt; pintar(mueve);
+  }
+  libroIr = ir;
+  ant.addEventListener('click', function () { ir(-1); });
+  sig.addEventListener('click', function () { ir(1); });
+  zona.addEventListener('click', function (e) {
+    var r = libro.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    ir(x < 0.5 ? -1 : 1);
+  });
+  zona.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(1); } });
+  var x0 = null;
+  zona.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+  zona.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { ir(dx < 0 ? 1 : -1); e.preventDefault(); }
+  });
+  window.addEventListener('resize', construir);
+  construir();
+}
 var entregaLista = false;
 function capitulo(n, titulo, fina, id) {
   var c = el('div', 'fl-cap'); c.appendChild(el('b', '', '(' + n + ')'));
@@ -1326,6 +1449,7 @@ function abrir(i) {
   else if (s.contenido === 'sistema') { armarSistema(); abierta.setAttribute('aria-labelledby', 'sistema-titulo'); }
   else if (s.contenido === 'mirar') { armarMirar(); abierta.setAttribute('aria-labelledby', 'mirar-titulo'); }
   else if (s.contenido === 'entrega') { armarEntrega(); abierta.setAttribute('aria-labelledby', 'entrega-titulo'); }
+  else if (s.contenido === 'bitacora') { armarBitacora(); abierta.setAttribute('aria-labelledby', 'bitacora-titulo'); }
   else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
   /* dentro de #contenido se ve solo el capítulo de esta sección */
   Array.prototype.forEach.call(contenido.children, function (c) { c.hidden = c.getAttribute('data-seccion') !== s.contenido; });
@@ -1357,6 +1481,11 @@ function cerrar() {
 }
 document.getElementById('cerrar').addEventListener('click', cerrar);
 window.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (florActual > -1) ocultarFlor(); else cerrar(); } });
+/* con la bitácora abierta, las flechas del teclado pasan las páginas */
+window.addEventListener('keydown', function (e) {
+  if (abiertaIdx < 0 || SECCIONES[abiertaIdx].contenido !== 'bitacora' || !libroIr) return;
+  if (e.key === 'ArrowRight') libroIr(1); else if (e.key === 'ArrowLeft') libroIr(-1);
+});
 
 /* ===== Intro ===== */
 root.className += ' bloqueado';
