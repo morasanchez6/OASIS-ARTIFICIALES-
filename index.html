@@ -59,7 +59,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #marco img.ver{visibility:visible}
 
 /* Sección abierta (simulación) */
-#abierta{position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1)}
+#abierta{position:fixed;z-index:6;display:none;overflow:hidden;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),background-color .6s ease,color .6s ease}
 #abierta .dentro{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
 #abierta.lista .dentro{opacity:1;transition-delay:.15s}
 #abierta .num{font-size:13px;font-weight:400;margin-bottom:12px}
@@ -481,7 +481,7 @@ function abrir(i) {
   }
   abiertaIdx = i;
   var s = SECCIONES[i];
-  abierta.style.background = s.color; abierta.style.color = s.texto;
+  abierta.style.backgroundColor = s.color; abierta.style.color = s.texto;   /* sale del color de la hoja… */
   document.getElementById('abierta-num').textContent = '(' + (i + 1) + ')';
   document.getElementById('abierta-titulo').textContent = s.nombre;
   abierta.style.transition = 'none';
@@ -490,6 +490,7 @@ function abrir(i) {
   abierta.offsetWidth;
   abierta.style.transition = '';
   ponerRect({top: 0, left: 0, width: W, height: H});
+  abierta.style.backgroundColor = '#fff'; abierta.style.color = '#111';   /* …y adentro siempre es blanca */
   root.className += ' bloqueado';
   setTimeout(function () { abierta.className = 'lista'; document.getElementById('cerrar').focus(); }, 450);
 }
@@ -497,6 +498,7 @@ function cerrar() {
   if (abiertaIdx < 0) return;
   var i = abiertaIdx;
   abierta.className = '';
+  abierta.style.backgroundColor = SECCIONES[i].color; abierta.style.color = SECCIONES[i].texto;
   ponerRect(rectDe(laminas[i].el));
   setTimeout(function () {
     abierta.style.display = 'none';
