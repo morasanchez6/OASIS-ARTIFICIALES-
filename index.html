@@ -124,6 +124,37 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .entrega{--acento:#d8db34}
 .entrega .fl-titulo .g1{font-size:clamp(50px,11vw,180px)}
 .entrega .fl-titulo .g2{font-size:clamp(44px,9.5vw,150px)}
+.entrega .fl-cap:first-child{margin-top:0}
+/* (01) el signo: el calado ocupa dos tercios y el signo plano un tercio */
+.signo{display:grid;grid-template-columns:2fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:clamp(20px,3vh,36px);align-items:stretch}
+.signo-calado{position:relative;aspect-ratio:1600/770;overflow:hidden;background:#ea5c0f}
+.signo-calado img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.signo-calado .fondo{object-fit:cover}
+.signo-plano{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,48px);border:1px solid #ececec}
+.signo-plano img{width:100%;height:auto;max-width:none}
+.signo-nombres{display:grid;grid-template-columns:2fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:10px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+/* (02) el kit gráfico */
+.kit-sub{margin:clamp(40px,6vh,72px) 0 0;padding-top:12px;border-top:1px solid #d9d9d9;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+.ilustraciones{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px);margin-top:18px}
+.ilustracion{margin:0}
+.ilustracion div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:14%}
+.ilustracion img{width:100%;height:100%;object-fit:contain;max-width:none}
+.ilustracion figcaption{margin-top:8px;font-size:12px;font-weight:300}
+.paleta{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.4vw,20px);margin-top:18px}
+.muestra i{display:block;aspect-ratio:1;border-radius:2px}
+.muestra i.claro{box-shadow:inset 0 0 0 1px #ececec}
+.muestra b{display:block;margin-top:10px;font-size:13px;font-weight:400}
+.muestra span{display:block;margin-top:2px;font-size:13px;font-weight:300;color:#555;font-variant-numeric:tabular-nums}
+.tipos{display:grid;gap:clamp(28px,4vh,44px);margin-top:18px}
+.tipo .ej-titulo{margin:0;font-size:clamp(40px,7vw,104px);font-weight:400;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+.tipo .ej-lectura{margin:0;max-width:30ch;font-size:clamp(22px,2.6vw,36px);font-weight:300;line-height:1.2;letter-spacing:-.01em}
+.tipo small{display:block;margin-top:10px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
+.material{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,48px);margin-top:clamp(20px,3vh,36px);align-items:start}
+.miniatura{width:100%;height:auto;display:block;box-shadow:0 0 0 1px #ececec}
+.archivos{border-top:1px solid #d9d9d9}
+.archivo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #d9d9d9;color:#111;text-decoration:none;font-size:clamp(18px,1.8vw,24px);font-weight:300}
+.archivo b{font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.archivo:hover b{color:#696b22}
 .en-preparacion{margin:clamp(40px,6vh,72px) 0 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .render-ancho{margin:0}
 .render-ancho img{display:block;width:100%;height:auto;max-width:none}
@@ -185,6 +216,12 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .pradera{width:820px}
   .mapa-previo{width:900px}
   .vistas{grid-template-columns:1fr;gap:40px}
+  .signo{grid-template-columns:1fr}
+  .signo-nombres{display:none}
+  .signo-plano{aspect-ratio:1600/770;padding:6% 22%}
+  .ilustraciones{grid-template-columns:1fr 1fr}
+  .paleta{grid-template-columns:repeat(3,1fr)}
+  .material{grid-template-columns:1fr}
   .pregunta{max-width:none}
 }
 
@@ -771,20 +808,87 @@ function armarPaso() {
   pie.appendChild(sig); todo.appendChild(pie);
   contenido.appendChild(todo);
 }
-/* capítulo 02: la respuesta empieza con el render general a todo el ancho */
+/* ===== (2) Identidad y entrega: el signo OA, el kit gráfico y el material de la entrega ===== */
+var SIGNO_TEXTO = 'El calado vincula la identidad con la intervención. En la cubierta de la plaza, deja pasar la luz del sol. En el signo OA, deja ver la planta del proyecto.';
+/* ilustraciones de las portadas (recortadas de src/hoja-*.svg con el color de cada portada) */
+var KIT_ILUSTRACIONES = [
+  {nombre: 'Rama · Un lugar de paso', imagen: 'src/kit/rama.svg'},
+  {nombre: 'Hoja · Identidad y entrega', imagen: 'src/kit/hoja.svg'},
+  {nombre: 'Copa · Pasar, quedarse, mirar', imagen: 'src/kit/copa.svg'},
+  {nombre: 'Flor · El oasis', imagen: 'src/kit/flor.svg'}
+];
+var KIT_PALETA = [
+  {nombre: 'Naranja calado', hex: '#EA5C0F'},
+  {nombre: 'Lila', hex: '#B5AAE6'},
+  {nombre: 'Lima', hex: '#D8DB34'},
+  {nombre: 'Naranja', hex: '#FF5A01'},
+  {nombre: 'Oliva', hex: '#696B22'},
+  {nombre: 'Bordó', hex: '#55383C'},
+  {nombre: 'Celeste', hex: '#A8C2E5'}
+];
+/* material de la entrega: cada fila aparece solo si tiene archivo (url) */
+var ENTREGA_MINIATURA = '';   /* primera página del panel final, cuando esté */
+var ENTREGA_ARCHIVOS = [
+  {nombre: 'Panel final', accion: 'Ver PDF', url: ''},
+  {nombre: 'Bitácora de proyecto', accion: 'Ver PDF', url: ''},
+  {nombre: 'Fichas técnicas', accion: 'Ver fichas', url: ''},
+  {nombre: 'Video de entrega', accion: 'Ver video', url: ''},
+  {nombre: 'Kit de identidad', accion: 'Ver kit', url: ''}
+];
 var entregaLista = false;
+function capitulo(n, titulo, fina, id) {
+  var c = el('div', 'fl-cap'); c.appendChild(el('b', '', '(' + n + ')'));
+  var h = el('h3', '', titulo); if (fina) h.appendChild(el('i', '', fina)); if (id) h.id = id; c.appendChild(h); return c;
+}
 function armarEntrega() {
   if (entregaLista) return; entregaLista = true;
   var todo = el('div'); todo.setAttribute('data-seccion', 'entrega');
-  var fig = el('figure', 'render-ancho');
-  var ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Render de la Plaza Floral: pétalos y jardines lavanda'; fig.appendChild(ri);
-  fig.appendChild(el('figcaption', '', 'Plaza Floral · propuesta'));
-  todo.appendChild(fig);
   var caja = el('div', 'flora entrega');
-  var h = el('h2', 'fl-titulo'); h.id = 'entrega-titulo';
-  h.appendChild(el('span', 'g1', 'Identidad')); h.appendChild(el('span', 'g2', 'y entrega'));
-  caja.appendChild(h);
-  caja.appendChild(el('p', 'en-preparacion', 'Contenido en preparación'));
+  /* (01) el signo OA: la misma composición de la intro (el último cuadro del calado sobre el plano) */
+  caja.appendChild(capitulo('01', 'El signo OA', '', 'entrega-titulo'));
+  var signo = el('div', 'signo');
+  var cal = el('div', 'signo-calado'); cal.setAttribute('role', 'img'); cal.setAttribute('aria-label', 'Signo OA calado: se ve la planta del proyecto a través de las letras');
+  var fondo = el('img', 'fondo'); fondo.src = document.getElementById('plano').src; fondo.alt = ''; cal.appendChild(fondo);
+  var hoja = el('img'); hoja.src = cuadros[cuadros.length - 1].src; hoja.alt = ''; cal.appendChild(hoja);
+  signo.appendChild(cal);
+  var plano2 = el('div', 'signo-plano'); var sp = el('img'); sp.src = 'src/oa-plano.png'; sp.alt = 'Signo OA en naranja sólido'; plano2.appendChild(sp); signo.appendChild(plano2);
+  caja.appendChild(signo);
+  var nom = el('div', 'signo-nombres'); nom.appendChild(el('span', '', 'Calado')); nom.appendChild(el('span', '', 'Plano')); caja.appendChild(nom);
+  caja.appendChild(el('p', 'fl-bajada', SIGNO_TEXTO));
+  /* (02) el kit gráfico */
+  caja.appendChild(capitulo('02', 'El kit ', 'gráfico'));
+  caja.appendChild(el('p', 'kit-sub', 'Ilustraciones'));
+  var ils = el('div', 'ilustraciones');
+  KIT_ILUSTRACIONES.forEach(function (it) {
+    var f = el('figure', 'ilustracion'), d = el('div'), im = el('img'); im.src = it.imagen; im.alt = it.nombre; d.appendChild(im); f.appendChild(d);
+    f.appendChild(el('figcaption', '', it.nombre)); ils.appendChild(f);
+  });
+  caja.appendChild(ils);
+  caja.appendChild(el('p', 'kit-sub', 'Paleta'));
+  var pal = el('div', 'paleta');
+  KIT_PALETA.forEach(function (c) {
+    var m = el('div', 'muestra'), sw = el('i'); sw.style.background = c.hex; m.appendChild(sw);
+    m.appendChild(el('b', '', c.nombre)); m.appendChild(el('span', '', c.hex)); pal.appendChild(m);
+  });
+  caja.appendChild(pal);
+  caja.appendChild(el('p', 'kit-sub', 'Tipografías'));
+  var tipos = el('div', 'tipos');
+  var t1 = el('div', 'tipo'); t1.appendChild(el('p', 'ej-titulo', 'Oasis Artificiales')); t1.appendChild(el('small', '', 'Títulos · Inter Tight Regular (400)')); tipos.appendChild(t1);
+  var t2 = el('div', 'tipo'); t2.appendChild(el('p', 'ej-lectura', 'Momentos contemplativos dentro de situaciones de transición')); t2.appendChild(el('small', '', 'Lectura · Inter Tight Light (300)')); tipos.appendChild(t2);
+  caja.appendChild(tipos);
+  /* (03) material de la entrega */
+  caja.appendChild(capitulo('03', 'Material ', 'de la entrega'));
+  var hay = ENTREGA_ARCHIVOS.filter(function (a) { return a.url; });
+  if (hay.length || ENTREGA_MINIATURA) {
+    var mat = el('div', 'material');
+    if (ENTREGA_MINIATURA) { var mi = el('img', 'miniatura'); mi.src = ENTREGA_MINIATURA; mi.alt = 'Panel final, primera página'; mat.appendChild(mi); }
+    var lista = el('div', 'archivos');
+    hay.forEach(function (a) {
+      var l = el('a', 'archivo'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener';
+      l.appendChild(el('span', '', a.nombre)); l.appendChild(el('b', '', a.accion + ' →')); lista.appendChild(l);
+    });
+    mat.appendChild(lista); caja.appendChild(mat);
+  } else caja.appendChild(el('p', 'en-preparacion', 'Los archivos de la entrega se suman acá cuando estén listos'));
   todo.appendChild(caja);
   contenido.appendChild(todo);
 }

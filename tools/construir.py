@@ -18,6 +18,9 @@ for f in ['pradera'] + [f'planta-{k}' for k in range(1, 6)]:
 s = s.replace('src/mapa-previo.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/mapa-previo.webp', 'rb').read()).decode())
 for f in ['paso-puente', 'paso-plaza']:
     s = s.replace(f'src/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/{f}.webp', 'rb').read()).decode())
+s = s.replace('src/oa-plano.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-plano.png', 'rb').read()).decode())
+for f in ['rama', 'hoja', 'copa', 'flor']:
+    s = s.replace(f'src/kit/{f}.svg', 'data:image/svg+xml;base64,' + base64.b64encode(open(f'src/kit/{f}.svg', 'rb').read()).decode())
 for k in range(1, n + 1):
     s = s.replace(f'src="src/oa/{k:02d}.png"', 'src="data:image/png;base64,' + base64.b64encode(open(f'src/oa/{k:02d}.png', 'rb').read()).decode() + '"')
 open('oasis-artificiales.html', 'w').write(s)
