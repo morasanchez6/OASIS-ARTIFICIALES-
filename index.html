@@ -77,25 +77,25 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
    celeste = lo grande y lo que se toca (título, números, eco, resaltados, puntos, barras); negro = todo lo que se lee */
 .flora{--celeste:#a8c2e5;
   max-width:1360px;margin:0 auto;padding:clamp(80px,12vh,140px) clamp(16px,4vw,56px) 160px;overflow:hidden}
-.fl-top{display:flex;justify-content:space-between;gap:16px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding-bottom:14px;border-bottom:1px solid #111}
-/* Título: FLORA enorme y sólida, nativa en itálica fina corrida a la derecha */
+.fl-top{display:flex;justify-content:space-between;gap:16px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;padding-bottom:14px;border-bottom:1px solid #d9d9d9}
+/* Arriba todo más sutil: FLORA en peso medio, nativa fina corrida a la derecha */
 .fl-titulo{margin:clamp(18px,3vh,36px) 0 0;line-height:.8;letter-spacing:-.055em;text-transform:uppercase}
 .fl-titulo span{display:block}
-.fl-titulo .g1{font-size:clamp(84px,21vw,330px);font-weight:800;color:var(--celeste)}
-.fl-titulo .g2{font-size:clamp(70px,17vw,270px);font-weight:300;text-transform:lowercase;letter-spacing:-.05em;text-align:right;margin-top:-.04em;color:#111}
-/* Bajada grande con palabras resaltadas en los colores de las secciones */
+.fl-titulo .g1{font-size:clamp(76px,18vw,280px);font-weight:600;color:var(--celeste)}
+.fl-titulo .g2{font-size:clamp(62px,14vw,220px);font-weight:300;text-transform:lowercase;letter-spacing:-.05em;text-align:right;margin-top:-.04em;color:#111}
+/* Bajada con palabras resaltadas en celeste */
 .fl-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(56px,10vh,130px);align-items:end}
-.fl-bajada{margin:0;font-size:clamp(22px,2.5vw,38px);font-weight:300;line-height:1.22;letter-spacing:-.02em}
-.fl-bajada mark{color:#111;background:var(--celeste);padding:0 .22em .04em;border-radius:999px;font-weight:400;white-space:nowrap}
+.fl-bajada{margin:0;font-size:clamp(19px,2vw,30px);font-weight:300;line-height:1.22;letter-spacing:-.02em}
+.fl-bajada mark{color:#111;background:var(--celeste);padding:0 .2em .02em;border-radius:999px;font-weight:300;white-space:nowrap}
 .fl-datos{display:grid;gap:18px}
-.fl-dato{border-top:1px solid #111;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.fl-dato b{font-size:clamp(64px,8vw,128px);font-weight:800;line-height:.85;letter-spacing:-.06em;color:var(--celeste)}
-.fl-dato span{font-size:12px;font-weight:400;text-transform:uppercase;text-align:right;max-width:12ch;line-height:1.2}
+.fl-dato{border-top:1px solid #d9d9d9;padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fl-dato b{font-size:clamp(56px,7vw,110px);font-weight:300;line-height:.85;letter-spacing:-.06em;color:var(--celeste)}
+.fl-dato span{font-size:11px;font-weight:400;color:#777;text-transform:uppercase;text-align:right;max-width:12ch;line-height:1.2}
 /* Cinta con los nombres de las especies que corre sola */
-.fl-cinta{margin:clamp(80px,13vh,160px) calc(-1 * clamp(16px,4vw,56px)) 0;border-top:1px solid #111;border-bottom:1px solid #111;overflow:hidden;white-space:nowrap;padding:14px 0}
+.fl-cinta{margin:clamp(80px,13vh,160px) calc(-1 * clamp(16px,4vw,56px)) 0;border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9;overflow:hidden;white-space:nowrap;padding:12px 0}
 .fl-cinta div{display:inline-block;animation:correr 38s linear infinite}
-.fl-cinta span{font-size:clamp(28px,4vw,60px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;margin-right:.35em}
-.fl-cinta i{font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.03em;margin-right:1.2em;font-size:clamp(28px,4vw,60px)}
+.fl-cinta span{font-size:clamp(20px,2.6vw,38px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;margin-right:.35em}
+.fl-cinta i{font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.03em;margin-right:1.6em;font-size:clamp(20px,2.6vw,38px);color:#777}
 @keyframes correr{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.fl-cinta div{animation:none}}
 /* Encabezados numerados */
