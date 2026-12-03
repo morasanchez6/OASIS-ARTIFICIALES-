@@ -169,6 +169,21 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .archivo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #d9d9d9;color:#111;text-decoration:none;font-size:clamp(18px,1.8vw,24px);font-weight:300}
 .archivo b{font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .archivo:hover b{color:#696b22}
+/* ===== (3) Pasar, quedarse, mirar: renders casi a todo el ancho, de la plaza desde arriba a la luz sobre el piso ===== */
+.pqm{--acento:#ff5a01;padding-bottom:clamp(80px,12vh,140px)}
+.pqm-texto{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.pqm-texto:first-child .fl-cap{margin-top:clamp(80px,12vh,140px)}
+.pqm-texto .fl-bajada{margin:clamp(36px,6vh,72px) 0 clamp(36px,6vh,72px);max-width:46ch}
+.pqm-texto .fl-cap + .fl-bajada{margin-top:0}
+.foto-ancha{margin:clamp(20px,3vh,36px) clamp(8px,1.6vw,24px) 0}
+.foto-ancha.total{margin-left:0;margin-right:0}
+.foto-ancha img,.diptico img{display:block;width:100%;height:auto;max-width:none}
+.diptico{display:flex;gap:clamp(8px,1.2vw,16px);margin:clamp(20px,3vh,36px) clamp(8px,1.6vw,24px) 0}
+.diptico > div{min-width:0}
+/* cada imagen entra con el scroll: se revela de abajo hacia arriba (se anima la imagen; se observa su contenedor) */
+.revela > img{clip-path:inset(100% 0 0 0);-webkit-clip-path:inset(100% 0 0 0);transform:translateY(48px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),-webkit-clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.revela.visto > img{clip-path:inset(0);-webkit-clip-path:inset(0);transform:none}
+@media (prefers-reduced-motion:reduce){.revela > img{clip-path:none;-webkit-clip-path:none;transform:none;transition:none}}
 .en-preparacion{margin:clamp(40px,6vh,72px) 0 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .render-ancho{margin:0}
 .render-ancho img{display:block;width:100%;height:auto;max-width:none}
@@ -234,6 +249,9 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .grupo div{height:120px}
   .paleta{grid-template-columns:repeat(3,1fr)}
   .material{grid-template-columns:1fr}
+  .diptico{display:block;margin-left:0;margin-right:0}
+  .diptico > div + div{margin-top:8px}
+  .foto-ancha{margin-left:0;margin-right:0}
   .pregunta{max-width:none}
 }
 
@@ -299,7 +317,7 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
 var SECCIONES = [
   {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111', contenido: 'paso'},
   {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111', contenido: 'entrega'},
-  {nombre: 'Pasar, quedarse, mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
+  {nombre: 'Pasar, quedarse, mirar', contenido: 'mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
   {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
   {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'},
   {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true, contenido: 'flora'}
@@ -703,6 +721,51 @@ var ENTREGA_ARCHIVOS = [
   {nombre: 'Video de entrega', accion: 'Ver video', url: ''},
   {nombre: 'Kit de identidad', accion: 'Ver kit', url: ''}
 ];
+/* ===== (3) Pasar, quedarse, mirar =====
+   cada bloque es un texto o una imagen; 'total' = de borde a borde, 'ancha' = casi todo el ancho */
+var PQM = [
+  {cap: ['01', 'Pasar']},
+  {foto: 'render', clase: 'total', alt: 'Vista aérea de la Plaza Floral: el puente, los caminos y la flor'},
+  {texto: 'El dibujo del piso acompaña a quienes atraviesan Plaza Australia. Desde la llegada del puente, los caminos se abren hacia distintos sectores de la plaza.'},
+  {foto: 'src/pqm/caminos.webp', clase: 'ancha', alt: 'Los caminos violetas a la escala de quien camina'},
+  {cap: ['02', 'Quedarse']},
+  {diptico: [{foto: 'src/pqm/bancos.webp', w: 1663, h: 946, alt: 'Bancos bajos junto al camino, bajo la cubierta ondulante'},
+             {foto: 'src/pqm/gradas.webp', w: 1601, h: 982, alt: 'Una persona sentada en las gradas, junto a los canteros'}]},
+  {texto: 'A lo largo del recorrido hay distintas formas de quedarse. Los bancos bajos permiten hacer una pausa breve y las gradas junto a los canteros ofrecen un lugar para sentarse, esperar o encontrarse.'},
+  {cap: ['03', 'Mirar']},
+  {foto: 'src/pqm/petalo.webp', clase: 'ancha', alt: 'Acercamiento al calado de un pétalo'},
+  {texto: 'La luz del sol atraviesa los calados y dibuja formas sobre el piso. A medida que cambia la posición del sol, esas proyecciones se desplazan. Sentarse un rato permite ver cómo cambia la luz en el mismo lugar.'},
+  {foto: 'src/pqm/luz.webp', clase: 'total', alt: 'La luz atraviesa la cubierta ondulante y dibuja sombras sobre el piso, junto a una persona sentada'}
+];
+var mirarListo = false;
+function armarMirar() {
+  if (mirarListo) return; mirarListo = true;
+  var todo = el('div', 'pqm'), reveladas = []; todo.setAttribute('data-seccion', 'mirar');
+  function imagen(src, alt) { var im = el('img'); im.src = src === 'render' ? document.getElementById('render').src : src; im.alt = alt; im.decoding = 'async'; return im; }
+  var bloqueTexto = null;
+  function texto() { if (!bloqueTexto) { bloqueTexto = el('div', 'pqm-texto'); todo.appendChild(bloqueTexto); } return bloqueTexto; }
+  PQM.forEach(function (b) {
+    if (b.cap) { var c = capitulo(b.cap[0], b.cap[1]); if (b.cap[0] === '01') c.querySelector('h3').id = 'mirar-titulo'; texto().appendChild(c); return; }
+    if (b.texto) { texto().appendChild(el('p', 'fl-bajada', b.texto)); return; }
+    bloqueTexto = null;
+    if (b.foto) { var f = el('figure', 'foto-ancha revela ' + b.clase); f.appendChild(imagen(b.foto, b.alt)); todo.appendChild(f); reveladas.push(f); return; }
+    if (b.diptico) {
+      var d = el('div', 'diptico');
+      b.diptico.forEach(function (x) {
+        /* el ancho de cada una es proporcional a su formato: quedan de la misma altura sin recortar */
+        var cel = el('div', 'revela'); cel.style.flex = (x.w / x.h).toFixed(3) + ' 1 0'; cel.appendChild(imagen(x.foto, x.alt)); d.appendChild(cel); reveladas.push(cel);
+      });
+      todo.appendChild(d);
+    }
+  });
+  contenido.appendChild(todo);
+  if ('IntersectionObserver' in window) {
+    var mira = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); mira.unobserve(e.target); } });
+    }, {root: contenido, threshold: 0.15});
+    reveladas.forEach(function (x) { mira.observe(x); });
+  } else reveladas.forEach(function (x) { x.classList.add('visto'); });
+}
 var entregaLista = false;
 function capitulo(n, titulo, fina, id) {
   var c = el('div', 'fl-cap'); c.appendChild(el('b', '', '(' + n + ')'));
@@ -878,6 +941,7 @@ function abrir(i) {
   document.getElementById('abierta-titulo').textContent = s.nombre;
   if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
   else if (s.contenido === 'paso') { armarPaso(); abierta.setAttribute('aria-labelledby', 'paso-titulo'); }
+  else if (s.contenido === 'mirar') { armarMirar(); abierta.setAttribute('aria-labelledby', 'mirar-titulo'); }
   else if (s.contenido === 'entrega') { armarEntrega(); abierta.setAttribute('aria-labelledby', 'entrega-titulo'); }
   else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
   /* dentro de #contenido se ve solo el capítulo de esta sección */
