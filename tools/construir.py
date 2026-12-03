@@ -20,10 +20,11 @@ for f in ['paso-puente', 'paso-plaza']:
     s = s.replace(f'src/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/{f}.webp', 'rb').read()).decode())
 for f in ['semilla', 'brote', 'arbol', 'flor', 'fruto-abierto', 'fruto-cerrado', 'implantacion']:
     s = s.replace(f'src/ciclo/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/ciclo/{f}.webp', 'rb').read()).decode())
-for f in ['caminos', 'bancos', 'gradas', 'petalo', 'luz']:
+for f in ['caminos', 'bancos', 'gradas', 'petalo', 'luz', 'calado']:
     s = s.replace(f'src/pqm/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/pqm/{f}.webp', 'rb').read()).decode())
 s = s.replace('src/pradera-canteros.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/pradera-canteros.webp', 'rb').read()).decode())
 s = s.replace('src/oa-letras.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-letras.png', 'rb').read()).decode())
+s = s.replace('src/kit/jacaranda-3.svg', 'data:image/svg+xml;base64,' + base64.b64encode(open('src/kit/jacaranda-3.svg', 'rb').read()).decode())   # la hoja junto al calado
 s = s.replace("'src/kit/jacaranda-' + k + '.svg'", "JACARANDA_SVG[k]", 1)   # en el archivo único los íconos van adentro
 s = s.replace('var JACARANDA = [', 'var JACARANDA_SVG = {' + ', '.join(f"{k}: 'data:image/svg+xml;base64," + base64.b64encode(open(f'src/kit/jacaranda-{k}.svg', 'rb').read()).decode() + "'" for k in range(1, 9)) + '};\nvar JACARANDA = [', 1)
 for k in range(1, n + 1):
