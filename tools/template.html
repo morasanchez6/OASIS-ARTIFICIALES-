@@ -130,7 +130,16 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .hoja-oa{position:absolute;inset:0;overflow:hidden}
 .hoja-oa .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .hoja-oa.relleno{background:#fff}
-.hoja-oa.sube{transition:transform .9s cubic-bezier(.7,0,.25,1);transform:translateY(-100%)}
+.oa-pantalla{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
+.oa-pantalla:focus-visible{box-shadow:inset 0 0 0 3px #111}
+.hoja-oa .fondo{transform:translate(calc(var(--mx,0) * -36px),calc(var(--my,0) * -36px)) scale(1.08);transition:transform .4s ease-out}
+.hoja-oa.entra{transition:clip-path .75s cubic-bezier(.3,.7,.2,1),-webkit-clip-path .75s cubic-bezier(.3,.7,.2,1)}
+.hoja-oa.entra .marco-oa{animation:brinca .75s cubic-bezier(.3,1.6,.5,1)}
+@keyframes brinca{from{transform:scale(.86) rotate(-3deg)}to{transform:none}}
+.oa-pista{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:#fff;color:#111;border-radius:999px;padding:9px 16px 9px 30px;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.oa-pista::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#111;animation:latido 1.6s ease-out infinite}
+.oa-pista.ya{opacity:0}
+@media (prefers-reduced-motion:reduce){.hoja-oa.entra{transition:none}.hoja-oa.entra .marco-oa{animation:none}}
 .marco-oa{position:absolute;left:50%;top:50%}
 .marco-oa i{position:absolute;inset:-1px;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .entrega .fl-cap:first-child{margin-top:0}
@@ -706,41 +715,65 @@ function armarEntrega() {
   caja.appendChild(capitulo('01', 'El signo OA', '', 'entrega-titulo'));
   caja.appendChild(el('p', 'fl-bajada', SIGNO_TEXTO));
   var pant = el('div', 'oa-pantalla'); pant.setAttribute('role', 'img'); pant.setAttribute('aria-label', 'Signo OA: calado, con la planta del proyecto a través de las letras, y relleno, en los colores de la identidad');
-  var calado = 'url("' + cuadros[cuadros.length - 1].src + '")', letras = 'url("src/oa-letras.png")', hojasOA = [], marcos = [];
-  SIGNO_HOJAS.forEach(function (d, k) {
+  var calado = 'url("' + cuadros[cuadros.length - 1].src + '")', letras = 'url("src/oa-letras.png")', marcos = [], vez = 0;
+  /* arma una hoja: calada (la pradera de los canteros por las letras) o rellena (OA de color sobre blanco) */
+  function crearHoja(d) {
     var h = el('div', 'hoja-oa' + (d.tipo === 'relleno' ? ' relleno' : ''));
     var m = el('div', 'marco-oa'), pinta = el('i');
     pinta.style.background = d.color; pinta.style.webkitMaskImage = pinta.style.maskImage = d.tipo === 'calado' ? calado : letras;
     if (d.tipo === 'calado') {
-      /* cada hoja calada lleva la planta detrás, así por las letras se ve el proyecto y no la hoja siguiente */
-      var fondo = el('img', 'fondo'); fondo.src = document.getElementById('plano').src; fondo.alt = ''; h.appendChild(fondo);
+      var fondo = el('img', 'fondo'); fondo.src = 'src/pradera-canteros.webp'; fondo.alt = ''; h.appendChild(fondo);
       m.style.boxShadow = '0 0 0 6000px ' + d.color;   /* como en la intro: el resto de la hoja es una sombra enorme del mismo color */
     }
-    m.appendChild(pinta); h.appendChild(m); h.style.zIndex = SIGNO_HOJAS.length - k;
-    pant.appendChild(h); hojasOA.push(h); marcos.push(m);
-  });
+    m.appendChild(pinta); h.appendChild(m); marcos.push(m); medirUno(m);
+    return h;
+  }
+  var tamOA = [0, 0];
+  function medirUno(m) { m.style.width = tamOA[0] + 'px'; m.style.height = tamOA[1] + 'px'; m.style.marginLeft = -tamOA[0] / 2 + 'px'; m.style.marginTop = -tamOA[1] / 2 + 'px'; }
   /* el OA conserva sus proporciones: se agranda hasta que las letras ocupan buena parte de la pantalla */
   function medirOA() {
     var w = pant.clientWidth, hh = pant.clientHeight;
-    var ancho = Math.min(w * (w <= 720 ? 1.5 : 1.12), hh * 0.72 / 0.573 * 1600 / 770), alto = ancho * 770 / 1600;
-    marcos.forEach(function (m) { m.style.width = ancho + 'px'; m.style.height = alto + 'px'; m.style.marginLeft = -ancho / 2 + 'px'; m.style.marginTop = -alto / 2 + 'px'; });
+    var ancho = Math.min(w * (w <= 720 ? 1.5 : 1.12), hh * 0.72 / 0.573 * 1600 / 770);
+    tamOA = [ancho, ancho * 770 / 1600];
+    marcos = marcos.filter(function (m) { return m.isConnected; }); marcos.forEach(medirUno);
   }
   window.addEventListener('resize', medirOA);
   todo.appendChild(pant);
+  pant.appendChild(crearHoja(SIGNO_HOJAS[0]));
+  var pista2 = el('div', 'oa-pista', W <= 720 ? 'Tocá el OA' : 'Hacé clic en el OA'); pant.appendChild(pista2);
+  pant.tabIndex = 0;
   setTimeout(medirOA, 0);
-  /* animación: la hoja de arriba se levanta y deja ver la siguiente; después vuelve al fondo de la pila */
-  var arriba = 0, reloj = null, quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function levantar() {
-    var h = hojasOA[arriba]; h.className += ' sube';
+  /* cada toque abre la hoja siguiente en un círculo que crece desde donde tocaste;
+     si tocás rápido se van encimando, y por las letras caladas se ve la pradera de los canteros */
+  function tocar(x, y) {
+    vez = (vez + 1) % SIGNO_HOJAS.length;
+    var r = pant.getBoundingClientRect(), px = x - r.left, py = y - r.top;
+    var radio = Math.hypot(Math.max(px, r.width - px), Math.max(py, r.height - py)) + 20;
+    var h = crearHoja(SIGNO_HOJAS[vez]);
+    h.style.clipPath = h.style.webkitClipPath = 'circle(0px at ' + px + 'px ' + py + 'px)';
+    h.className += ' entra';
+    pant.insertBefore(h, pista2);
+    h.offsetWidth;
+    h.style.clipPath = h.style.webkitClipPath = 'circle(' + radio + 'px at ' + px + 'px ' + py + 'px)';
     setTimeout(function () {
-      hojasOA.forEach(function (o) { o.style.zIndex = +o.style.zIndex + 1; });
-      h.style.zIndex = 1; h.className = h.className.replace(' sube', '');
-    }, 950);
-    arriba = (arriba + 1) % hojasOA.length;
+      /* las hojas que quedaron abajo ya no se ven: se sacan */
+      var hojas = pant.querySelectorAll('.hoja-oa'), k = [].indexOf.call(hojas, h);
+      for (var j = 0; j < k; j++) pant.removeChild(hojas[j]);
+      h.style.clipPath = h.style.webkitClipPath = ''; h.className = h.className.replace(' entra', '');
+    }, 760);
+    pista2.className = 'oa-pista ya';
   }
-  if (!quieto && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
-    es.forEach(function (e) { clearInterval(reloj); if (e.isIntersecting) reloj = setInterval(levantar, 1600); });
-  }, {root: contenido, threshold: 0.5}).observe(pant);
+  pant.addEventListener('click', function (e) { tocar(e.clientX, e.clientY); });
+  pant.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault();
+    var r = pant.getBoundingClientRect(); tocar(r.left + r.width / 2, r.top + r.height / 2);
+  });
+  /* con el mouse, la pradera se mueve apenas detrás de las letras, como si miraras por el calado */
+  pant.addEventListener('mousemove', function (e) {
+    var r = pant.getBoundingClientRect();
+    pant.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    pant.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
   /* (02) el kit gráfico */
   caja.appendChild(capitulo('02', 'El kit ', 'gráfico'));
   caja.appendChild(el('h4', 'jacaranda-titulo', 'El jacarandá'));

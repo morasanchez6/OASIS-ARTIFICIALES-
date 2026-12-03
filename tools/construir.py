@@ -18,6 +18,7 @@ for f in ['pradera'] + [f'planta-{k}' for k in range(1, 6)]:
 s = s.replace('src/mapa-previo.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/mapa-previo.webp', 'rb').read()).decode())
 for f in ['paso-puente', 'paso-plaza']:
     s = s.replace(f'src/{f}.webp', 'data:image/webp;base64,' + base64.b64encode(open(f'src/{f}.webp', 'rb').read()).decode())
+s = s.replace('src/pradera-canteros.webp', 'data:image/webp;base64,' + base64.b64encode(open('src/pradera-canteros.webp', 'rb').read()).decode())
 s = s.replace('src/oa-letras.png', 'data:image/png;base64,' + base64.b64encode(open('src/oa-letras.png', 'rb').read()).decode())
 s = s.replace("'src/kit/jacaranda-' + k + '.svg'", "JACARANDA_SVG[k]", 1)   # en el archivo único los íconos van adentro
 s = s.replace('var JACARANDA = [', 'var JACARANDA_SVG = {' + ', '.join(f"{k}: 'data:image/svg+xml;base64," + base64.b64encode(open(f'src/kit/jacaranda-{k}.svg', 'rb').read()).decode() + "'" for k in range(1, 9)) + '};\nvar JACARANDA = [', 1)
