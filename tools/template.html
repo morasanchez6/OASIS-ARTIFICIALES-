@@ -184,6 +184,38 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 .revela > img{clip-path:inset(100% 0 0 0);-webkit-clip-path:inset(100% 0 0 0);transform:translateY(48px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),-webkit-clip-path 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .revela.visto > img{clip-path:inset(0);-webkit-clip-path:inset(0);transform:none}
 @media (prefers-reduced-motion:reduce){.revela > img{clip-path:none;-webkit-clip-path:none;transform:none;transition:none}}
+/* ===== (4) Del jacarandá al sistema ===== */
+.sistema{--acento:#696b22}
+/* el ciclo: seis láminas en fila, con flechas, y una flecha que vuelve de la última a la primera */
+.ciclo{position:relative;margin:clamp(24px,4vh,44px) clamp(8px,1.6vw,24px) 0}
+.ciclo-fila{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(18px,2.4vw,36px)}
+.etapa{margin:0;position:relative}
+.etapa .lam{aspect-ratio:1;overflow:hidden;background:#fff}
+.etapa img{width:100%;height:100%;object-fit:contain;max-width:none;display:block}
+.etapa.cerca img{transform:scale(1.18)}
+.etapa figcaption{margin-top:10px;padding-top:8px;border-top:1px solid #d9d9d9;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px}
+.etapa figcaption b{font-weight:300;color:var(--gris)}
+.etapa:not(:last-child)::after{content:"→";position:absolute;right:calc(-1 * clamp(18px,2.4vw,36px));top:calc(50% - 30px);width:clamp(18px,2.4vw,36px);text-align:center;font-size:20px;font-weight:300;color:var(--acento)}
+.vuelta{display:block;width:100%;height:60px;margin-top:6px}
+.diptico-fruto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px);margin:clamp(24px,4vh,44px) clamp(8px,1.6vw,24px) 0}
+.diptico-fruto figure{margin:0}
+.diptico-fruto .lam{aspect-ratio:4/3;background:#fff;overflow:hidden}
+.diptico-fruto img{width:100%;height:100%;object-fit:contain;max-width:none;display:block}
+.diptico-fruto figcaption{margin-top:8px;font-size:12px;font-weight:300;color:#555}
+/* la planta con las tres llamadas que aparecen al scrollear */
+.planta{position:relative;margin:clamp(24px,4vh,44px) clamp(8px,1.6vw,24px) 0}
+.planta > img{display:block;width:100%;height:auto;max-width:none}
+.llamada{position:absolute;width:0;height:0;opacity:0;transition:opacity .5s}
+.llamada.ver{opacity:1}
+.llamada i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 4px #fff,0 2px 10px rgba(0,0,0,.25);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.llamada.ver i{transform:scale(1)}
+.llamada div{position:absolute;left:0;width:230px;margin-left:-115px;background:#fff;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:13px;font-weight:300;line-height:1.3;transform:translateY(8px);transition:transform .5s}
+.llamada.ver div{transform:none}
+.llamada.arriba div{bottom:22px}
+.llamada.abajo div{top:22px}
+.llamada b{display:block;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--acento);margin-bottom:3px}
+.acercamientos{display:none}
+.pie-render{max-width:1360px;margin:10px auto 0;padding:0 clamp(16px,4vw,56px);font-size:13px;font-weight:300;color:#555}
 .en-preparacion{margin:clamp(40px,6vh,72px) 0 0;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gris)}
 .render-ancho{margin:0}
 .render-ancho img{display:block;width:100%;height:auto;max-width:none}
@@ -249,6 +281,18 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   .grupo div{height:120px}
   .paleta{grid-template-columns:repeat(3,1fr)}
   .material{grid-template-columns:1fr}
+  .ciclo-fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:0 16px 6px;margin:0 calc(-1 * clamp(8px,1.6vw,24px))}
+  .etapa{flex:0 0 68%;scroll-snap-align:center}
+  .etapa:not(:last-child)::after{display:none}
+  .vuelta{display:none}
+  .diptico-fruto{grid-template-columns:1fr;margin-left:0;margin-right:0}
+  .planta{margin-left:0;margin-right:0}
+  .llamada div{display:none}
+  .llamada i::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+  .acercamientos{display:grid;gap:22px;margin:22px 16px 0}
+  .acerca .zoom{aspect-ratio:4/3;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #ececec}
+  .acerca p{margin:8px 0 0;font-size:14px;font-weight:300;line-height:1.35}
+  .acerca b{display:block;font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--acento)}
   .diptico{display:block;margin-left:0;margin-right:0}
   .diptico > div + div{margin-top:8px}
   .foto-ancha{margin-left:0;margin-right:0}
@@ -318,7 +362,7 @@ var SECCIONES = [
   {nombre: 'Un lugar de paso',         imagen: 'src/seccion-1.jpg', color: '#b5aae6', texto: '#111', contenido: 'paso'},
   {nombre: 'Identidad y entrega',      imagen: 'src/seccion-2.jpg', color: '#d8db34', texto: '#111', contenido: 'entrega'},
   {nombre: 'Pasar, quedarse, mirar', contenido: 'mirar',   imagen: 'src/seccion-3.jpg', color: '#ff5a01', texto: '#fff'},
-  {nombre: 'Del jacarandá al sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
+  {nombre: 'Del jacarandá al sistema', contenido: 'sistema', imagen: 'src/seccion-4.jpg', color: '#696b22', texto: '#fff'},
   {nombre: 'Bitácora digital',         imagen: 'src/seccion-5.jpg', color: '#55383c', texto: '#fff'},
   {nombre: 'El oasis',                 imagen: 'src/seccion-6.jpg', color: '#a8c2e5', texto: '#111', redondeada: true, contenido: 'flora'}
 ];
@@ -737,6 +781,98 @@ var PQM = [
   {texto: 'La luz del sol atraviesa los calados y dibuja formas sobre el piso. A medida que cambia la posición del sol, esas proyecciones se desplazan. Sentarse un rato permite ver cómo cambia la luz en el mismo lugar.'},
   {foto: 'src/pqm/luz.webp', clase: 'total', alt: 'La luz atraviesa la cubierta ondulante y dibuja sombras sobre el piso, junto a una persona sentada'}
 ];
+/* ===== (4) Del jacarandá al sistema ===== */
+var CICLO = [
+  {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'},
+  {nombre: 'Brote y raíces', imagen: 'src/ciclo/brote.webp'},
+  {nombre: 'Árbol', imagen: 'src/ciclo/arbol.webp'},
+  {nombre: 'Flor', imagen: 'src/ciclo/flor.webp', cerca: true},
+  {nombre: 'Fruto', imagen: 'src/ciclo/fruto-abierto.webp', cerca: true},
+  {nombre: 'Semilla', imagen: 'src/ciclo/semilla.webp'}
+];
+var CICLO_TEXTO = 'Tomamos el ciclo del jacarandá como punto de partida. La semilla germina, las raíces se extienden, el árbol crece y florece. El fruto se abre y libera las semillas que vuelven a iniciar el ciclo.';
+var PLAZA_TEXTO = 'Tradujimos ese ciclo en una secuencia espacial. En la llegada del puente, los bancos retoman la forma de la semilla. Las líneas del piso se ramifican como raíces y acompañan los caminos. Al avanzar, las cubiertas ganan presencia hasta que el recorrido se abre en una gran flor calada.';
+/* llamadas sobre la planta de implantación (x, y en % de la imagen); aparecen en este orden siguiendo el recorrido desde el puente */
+var LLAMADAS = [
+  {nombre: 'Semilla', texto: 'Los bancos en el inicio del recorrido.', x: 41.5, y: 31, lado: 'arriba'},
+  {nombre: 'Raíces', texto: 'Las líneas del piso que vinculan caminos y lugares de pausa.', x: 57.2, y: 31.8, lado: 'abajo'},
+  {nombre: 'Floración', texto: 'La cubierta central donde el recorrido se abre.', x: 72.5, y: 39.4, lado: 'arriba'}
+];
+var PIEZA_CIERRE = 'En la flor se encuentran las dos decisiones del proyecto: la apertura organiza el espacio y los calados dejan que la luz del sol lo transforme a lo largo del día.';
+var sistemaListo = false;
+function armarSistema() {
+  if (sistemaListo) return; sistemaListo = true;
+  var todo = el('div', 'pqm sistema'), reveladas = []; todo.setAttribute('data-seccion', 'sistema');
+  function bloque() { var b = el('div', 'pqm-texto'); todo.appendChild(b); return b; }
+  function revela(nodo) { nodo.classList.add('revela'); reveladas.push(nodo); return nodo; }
+  /* (01) el ciclo */
+  var b1 = bloque(); var c1 = capitulo('01', 'El ciclo ', 'del jacarandá'); c1.querySelector('h3').id = 'sistema-titulo'; b1.appendChild(c1);
+  var ciclo = el('div', 'ciclo'), fila = el('div', 'ciclo-fila');
+  CICLO.forEach(function (e, k) {
+    var f = el('figure', 'etapa' + (e.cerca ? ' cerca' : '')), lam = revela(el('div', 'lam')), im = el('img');
+    im.src = e.imagen; im.alt = e.nombre + ' del jacarandá'; lam.appendChild(im); f.appendChild(lam);
+    var cap = el('figcaption'); cap.appendChild(el('b', '', String(k + 1).padStart(2, '0'))); cap.appendChild(document.createTextNode(e.nombre + (k === CICLO.length - 1 ? ' ↺' : ''))); f.appendChild(cap);
+    fila.appendChild(f);
+  });
+  ciclo.appendChild(fila);
+  /* flecha de vuelta: de la última semilla a la primera */
+  var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+  sv.setAttribute('class', 'vuelta'); sv.setAttribute('viewBox', '0 0 1000 60'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('aria-hidden', 'true');
+  sv.innerHTML = '<path d="M917 4 C917 52, 917 52, 860 52 L140 52 C83 52, 83 52, 83 10" fill="none" stroke="#696b22" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M76 18 L83 4 L90 18" fill="none" stroke="#696b22" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
+  ciclo.appendChild(sv); todo.appendChild(ciclo);
+  var dip = el('div', 'diptico-fruto');
+  [['src/ciclo/fruto-cerrado.webp', 'Fruto cerrado de jacarandá'], ['src/ciclo/fruto-abierto.webp', 'Cápsula abierta de jacarandá']].forEach(function (d) {
+    var f = el('figure'), lam = revela(el('div', 'lam')), im = el('img'); im.src = d[0]; im.alt = d[1]; lam.appendChild(im); f.appendChild(lam); f.appendChild(el('figcaption', '', d[1])); dip.appendChild(f);
+  });
+  todo.appendChild(dip);
+  bloque().appendChild(el('p', 'fl-bajada', CICLO_TEXTO));
+  /* (02) del ciclo a la plaza */
+  var b2 = bloque(); b2.appendChild(capitulo('02', 'Del ciclo ', 'a la plaza')); b2.appendChild(el('p', 'fl-bajada', PLAZA_TEXTO));
+  var ren = revela(el('figure', 'foto-ancha total')), ri = el('img'); ri.src = document.getElementById('render').src; ri.alt = 'Vista aérea de la Plaza Floral: el puente, los caminos y la flor'; ren.appendChild(ri); todo.appendChild(ren);
+  var planta = el('figure', 'planta'), pi = el('img'); pi.src = 'src/ciclo/implantacion.webp'; pi.alt = 'Planta de implantación de la Plaza Floral'; planta.appendChild(pi);
+  var llamadas = LLAMADAS.map(function (l, k) {
+    var m = el('div', 'llamada ' + l.lado); m.style.left = l.x + '%'; m.style.top = l.y + '%';
+    var punto = el('i'); punto.setAttribute('data-n', k + 1); m.appendChild(punto);
+    var t = el('div'); t.appendChild(el('b', '', l.nombre)); t.appendChild(document.createTextNode(l.texto)); m.appendChild(t);
+    planta.appendChild(m); return m;
+  });
+  todo.appendChild(planta);
+  /* en celular: después de la planta completa, los tres acercamientos */
+  var acs = el('div', 'acercamientos'), Z = 3.2, prop = 2000 / 805, alto = 0.75;
+  LLAMADAS.forEach(function (l, k) {
+    var a = el('div', 'acerca'), z = el('div', 'zoom');
+    z.style.backgroundImage = 'url("' + pi.src + '")'; z.style.backgroundSize = (Z * 100) + '% auto';
+    var hb = Z / prop, px = (l.x / 100 * Z - .5) / (Z - 1) * 100, py = (l.y / 100 * hb - alto / 2) / (hb - alto) * 100;
+    z.style.backgroundPosition = Math.max(0, Math.min(100, px)) + '% ' + Math.max(0, Math.min(100, py)) + '%';
+    a.appendChild(z); var p = el('p'); p.appendChild(el('b', '', (k + 1) + ' · ' + l.nombre)); p.appendChild(document.createTextNode(l.texto)); a.appendChild(p); acs.appendChild(a);
+  });
+  todo.appendChild(acs);
+  /* (03) de la plaza a la pieza */
+  var b3 = bloque(); b3.appendChild(capitulo('03', 'De la plaza ', 'a la pieza'));
+  [['src/pqm/bancos.webp', 'Bancos orgánicos bajo la cubierta ondulante', 'La forma de la semilla se traduce en el volumen de los bancos.'],
+   ['src/pqm/petalo.webp', 'Vista inferior de un pétalo calado', 'Vista inferior de un pétalo. Las aberturas dejan pasar el sol entre las partes de la cubierta.']].forEach(function (d) {
+    var f = revela(el('figure', 'foto-ancha')), im = el('img'); im.src = d[0]; im.alt = d[1]; f.appendChild(im); todo.appendChild(f);
+    todo.appendChild(el('p', 'pie-render', d[2]));
+  });
+  var b4 = bloque(); b4.appendChild(el('p', 'fl-bajada', PIEZA_CIERRE));
+  var sig = el('button', 'siguiente'); sig.type = 'button';
+  sig.appendChild(el('b', '', '(3)')); sig.appendChild(el('span', '', SECCIONES[2].nombre)); sig.appendChild(el('i', '', '→'));
+  sig.addEventListener('click', function () { cerrar(); setTimeout(function () { abrir(2); }, 680); });
+  b4.appendChild(sig);
+  contenido.appendChild(todo);
+  if ('IntersectionObserver' in window) {
+    var mira = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); mira.unobserve(e.target); } });
+    }, {root: contenido, threshold: 0.15});
+    reveladas.forEach(function (x) { mira.observe(x); });
+  } else reveladas.forEach(function (x) { x.classList.add('visto'); });
+  /* las llamadas aparecen una tras otra a medida que la planta sube por la pantalla */
+  contenido.addEventListener('scroll', function () {
+    if (abiertaIdx < 0 || SECCIONES[abiertaIdx].contenido !== 'sistema') return;
+    var r = planta.getBoundingClientRect(), avance = (H - r.top) / (H * 0.5 + r.height);
+    llamadas.forEach(function (m, k) { m.classList.toggle('ver', avance > 0.3 + k * 0.18); });
+  }, {passive: true});
+}
 var mirarListo = false;
 function armarMirar() {
   if (mirarListo) return; mirarListo = true;
@@ -941,6 +1077,7 @@ function abrir(i) {
   document.getElementById('abierta-titulo').textContent = s.nombre;
   if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
   else if (s.contenido === 'paso') { armarPaso(); abierta.setAttribute('aria-labelledby', 'paso-titulo'); }
+  else if (s.contenido === 'sistema') { armarSistema(); abierta.setAttribute('aria-labelledby', 'sistema-titulo'); }
   else if (s.contenido === 'mirar') { armarMirar(); abierta.setAttribute('aria-labelledby', 'mirar-titulo'); }
   else if (s.contenido === 'entrega') { armarEntrega(); abierta.setAttribute('aria-labelledby', 'entrega-titulo'); }
   else abierta.setAttribute('aria-labelledby', 'abierta-titulo');
