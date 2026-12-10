@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oasis en la plaza</title>
+<meta name="claude:search" content="Landing para quien escanea el QR junto al cartel de señalética de la Plaza Australia, convertida en el Oasis Artificial. Se abre con una hoja naranja con el OA calado que se levanta y deja ver un mapa con los ocho puntos de la señalética que se recorre al bajar, el jacarandá que crece sobre la pradera mientras se lee que Buenos Aires se reconoce en sus flores, y las cinco especies nativas del cantero, con un botón al proyecto completo. Hojas de color con íconos del jacarandá, como un cuaderno.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE ocasión: la plaza le habla a quien acaba de escanear el cartel; calma, botánica, con la voz de la tesis
+   IDEA la bitácora hecha recorrido: hojas de color con un ícono del jacarandá abren cada parte y las hojas blancas muestran la plaza
+   PICTURE la hoja naranja con el OA calado que se levanta, el mapa de señalética que se acerca a cada punto y el jacarandá que crece sobre la pradera
+   COLOUR blanco papel; naranja #ea5c0f del calado; lila #b4abe7, oliva #686b21, amarillo #dadb2e y bordó #54383d de las hojas; las ilustraciones siempre sobre blanco
+   TYPE Inter Tight: 600 en mayúsculas con paréntesis para los títulos, 300 grande para leer
+   LAYOUT compu: mapa grande a la izquierda y cartel a la derecha, escenas a pantalla completa; celular: mapa arriba y cartel abajo, todo apilado */
+:root{color-scheme:light;--tinta:#111;--gris:#8a8a8a;--naranja:#ea5c0f;--lila:#b4abe7;--oliva:#686b21;--amarillo:#dadb2e;--bordo:#54383d;--celeste:#a7c1e6;
+  --margen:max(5vw,16px);--barra:58px}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--tinta);font:400 16px/1.45 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+.lado{padding-left:max(var(--margen),env(safe-area-inset-left,0px));padding-right:max(var(--margen),env(safe-area-inset-right,0px))}
+.ancho{max-width:1360px;margin:0 auto}
+.num{display:block;font-size:13px;margin-bottom:10px}
+.t-cap{font-size:clamp(34px,5vw,72px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:0}
+.texto{font-size:clamp(18px,1.6vw,23px);font-weight:300;line-height:1.32;max-width:30em;margin:0}
+.chico{font-size:13px;color:var(--gris)}
+
+/* barra de arriba, igual que la portada de la tesis */
+.barra{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;height:calc(var(--barra) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;transition:background .4s,color .4s}
+.barra span{flex:1}
+.barra span:last-child{text-align:right}
+.barra.sobre{background:transparent;color:#fff}
+.oa-chico{display:block;width:calc(32px * 2.078);height:32px;background:currentColor;-webkit-mask:url("src/oa-letras.png") center/contain no-repeat;mask:url("src/oa-letras.png") center/contain no-repeat}
+
+/* la hoja naranja con el OA calado: se levanta como la primera hoja de la tesis y deja ver el mapa */
+@keyframes viento{from{transform:skewX(-1.4deg)}to{transform:skewX(1.4deg)}}
+.hoja-naranja{position:absolute;inset:0;z-index:10;background:var(--naranja);display:grid;place-items:center;transform-origin:0 0;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.calado{position:relative;width:min(118vw,1500px);aspect-ratio:2000/963;background:url("src/pradera-canteros.webp") center/cover;animation:deriva 30s ease-in-out infinite alternate}
+@keyframes deriva{from{background-position:20% 30%}to{background-position:80% 70%}}
+.calado img{position:absolute;inset:0;width:100%;height:100%}
+@media (min-width:900px){.calado{width:min(96vw,1500px)}}
+.hola{position:absolute;left:0;right:0;top:calc(var(--barra) + env(safe-area-inset-top,0px) + 5vh);margin:0;text-align:center;color:#fff;font-size:clamp(30px,5vw,72px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.pista{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pista i{display:block;width:1px;height:28px;background:#fff;margin:10px auto 0;animation:baja 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes baja{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* hojas de color de la bitácora: se quedan quietas y la hoja blanca siguiente pasa por encima */
+.hoja-color{position:sticky;top:0;z-index:0;min-height:88svh;background:var(--c);color:var(--t);display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--barra) + 6vh);padding-bottom:6vh;overflow:hidden}
+.hoja-color .icono{width:min(56vw,360px);aspect-ratio:1;margin:0 auto;background:var(--t);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:rotate(var(--r,0deg));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hoja-color h2{display:flex;align-items:center;gap:.25em;font-size:clamp(30px,4.6vw,64px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;margin:0}
+.hoja-color h2 .par{font-size:2.3em;font-weight:300;letter-spacing:-.06em;line-height:.8}
+.hoja-color p{max-width:26em;font-size:clamp(17px,1.5vw,21px);font-weight:300;margin:16px 0 0}
+.blanca{position:relative;z-index:1;background:#fff;box-shadow:0 -24px 48px rgba(0,0,0,.08)}
+
+/* (1) el mapa con la señalética: se acerca a cada punto mientras bajás */
+.mapa-escena{position:relative;z-index:1;background:#fff;height:calc(120svh + 9 * 70svh + 100svh)}
+.mapa-pegado{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:calc(var(--barra) + env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px clamp(20px,3vw,48px)}
+.mapa-cab .num{margin-bottom:6px}
+.mapa-cab{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px}
+.mapa-cab .t-cap{font-size:clamp(28px,3.6vw,52px)}
+.saltos{display:flex;flex-wrap:wrap;gap:6px}
+.saltos button{width:36px;height:36px;border-radius:8px;border:0;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.saltos button.activo{background:var(--c);color:#fff}
+.marco{position:relative;overflow:hidden;background:#f6f6f2;border-radius:14px}
+.capa{position:absolute;left:0;top:0;width:2000px;height:805px;transform-origin:0 0;will-change:transform}
+.capa img{width:2000px;height:805px;max-width:none}
+.senal{position:absolute;display:grid;place-items:center;width:40px;height:40px;border:0;padding:0;border-radius:50%;font-size:18px;background:var(--c);color:#fff;font-weight:600;font-size:14px;line-height:1;white-space:nowrap;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.18);cursor:pointer;transform:translate(-50%,-50%) rotate(var(--giro,0deg)) scale(calc(var(--inv) * var(--k,1)));transition:--k .3s}
+.senal{scale:0;transition:scale .55s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * 110ms)}
+.capa.brota .senal{scale:1}
+.senal.activo{--k:1.35;z-index:2}
+.senal.activo::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--c);animation:late 1.8s ease-out infinite}
+@keyframes late{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.cartel-vivo{display:flex;flex-direction:column;gap:14px;align-self:stretch;overflow:hidden}
+.tile{display:flex;justify-content:flex-start;align-items:flex-end;background:var(--c);color:#fff;border-radius:14px;padding:16px;min-height:150px;transition:background .4s}
+.tile .n{font-size:96px;font-weight:600;letter-spacing:-.04em;line-height:.8}
+.cartel-vivo h3{font-size:clamp(24px,2.4vw,36px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:0;color:var(--c);transition:color .4s}
+.cartel-vivo p{margin:0;font-size:17px;line-height:1.35;max-width:26em}
+.cartel-vivo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.tile .n.todos{white-space:nowrap;font-size:clamp(34px,4vw,72px)}
+.cambia{animation:entra .5s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* (2) el jacarandá crece sobre la pradera */
+.ciclo{position:relative;z-index:1;background:#fff;height:440svh}
+.ciclo-pegado{position:sticky;top:0;height:100svh;overflow:hidden;background:#fff}
+.ciclo-texto{position:absolute;left:0;right:0;top:calc(var(--barra) + env(safe-area-inset-top,0px) + 4vh);z-index:2;height:clamp(150px,22vh,230px)}
+.verso{position:absolute;left:max(var(--margen),env(safe-area-inset-left,0px));right:max(var(--margen),env(safe-area-inset-right,0px));top:28px;font-size:clamp(26px,3.6vw,54px);font-weight:300;letter-spacing:-.03em;line-height:1.05;color:var(--bordo);max-width:15em;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.verso.ver{opacity:1;transform:none}
+.verso b{font-weight:600;text-transform:uppercase}
+.etapa-n{font-size:13px;color:var(--gris)}
+.suelo{position:absolute;left:0;right:0;bottom:0;height:clamp(110px,20vh,220px);background:url("src/flora/pradera.webp") repeat-x bottom/auto 100%;z-index:3;transform-origin:50% 100%;animation:viento 6s ease-in-out infinite alternate}
+.planta-ciclo{position:absolute;left:50%;bottom:calc(clamp(110px,20vh,220px) * .55);transform-origin:50% 100%;opacity:0;will-change:transform,opacity;z-index:1}
+@media (min-width:900px){.planta-ciclo{left:66%}}
+.flor-cae{position:absolute;width:clamp(22px,2.6vw,38px);z-index:2;opacity:0}
+.tira{position:absolute;right:max(var(--margen),env(safe-area-inset-right,0px));top:calc(var(--barra) + env(safe-area-inset-top,0px) + 4vh);display:flex;flex-direction:column;gap:6px;z-index:2;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--gris)}
+.tira span.ver{color:var(--bordo)}
+
+/* (3) la pradera y sus flores, todo sobre blanco */
+.seccion{padding-block:clamp(72px,12vh,140px)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.pradera-grande{height:clamp(180px,32vw,440px);margin-top:clamp(32px,6vh,64px);background:url("src/flora/pradera.webp") repeat-x bottom/auto 100%;transform-origin:50% 100%;animation:viento 7s ease-in-out infinite alternate}
+.foto-cantero{margin-top:clamp(32px,6vh,64px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.foto-cantero img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.pie{font-size:14px;color:var(--gris);margin:10px 0 0}
+.especies-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:clamp(72px,12vh,140px)}
+.flechas{display:flex;gap:8px}
+.flechas button{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:#fff;font-size:18px;cursor:pointer}
+.flechas button:hover{background:var(--oliva);color:#fff}
+.especies{display:flex;gap:clamp(12px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:28px;padding-bottom:6px;scroll-padding-inline:max(var(--margen),env(safe-area-inset-left,0px))}
+.especies::-webkit-scrollbar{display:none}
+.especie{flex:0 0 clamp(250px,24vw,330px);scroll-snap-align:start;border-top:1px solid var(--oliva);padding-top:14px}
+.especie .dibujo{height:clamp(230px,24vw,320px);display:flex;align-items:flex-end;justify-content:center;background:#fff}
+.especie .dibujo img{max-height:100%;width:auto;transform-origin:50% 100%;animation:mece 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes mece{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.especie .ahora{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding:4px 8px;border-radius:999px;background:var(--amarillo);color:var(--oliva)}
+.especie .descansa{background:#f0f0ea;color:var(--gris)}
+.especie h3{font-size:clamp(20px,1.8vw,26px);font-weight:600;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin:14px 0 4px;color:var(--oliva)}
+.especie em{display:block;font-size:14px;color:var(--gris)}
+.especie p{font-size:15px;margin:10px 0 0}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:14px}
+.cal i{height:6px;border-radius:2px;background:#ecece4}
+.cal i.si{background:var(--c)}
+.cal i.hoy{outline:1.5px solid var(--oliva);outline-offset:1px}
+.cal-pie{display:flex;justify-content:space-between;font-size:11px;color:var(--gris);margin-top:5px;text-transform:uppercase}
+
+
+
+/* cierre */
+.cierre{text-align:center}
+.cierre img{width:min(62vw,380px);margin:0 auto 24px;transform-origin:20% 10%;animation:mece 6s ease-in-out infinite alternate}
+.cierre .t-cap{color:var(--bordo)}
+.cierre .texto{margin:20px auto 0;max-width:24em}
+.pie-pagina{position:relative;z-index:1;background:var(--bordo);color:#fff;padding-block:clamp(44px,7vh,80px) calc(clamp(44px,7vh,80px) + env(safe-area-inset-bottom,0px))}
+.pie-pagina .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.pie-pagina .oa-chico{width:calc(48px * 2.078);height:48px}
+.pie-pagina p{margin:0;font-size:13px;opacity:.8}
+.boton.grande{background:var(--bordo);color:#fff;font-size:15px;padding:18px 28px;margin-top:28px}
+.boton{display:inline-block;background:#fff;color:var(--bordo);text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding:14px 22px;border-radius:999px}
+
+@media (max-width:720px){
+  :root{--barra:50px}
+  .barra{font-size:10px}
+  .oa-chico{width:calc(26px * 2.078);height:26px}
+  .mapa-pegado{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+  .saltos button{width:32px;height:32px;font-size:13px}
+  .cartel-vivo{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;align-items:start}
+  .tile{grid-row:span 2;min-height:96px;padding:10px;flex-direction:column}
+  .tile .n{font-size:58px}
+  .cartel-vivo h3{font-size:22px}
+  .cartel-vivo p{font-size:15px}
+  .cartel-vivo img{display:none}
+  .senal{width:32px;height:32px;font-size:15px}
+  .dos,.foto-cantero{grid-template-columns:minmax(0,1fr)}
+  .especie{flex-basis:76vw}
+  .flechas{display:none}
+  .tira{display:none}
+  .hoja-color{min-height:80svh}
+}
+@media (prefers-reduced-motion:reduce){
+  .calado,.suelo,.pradera-grande,.especie .dibujo img,.cierre img,.pista i,.senal.activo::after{animation:none}
+}
+</style>
+
+<header class="barra lado sobre" id="barra"><span>Buenos Aires</span><i class="oa-chico" role="img" aria-label="Oasis Artificiales"></i><span>Plaza Australia</span></header>
+
+<!-- (1) la hoja naranja se levanta y debajo aparece el mapa: los números brotan y la plaza se recorre -->
+<section class="mapa-escena" id="mapa-escena">
+  <div class="mapa-pegado lado">
+    <div class="mapa-cab">
+      <div><span class="num">(1) Dónde está cada cosa</span><h2 class="t-cap" id="mapa-titulo">La plaza</h2></div>
+      <div class="saltos" id="saltos" role="group" aria-label="Ir a un punto del mapa"></div>
+    </div>
+    <div class="marco" id="marco" role="img" aria-label="Planta de la plaza con los ocho puntos de la señalética">
+      <div class="capa" id="capa"><img src="src/ciclo/implantacion-limpia.webp" alt="" width="2000" height="805"></div>
+    </div>
+    <div class="cartel-vivo" id="cartel" aria-live="polite"></div>
+    <div class="hoja-naranja" id="hoja-naranja">
+      <div class="calado"><img src="src/oa-naranja-original.webp" alt="OA, las letras del oasis caladas en una hoja naranja; por adentro se ve la pradera" width="2000" height="963"></div>
+      <p class="hola">Estás en el oasis</p>
+      <div class="pista">Deslizá para entrar<i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- (2) Buenos Aires florece: el jacarandá crece sobre la pradera -->
+<section class="hoja-color lado" style="--c:var(--naranja);--t:#fff;--m:url('src/kit/jacaranda-4.svg')">
+  <div class="icono" aria-hidden="true"></div>
+  <div class="ancho" style="width:100%">
+    <h2><span class="par">(</span>2<span class="par">)</span> Partimos<br>de la flor</h2>
+    <p>Buenos Aires se reconoce en sus flores.</p>
+  </div>
+</section>
+<section class="ciclo" id="ciclo">
+  <div class="ciclo-pegado">
+    <div class="ciclo-texto" id="versos" aria-live="polite">
+      <p class="verso"><span class="etapa-n">(Semilla)</span><br>Al lado, la Floralis abre sus pétalos de acero sobre la ciudad.</p>
+      <p class="verso"><span class="etapa-n">(Brote)</span><br>Sobre Figueroa Alcorta, cada primavera, los jacarandás tiñen la avenida de violeta.</p>
+      <p class="verso"><span class="etapa-n">(Árbol)</span><br>Nos reconocemos en nuestras flores: son el paisaje que compartimos todos.</p>
+      <p class="verso"><span class="etapa-n">(Flor)</span><br><b>Por eso este oasis es una flor.</b></p>
+    </div>
+    <div class="tira" id="tira"><span>Semilla</span><span>Brote</span><span>Árbol</span><span>Flor</span></div>
+    <img class="planta-ciclo" src="src/ciclo-anim/semilla.webp" alt="" data-h="9">
+    <img class="planta-ciclo" src="src/ciclo-anim/brote.webp" alt="" data-h="26">
+    <img class="planta-ciclo" src="src/ciclo-anim/arbol.webp" alt="Un jacarandá que crece sobre la pradera: semilla, brote, árbol y flor" data-h="60">
+    <div id="flores-caen"></div>
+    <div class="suelo" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- (3) la pradera -->
+<section class="hoja-color lado" style="--c:var(--oliva);--t:var(--lila);--m:url('src/kit/jacaranda-3.svg')">
+  <div class="icono" aria-hidden="true"></div>
+  <div class="ancho" style="width:100%">
+    <h2><span class="par">(</span>3<span class="par">)</span> Nuestra<br>pradera</h2>
+    <p style="color:#fff">Lo que crece en los canteros.</p>
+  </div>
+</section>
+<section class="blanca seccion lado" style="color:var(--oliva)">
+  <div class="ancho">
+    <div class="dos">
+      <h2 class="t-cap">Antes que<br>la ciudad</h2>
+      <p class="texto">Acá había pastizal. Los canteros lo traen de vuelta: flora nativa de Buenos Aires que casi no pide agua, cambia con cada estación y llama a las mariposas, las abejas y los picaflores. Las gradas brotan del piso, como raíces, para que te sientes junto a ella.</p>
+    </div>
+  </div>
+  <div class="pradera-grande" role="img" aria-label="Pradera de verbenas, salvias y pastos nativos"></div>
+  <div class="ancho">
+    <div class="foto-cantero">
+      <img src="src/pqm/gradas.webp" alt="Una persona lee sentada en las gradas, junto a los canteros y bajo el parasol" loading="lazy">
+      <img src="src/pqm/columna-grada.webp" alt="Una columna del parasol apoya sobre la grada, entre los canteros" loading="lazy">
+    </div>
+    <p class="pie">La grada sube del piso y el cantero acompaña su curva.</p>
+    <div class="especies-cab">
+      <h2 class="t-cap">Las flores<br>del cantero</h2>
+      <div class="flechas"><button type="button" id="ant" aria-label="Flor anterior">←</button><button type="button" id="sig" aria-label="Flor siguiente">→</button></div>
+    </div>
+    <div class="especies" id="especies" tabindex="0" aria-label="Las cinco especies del cantero"></div>
+  </div>
+</section>
+
+<section class="blanca seccion lado cierre">
+  <img src="src/ciclo-anim/flor.webp" alt="Una flor de jacarandá" width="848" height="737" loading="lazy">
+  <h2 class="t-cap">Esto fue<br>un primer vistazo</h2>
+  <p class="texto">Sentate en la grada, dejá las flores para las mariposas y, si querés saber más, entrá al proyecto completo: el lugar, el jacarandá, la luz y el sistema que hizo crecer este oasis.</p>
+  <a class="boton grande" href="https://morasanchez6.github.io/OASIS-ARTIFICIALES-/">Conocé el proyecto completo</a>
+</section>
+
+<footer class="pie-pagina lado">
+  <div class="ancho">
+    <i class="oa-chico" role="img" aria-label="Oasis Artificiales"></i>
+    <p>Oasis Artificiales · Plaza Australia · Buenos Aires · 2026</p>
+    
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const suave = t => t * t * (3 - 2 * t);
+const progreso = el => { const r = el.getBoundingClientRect(), total = el.offsetHeight - innerHeight; return total > 0 ? lim(-r.top / total) : 0; };
+
+/* ---------- la señalética ---------- */
+const COLOR = {mover: '#54383d', estar: '#ea5c0f', flora: '#686b21'};
+const SENALES = [
+  {n: 'Puente peatonal', d: 'Cruza la avenida. Por acá llega la mayoría: el oasis te recibe donde antes solo había paso.', t: 'mover', x: 406, y: 423, foto: 'src/pqm/caminos.webp'},
+  {n: 'Bajada al subte', d: 'La escalera baja a la estación. Si vas apurado, seguí: las líneas del piso te acompañan igual.', t: 'mover', x: 548, y: 436},
+  {n: 'Camino a la Facultad', d: 'Entre los canteros con árboles. Las líneas lilas del piso, las raíces de la flor, te llevan hacia adentro.', t: 'mover', x: 787, y: 144},
+  {n: 'Gradas', d: 'Brotan del piso como raíces y suben en tres niveles. Sentate: la flora te queda a la altura de las manos.', t: 'estar', x: 898, y: 423, foto: 'src/pqm/gradas.webp'},
+  {n: 'Cantero nativo', d: 'La pradera de cerca: verbenas, salvias y pastos del pastizal pampeano. No se pisa, se mira.', t: 'flora', x: 1042, y: 423, foto: 'src/pqm/columna-grada.webp'},
+  {n: 'Sombra de la flor', d: 'Cinco pétalos calados sobre columnas: la sombra más grande y fresca de la plaza.', t: 'estar', x: 1450, y: 318, foto: 'src/pqm/flor-aerea.webp'},
+  {n: 'Bancos semilla', d: 'Bancos con forma de semilla para una pausa corta, junto a la flor.', t: 'estar', x: 1668, y: 170, foto: 'src/pqm/bancos.webp'},
+  {n: 'Salida a la calle', d: 'El borde que da a la vereda. Si volvés en otra estación, vas a encontrar otra plaza.', t: 'mover', x: 1679, y: 282}
+];
+const escena = $('#mapa-escena'), marco = $('#marco'), capa = $('#capa'), cartel = $('#cartel'), saltos = $('#saltos'), titulo = $('#mapa-titulo');
+SENALES.forEach((s, k) => {
+  capa.insertAdjacentHTML('beforeend', `<button type="button" class="senal" data-k="${k + 1}" style="--c:${COLOR[s.t]};--i:${k};left:${s.x}px;top:${s.y}px" aria-label="${k + 1}. ${s.n}">${k + 1}</button>`);
+  saltos.insertAdjacentHTML('beforeend', `<button type="button" data-k="${k + 1}" style="--c:${COLOR[s.t]}" aria-label="Ir a ${k + 1}: ${s.n}">${k + 1}</button>`);
+});
+const intro = () => innerHeight * 1.2;
+const tramos = () => { const r = escena.getBoundingClientRect(), total = escena.offsetHeight - innerHeight, px = -r.top; return {hoja: lim(px / intro()), mapa: lim((px - intro()) / (total - intro()))}; };
+const ir = k => { const total = escena.offsetHeight - innerHeight; scrollTo({top: escena.offsetTop + intro() + (total - intro()) * k / SENALES.length + 2, behavior: quieto ? 'auto' : 'smooth'}); };
+document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => ir(+b.dataset.k)));
+let actual = -1;
+function pintarCartel(k) {
+  if (k === actual) return; actual = k;
+  document.querySelectorAll('.senal,#saltos button').forEach(b => b.classList.toggle('activo', +b.dataset.k === k));
+  if (k === 0) {
+    titulo.textContent = 'La plaza';
+    cartel.innerHTML = `<div class="tile cambia" style="--c:#686b21"><span class="n todos">1–8</span></div><h3 class="cambia" style="--c:#686b21">Ocho puntos</h3><p class="cambia">Buscá el número del cartel que tenés al lado, o bajá para recorrer la plaza punto por punto.</p>`;
+    return;
+  }
+  const s = SENALES[k - 1], c = COLOR[s.t];
+  titulo.textContent = s.n;
+  cartel.innerHTML = `<div class="tile cambia" style="--c:${c}"><span class="n">${k}</span></div><h3 class="cambia" style="--c:${c}">${s.n}</h3><p class="cambia">${s.d}</p>${s.foto ? `<img class="cambia" src="${s.foto}" alt="">` : ''}`;
+}
+let vista = {x: 1000, y: 402, s: 0}, objetivo = null;
+/* en una pantalla vertical el plano se gira para ocupar todo el alto; los números quedan derechos */
+const girado = () => marco.clientHeight > marco.clientWidth * 1.15;
+function encuadre(k) {
+  const W = marco.clientWidth, H = marco.clientHeight, g = girado();
+  const base = g ? Math.min(W / 805, H / 2000) : Math.min(W / 2000, H / 805);
+  /* la vista general recorta los bordes vacíos del plano para que los ocho números se vean grandes */
+  if (k === 0) return {x: 1040, y: 380, s: g ? base : Math.max(base, Math.min(W / 1420, H / 805))};
+  const s = SENALES[k - 1];
+  return {x: s.x, y: s.y, s: g ? Math.max(base * 2.2, Math.min(W / 420, H / 760)) : Math.max(base * 2.4, Math.min(W / 760, H / 420))};
+}
+function mapaObjetivo() {
+  const u = tramos().mapa * SENALES.length, k = Math.min(Math.floor(u), SENALES.length - 1), f = u - k;
+  const e = suave(lim((f - .5) / .5)), a = encuadre(k), b = encuadre(Math.min(k + 1, SENALES.length));
+  pintarCartel(e < .5 ? k : Math.min(k + 1, SENALES.length));
+  return {x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, s: a.s + (b.s - a.s) * e};
+}
+function aplicarMapa() {
+  const W = marco.clientWidth, H = marco.clientHeight, g = girado(), {x, y, s} = vista;
+  /* el plano nunca deja huecos: si es más chico que el marco se centra, si no, se corre hasta su borde */
+  const encaja = (centro, lado, largo, desde) => largo <= lado ? desde + (lado - largo) / 2 : lim(centro, desde + lado - largo, desde);
+  let tx, ty;
+  if (g) {
+    /* girado 90°: el punto (x, y) del plano queda en (tx - y·s, ty + x·s) */
+    tx = encaja(W / 2 + y * s - 805 * s, W, 805 * s, 0) + 805 * s;
+    ty = encaja(H / 2 - x * s, H, 2000 * s, 0);
+    capa.style.transform = `translate(${tx}px,${ty}px) rotate(90deg) scale(${s})`;
+  } else {
+    tx = encaja(W / 2 - x * s, W, 2000 * s, 0);
+    ty = encaja(H / 2 - y * s, H, 805 * s, 0);
+    capa.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  }
+  capa.style.setProperty('--inv', (1 / s).toFixed(4));
+  capa.style.setProperty('--giro', g ? '-90deg' : '0deg');
+}
+
+/* ---------- la hoja naranja ---------- */
+const hoja = $('#hoja-naranja'), barra = $('#barra');
+function pintarInicio() {
+  const e = suave(lim(tramos().hoja / .85));
+  hoja.style.transform = quieto ? `translateY(${-e * 105}%)` : `translate(${-e * 8}%, ${-e * 112}%) rotate(${-e * 9}deg)`;
+  hoja.style.visibility = e >= 1 ? 'hidden' : '';
+  barra.classList.toggle('sobre', e < .55);
+  /* cuando la hoja se levanta, los números brotan uno por uno */
+  capa.classList.toggle('brota', e > .6);
+}
+
+/* ---------- el jacarandá crece ---------- */
+const ciclo = $('#ciclo'), plantas = [...document.querySelectorAll('.planta-ciclo')], versos = [...document.querySelectorAll('.verso')], tira = [...document.querySelectorAll('#tira span')];
+const caen = $('#flores-caen'), FLORES = [];
+for (let i = 0; i < 9; i++) { const f = document.createElement('img'); f.src = 'src/ciclo-anim/flor.webp'; f.alt = ''; f.className = 'flor-cae'; caen.appendChild(f); FLORES.push({el: f, x: (innerWidth >= 900 ? .48 : .3) + ((i * 37) % 40) / 100, d: (i * .11) % 1, r: (i % 2 ? 1 : -1) * (120 + i * 30)}); }
+let tCiclo = 0; const texto = $('#versos');
+function pintarCiclo(reloj) {
+  const H = innerHeight, t = tCiclo * 3, etapa = Math.min(3, Math.round(t - .15 < 0 ? 0 : t));
+  /* semilla 0, brote 1, árbol 2 y 3 (en flor) */
+  const peso = [1 - lim(t / .8), lim(t / .8) * (1 - lim((t - 1) / .8)), lim((t - 1) / .8), 0];
+  plantas.forEach((img, i) => {
+    const o = peso[i], alto = Math.min(H * (+img.dataset.h) / 100, (H - texto.offsetHeight - 190) * (+img.dataset.h) / 60);
+    const crece = i === 2 ? .55 + .45 * suave(lim((t - 1) / 1.6)) : i === 1 ? .6 + .4 * o : 1;
+    const vaiven = quieto ? 0 : Math.sin(reloj / 1400 + i) * (i === 2 ? .5 : 1.2);
+    img.style.height = alto + 'px'; img.style.opacity = o.toFixed(3);
+    img.style.transform = `translateX(-50%) scale(${crece.toFixed(3)}) rotate(${vaiven.toFixed(2)}deg)`;
+  });
+  versos.forEach((v, i) => v.classList.toggle('ver', i === etapa));
+  tira.forEach((s, i) => s.classList.toggle('ver', i <= etapa));
+  /* en la última etapa caen flores de la copa */
+  const caer = lim((t - 2.3) / .5);
+  FLORES.forEach(f => {
+    if (quieto || caer <= 0) { f.el.style.opacity = 0; return; }
+    const c = ((reloj / 7000) + f.d) % 1;
+    f.el.style.left = (f.x * 100) + '%'; f.el.style.top = (H * (.32 + c * .56)) + 'px';
+    f.el.style.opacity = (caer * Math.min(1, c * 6, (1 - c) * 4)).toFixed(2);
+    f.el.style.transform = `translateX(${Math.sin(c * 6 + f.d * 9) * 30}px) rotate(${c * f.r}deg)`;
+  });
+}
+
+/* ---------- un solo bucle, solo mientras hace falta ---------- */
+const visibles = new Set();
+const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+[escena, ciclo].forEach(el => obs.observe(el));
+function bucle(reloj) {
+  if (visibles.has(escena)) {
+    pintarInicio();
+    objetivo = mapaObjetivo();
+    if (!vista.s || quieto) vista = {...objetivo};
+    vista.x += (objetivo.x - vista.x) * .12; vista.y += (objetivo.y - vista.y) * .12; vista.s += (objetivo.s - vista.s) * .12;
+    aplicarMapa();
+  }
+  if (visibles.has(ciclo)) { const p = progreso(ciclo); tCiclo += (p - tCiclo) * (quieto ? 1 : .09); pintarCiclo(reloj); }
+  requestAnimationFrame(bucle);
+}
+pintarInicio(); pintarCartel(0); vista = encuadre(0); aplicarMapa();
+requestAnimationFrame(bucle);
+addEventListener('resize', () => { vista = mapaObjetivo(); aplicarMapa(); });
+
+/* ---------- los íconos de las hojas de color giran al entrar ---------- */
+const giro = new IntersectionObserver(es => es.forEach(e => e.target.style.setProperty('--r', e.isIntersecting ? '0deg' : '-14deg')), {threshold: .35});
+document.querySelectorAll('.hoja-color .icono').forEach(i => { if (!quieto) i.style.setProperty('--r', '-14deg'); giro.observe(i); });
+
+/* ---------- las flores del cantero ---------- */
+const FLORA = [
+  {nombre: 'Verbena de Buenos Aires', cientifico: 'Verbena bonariensis', foto: 'src/flora/planta-1.webp', c: '#a77fb0', meses: [[1, 4], [10, 12]], texto: 'Lleva el nombre de la ciudad. Sus flores lilas parecen flotar sobre tallos finísimos.'},
+  {nombre: 'Salvia azul', cientifico: 'Salvia guaranitica', foto: 'src/flora/planta-2.webp', c: '#6f63b0', meses: [[1, 5], [10, 12]], texto: 'Flores en forma de tubo, azul profundo. Los picaflores vienen a buscarlas.'},
+  {nombre: 'Flechilla fina', cientifico: 'Nassella tenuissima', foto: 'src/flora/planta-3.webp', c: '#b3ab5a', meses: [[1, 2], [10, 12]], texto: 'El pasto del pastizal pampeano. Se mueve con cualquier brisa y en verano se vuelve dorado.'},
+  {nombre: 'Cortaderita', cientifico: 'Melica macra', foto: 'src/flora/planta-4.webp', c: '#e85a2a', meses: [[1, 4], [9, 12]], texto: 'Una mata de hojas finas con espigas claras que se inclinan, refugio de pequeños insectos.'},
+  {nombre: 'Lantana rastrera', cientifico: 'Lantana montevidensis', foto: 'src/flora/planta-5.webp', c: '#9c86c4', meses: [[1, 3], [11, 12]], texto: 'Tapiza el suelo con ramitos lilas de centro amarillo. Las mariposas la eligen al mediodía.'}
+];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const hoy = new Date().getMonth() + 1, florece = (f, m) => f.meses.some(([a, b]) => m >= a && m <= b);
+const especies = $('#especies');
+especies.innerHTML = FLORA.map((f, i) => `<article class="especie" style="--c:${f.c};--d:${-i * 1.1}s">
+  <div class="dibujo"><img src="${f.foto}" alt="${f.nombre}" loading="lazy"></div>
+  <span class="ahora ${florece(f, hoy) ? '' : 'descansa'}">${florece(f, hoy) ? 'En flor en ' + MESES[hoy - 1] : 'Descansa en ' + MESES[hoy - 1]}</span>
+  <h3>${f.nombre}</h3><em>${f.cientifico}</em><p>${f.texto}</p>
+  <div class="cal" aria-label="Meses de floración">${MESES.map((_, k) => `<i class="${florece(f, k + 1) ? 'si' : ''} ${k + 1 === hoy ? 'hoy' : ''}"></i>`).join('')}</div>
+  <div class="cal-pie"><span>Ene</span><span>Jun</span><span>Dic</span></div></article>`).join('');
+const mover = (el, d) => { const h = el.firstElementChild; el.scrollBy({left: d * (h.offsetWidth + 20), behavior: 'smooth'}); };
+$('#ant').addEventListener('click', () => mover(especies, -1));
+$('#sig').addEventListener('click', () => mover(especies, 1));
+[especies].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mover(el, 1); if (e.key === 'ArrowLeft') mover(el, -1); }));
+}
+</script>
