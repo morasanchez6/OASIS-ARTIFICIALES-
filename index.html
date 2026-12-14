@@ -5,7 +5,7 @@
 <title>Oasis Artificiales</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: tesis de diseño, hushed y botánica
    IDEA un cuaderno de hojas: se pasan, se levanta la hoja calada y quedan las hojas de color, una por sección
@@ -35,7 +35,7 @@
 *{box-sizing:border-box}
 html{overscroll-behavior-y:none;background:#fff}
 html.bloqueado,html.bloqueado body{overflow:hidden;touch-action:none}
-body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"Inter Tight",Helvetica,Arial,sans-serif}
+body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","NHaasGroteskDSPro-55Rg","NHaasGroteskTXPro-55Rg","Neue Haas Grotesk","Helvetica Neue","Inter Tight",Arial,sans-serif}
 
 /* Escenario: un solo tramo de scroll. Primero se levanta la hoja naranja (queda el plano),
    después sube el plano y aparece la página, y al final pasan las hojas de color */
@@ -61,16 +61,17 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #pista{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--gris);pointer-events:none;transition:opacity .3s}
 #mapa.cerca #pista{opacity:0}
 /* arriba: Buenos Aires · OA (las letras caladas con la pradera moviéndose adentro) · Plaza Australia */
-#cabecera{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;padding:18px max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#111;pointer-events:none;padding-bottom:22px;background:linear-gradient(#fff 72%,rgba(255,255,255,0))}
+#cabecera{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;padding:18px max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px));font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:#111;pointer-events:none;padding-bottom:22px;background:linear-gradient(#fff 72%,rgba(255,255,255,0))}
 #cabecera span{flex:1}
 #cabecera span:last-child{text-align:right}
 #oa-chico{--h:52px;display:block;width:calc(var(--h) * 2.078);height:var(--h);background:#111;-webkit-mask:url("src/oa-letras.png") center/contain no-repeat;mask:url("src/oa-letras.png") center/contain no-repeat}
+#abierta.con-contenido #cerrar[class^="e-"]{background:var(--t);color:var(--f)}
 @media (max-width:720px){#cabecera{font-size:10px;padding-top:14px}#oa-chico{--h:34px}}
 #indice{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#111}
 #indice button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;white-space:nowrap;text-transform:uppercase;font-size:11px;font-weight:400;letter-spacing:.02em;line-height:1.25;cursor:pointer;opacity:.5;transition:opacity .3s,font-size .35s cubic-bezier(.6,0,.2,1),font-weight .35s,margin .35s}
 #indice button small{font-size:inherit;margin-right:.5em}
 #indice button:hover{opacity:.85}
-#indice button.activo{opacity:1;font-size:clamp(16px,1.6vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1;margin:6px 0}
+#indice button.activo{opacity:1;font-size:clamp(16px,1.6vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1;margin:6px 0}
 #indice button.activo small{display:block;font-size:11px;font-weight:400;letter-spacing:.02em;margin:0 0 6px}
 @media (max-width:720px){
   /* en el celular se ve solo el título de la hoja del centro, arriba a la izquierda */
@@ -79,7 +80,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   #indice button.activo{margin:0;font-size:min(20px,5vw)}
 }
 .barra{transition:color .3s;position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
-  padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
+  padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font-size:11px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;z-index:3;background:#fff;padding-bottom:14px}
 .barra span{flex:1}
 .barra span:nth-child(2){text-align:center}
 .barra span:nth-child(3){text-align:right}
@@ -99,9 +100,9 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #abierta .dentro{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
 #abierta.lista .dentro{opacity:1;transition-delay:.15s}
 #abierta .dentro .num{font-size:13px;font-weight:400;margin-bottom:12px}
-#abierta .dentro h2{margin:0;font-size:clamp(40px,8vw,120px);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
+#abierta .dentro h2{margin:0;font-size:clamp(40px,8vw,120px);font-weight:500;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
 #abierta .dentro p{margin:20px 0 0;font-size:15px;font-weight:300;max-width:40ch}
-#cerrar{position:absolute;z-index:2;top:18px;right:max(24px,env(safe-area-inset-right,0px));border:0;background:none;font:inherit;font-size:11px;font-weight:600;text-transform:uppercase;color:inherit;cursor:pointer;padding:8px 0}
+#cerrar{position:absolute;z-index:2;top:18px;right:max(24px,env(safe-area-inset-right,0px));border:0;background:none;font:inherit;font-size:11px;font-weight:500;text-transform:uppercase;color:inherit;cursor:pointer;padding:8px 0}
 
 /* Contenido de una sección abierta (por ahora: El oasis → flora nativa) */
 #abierta.con-contenido .dentro{display:none}
@@ -138,7 +139,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 /* ===== (1) Un lugar de paso: mismo sistema que El oasis, en el lila de su portada ===== */
 .paso{--acento:var(--tinta)}
 .en-parentesis{margin:var(--esp-capitulo) 0 0;max-width:52ch}
-.en-parentesis h3{margin:0;font-size:clamp(30px,3.6vw,56px);font-weight:600;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:var(--tinta)}
+.en-parentesis h3{margin:0;font-size:clamp(30px,3.6vw,56px);font-weight:500;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:var(--tinta)}
 .en-parentesis .fl-bajada{margin-top:clamp(18px,3vh,32px)}
 .paso{--g1:clamp(58px,13vw,210px);--g2:clamp(50px,11vw,180px)}
 .mapa-previo{position:relative;margin:0}
@@ -281,7 +282,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 }
 .visor-ficha{position:fixed;inset:0;z-index:30;background:rgba(255,255,255,.97);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;color:var(--tinta,#111)}
 .visor-ficha.abierto{opacity:1;visibility:visible;transition:opacity .3s}
-.visor-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.visor-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .visor-titulo{white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .visor-botones{display:flex;gap:6px;flex:none}
 .visor-botones button{border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:#fff;color:inherit;font:inherit;font-size:11px;padding:8px 12px;border-radius:999px;cursor:pointer}
@@ -536,6 +537,311 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
 #contenido .aparece{opacity:0!important}
 #contenido .apareciendo{animation:sube .9s cubic-bezier(.2,.7,.2,1) backwards}
 @media (prefers-reduced-motion:reduce){#pagina .lamina,#pagina .lamina img,#cabecera span,#indice button,#contenido .apareciendo{animation:none!important}#contenido .aparece{opacity:1!important}#oa-chico{transition:none}}
+
+/* ===== Láminas de la columna: portadas de capítulo como las de la bitácora ===== */
+
+/* ===== Diapositivas de cada sección (colores de las fichas: naranja, lila, bordó y blanco con línea naranja) ===== */
+.dv-seccion{--naranja:#ff5a01;--lila:#d6b7e4;--bordo:#55383c;--lima:#d9db2e;--oliva:#696b22;--celeste:#a8c2e6;font-family:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","NHaasGroteskDSPro-55Rg","NHaasGroteskTXPro-55Rg","Neue Haas Grotesk","Helvetica Neue","Inter Tight",Arial,sans-serif}
+.dv{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:clamp(72px,9vh,110px) clamp(20px,5vw,80px) clamp(48px,8vh,90px);background:var(--f,#fff);color:var(--t,#55383c);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.dv.alto{min-height:auto}
+.dv-seccion{background:var(--f)}
+.dv{min-height:0!important;padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+.dv.dv-portada{min-height:82vh!important;min-height:82svh!important}
+.dv.dv-foto.pantalla{padding:0}
+.dv.dv-jaca{padding:0}
+.dv-jaca{overflow:visible!important;--tinta:var(--t);--linea-suave:color-mix(in srgb,var(--t) 22%,transparent)}.dv-jaca .jaca{margin:0;height:440vh}
+.e-lila{--f:#d6b7e4;--t:#55383c;--a:#ff5a01}.e-naranja{--f:#ff5a01;--t:#55383c;--a:#d6b7e4}.e-bordo{--f:#55383c;--t:#d6b7e4;--a:#ff5a01}
+.e-blanco{--f:#fff;--t:#55383c;--a:#ff5a01}.e-ficha{--f:#fff;--t:#ff5a01;--a:#55383c}.e-lima{--f:#d9db2e;--t:#696b22;--a:#ff5a01}
+.e-oliva{--f:#696b22;--t:#d9db2e;--a:#d6b7e4}.e-celeste{--f:#a8c2e6;--t:#55383c;--a:#ff5a01}
+.dv p{margin:0}
+.dv{--tinta:var(--t);--linea:color-mix(in srgb,var(--t) 40%,transparent);--linea-suave:color-mix(in srgb,var(--t) 22%,transparent)}
+.dv p,.dv h2,.dv h3,.dv small{color:var(--t)}   /* color explícito: si se hereda, Chrome a veces pinta el color de #abierta */
+.dv .dv-especie p,.dv .dv-especie h3{color:var(--bordo)}.dv .dv-tira small{color:var(--ct)}.dv .dv-pastilla small{color:var(--pt)}
+.dv .marca{position:absolute;top:22px;left:clamp(20px,5vw,80px);right:clamp(120px,12vw,180px);display:flex;justify-content:space-between;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;opacity:.85}
+.dv .folio{position:absolute;bottom:18px;right:clamp(20px,5vw,80px);font-size:11px;font-weight:500;color:var(--a)}
+.dv-texto{font-size:clamp(17px,1.55vw,24px);font-weight:400;line-height:1.3;letter-spacing:-.01em;max-width:34ch}
+.dv.dv-bloque{display:block}.dv .tx-titulo{color:var(--naranja);font-size:clamp(44px,6.4vw,118px);letter-spacing:-.04em;line-height:.9}
+.dv .tx-cuerpo{margin-top:clamp(18px,3vh,32px);max-width:40ch;font-size:clamp(20px,2.1vw,34px);line-height:1.22;letter-spacing:-.02em;font-weight:500}
+.dv-texto.chico{font-size:clamp(15px,1.15vw,18px);max-width:42ch}
+.dv-texto b{font-weight:500;color:var(--a)}
+.dv h2,.dv h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:.9;text-transform:uppercase}
+.dv .etiqueta{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--a);margin-bottom:14px}
+
+/* portada de capítulo: (1( LA OPORTUNIDAD */
+.dv-portada{min-height:100vh;min-height:100svh}
+.dv-portada .cuerpo{display:flex;align-items:flex-start;gap:clamp(14px,2vw,32px);margin-left:clamp(0px,14vw,240px)}
+.dv-portada .num{font-size:clamp(48px,7vw,120px);font-weight:300;line-height:.9;letter-spacing:-.04em}
+.dv-portada h2{font-size:clamp(54px,9vw,170px)}
+.dv-portada h2 span{display:block}
+.dv-portada h2 span:nth-child(even){color:var(--a)}
+.dv-portada .bajada{margin:clamp(20px,3vh,36px) 0 0 clamp(0px,14vw,240px);max-width:36ch}
+.dv-portada.vista h2 span{animation:dv-sube .9s cubic-bezier(.2,.8,.2,1) backwards}
+.dv-portada.vista h2 span:nth-child(2){animation-delay:.08s}.dv-portada.vista h2 span:nth-child(3){animation-delay:.16s}
+.dv-portada.vista .num{animation:dv-gira 1s cubic-bezier(.2,.8,.2,1) backwards}
+
+/* palabras apiladas, como en la bitácora: entran fila por fila, de un lado y del otro */
+.dv-apilado{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.dv-apilado .filas{font-size:clamp(34px,5.6vw,104px);font-weight:500;line-height:.92;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.dv-apilado .filas span{display:block;transform:translateX(var(--x,0));opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,color .4s;transition-delay:calc(var(--i) * 70ms)}
+.dv-apilado .filas span.acento{color:var(--a)}
+.dv-apilado .filas span:nth-child(odd){--x:-60px}.dv-apilado .filas span:nth-child(even){--x:60px;padding-left:1.2em}
+.dv-apilado.vista .filas span{transform:none;opacity:1}
+.dv-apilado .filas:hover span{color:var(--a)}.dv-apilado .filas:hover span.acento{color:inherit}
+.dv-apilado.invertido{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.dv-apilado.invertido .filas{order:2}
+
+/* frase entre paréntesis */
+.dv-frase{align-items:center;text-align:center}
+.dv-frase p{font-size:clamp(26px,3.6vw,60px);font-weight:500;line-height:1;letter-spacing:-.035em;text-transform:uppercase;max-width:20ch;margin:0 auto}
+.dv-frase p .par{color:var(--a);font-weight:300}
+.dv-frase small{display:block;margin:28px auto 0;max-width:46ch;font-size:clamp(15px,1.2vw,19px);line-height:1.35}
+
+/* números grandes que cuentan */
+.dv-datos .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(20px,4vh,44px)}
+.dv-dato{border-top:2px solid currentColor;padding-top:14px}
+.dv-dato .v{font-size:clamp(56px,7.5vw,140px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:var(--a)}
+.dv-dato .v small{font-size:.4em;letter-spacing:-.02em;margin-left:.08em}
+.dv-dato .l{font-size:clamp(14px,1.1vw,18px);line-height:1.3;margin-top:10px;max-width:24ch}
+.dv-datos h3{font-size:clamp(38px,5.4vw,96px)}
+
+/* del subte a la calle: barras que se llenan */
+.dv-umbral .barras{display:grid;gap:clamp(18px,3vh,30px);margin:clamp(24px,4vh,48px) 0}
+.dv-barra .tit{display:flex;justify-content:space-between;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.dv-barra .pista{position:relative;height:clamp(46px,7vh,72px);border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.dv-barra .llena{position:absolute;inset:0;border-radius:999px;background:linear-gradient(90deg,var(--bordo),var(--a));transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--i) * 180ms)}
+.dv-umbral.vista .llena{transform:scaleX(1)}
+.dv-barra .extremos{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:clamp(16px,1.6vw,26px);font-weight:500;letter-spacing:-.02em;color:#fff;mix-blend-mode:normal}
+.dv-umbral .lados{display:flex;justify-content:space-between;font-size:12px;font-weight:500;text-transform:uppercase}
+
+/* foto a sangre o contenida */
+.dv-foto{padding:0;min-height:auto;display:block}
+.dv-foto figure{margin:0;position:relative}
+.dv-foto img{display:block;width:100%;height:auto;max-width:none}
+.dv-foto.pantalla img{height:100vh;height:100%;min-height:70vh;max-height:100vh;object-fit:cover}
+.dv-foto figcaption{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(16px,3vh,30px);max-width:40ch;background:var(--f,#fff);color:var(--t);padding:12px 16px;border-radius:14px;font-size:clamp(14px,1.05vw,17px);line-height:1.3}
+.dv-foto.marco{padding:clamp(60px,8vh,90px) clamp(20px,5vw,80px)}
+.dv-foto.marco img{border-radius:18px}
+.dv-foto.marco figcaption{position:static;background:none;padding:14px 0 0;color:inherit}
+
+/* texto + imagen */
+.dv-dupla .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,64px);align-items:center}
+.dv-dupla.invertido .par .lado-img{order:-1}
+.dv-dupla h3{font-size:clamp(36px,4.6vw,84px);margin-bottom:22px}
+.dv-dupla h3 span{display:block}.dv-dupla h3 span:nth-child(even){color:var(--a)}
+.dv-dupla img{display:block;width:100%;height:auto;border-radius:16px;max-width:none}
+
+/* el mapa de la plaza: la zona se tiñe al llegar */
+.dv-mapa .lienzo-mapa{border-radius:18px;overflow:hidden;margin-top:clamp(20px,3vh,34px)}
+.dv-mapa svg{display:block;width:100%;height:auto}
+.dv-mapa .zt{opacity:0;transition:opacity 1.4s ease .5s}
+.dv-mapa .zl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.65,0,.35,1)}
+.dv-mapa.vista .zt{opacity:.92}.dv-mapa.vista .zl{stroke-dashoffset:0}
+.dv-mapa .leyenda{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.dv-mapa .leyenda i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px;background:var(--c)}
+
+/* verbos: apaciguar, graduar, revelar */
+.dv-verbos .lista{display:grid;gap:0;margin-top:clamp(18px,3vh,30px)}
+.dv-verbo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;border-top:2px solid currentColor;padding:clamp(12px,2vh,22px) 0;cursor:default}
+.dv-verbo .p{font-size:clamp(40px,6.4vw,120px);font-weight:500;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;transition:color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.dv-verbo:hover .p{color:var(--a);transform:translateX(18px)}
+.dv-verbo .d{font-size:clamp(15px,1.2vw,19px);line-height:1.3;max-width:30ch}
+
+/* cita */
+.dv-cita blockquote{margin:0;font-size:clamp(24px,3vw,48px);font-weight:400;line-height:1.12;letter-spacing:-.03em;max-width:26ch}
+.dv-cita blockquote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--a);font-weight:500}
+.dv-cita cite{display:block;margin-top:22px;font-style:normal;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--a)}
+.dv-cita .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(20px,3vw,40px)}
+.dv-cita .tres blockquote{font-size:clamp(18px,1.6vw,26px)}
+
+/* de la naturaleza a la pieza: semilla → acceso, etc. */
+.dv-mapeo .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(22px,4vh,40px)}
+.dv-tarjeta{position:relative;border-radius:22px;padding:22px 22px 26px;background:var(--cf);color:var(--ct);min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.dv-tarjeta:hover{transform:translateY(-8px) rotate(-1.2deg)}
+.dv-tarjeta .ic{position:absolute;top:18px;right:14px;width:56%;aspect-ratio:1;background:var(--ci);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+.dv-tarjeta:hover .ic{transform:rotate(14deg) scale(1.08)}
+.dv-tarjeta .de{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
+.dv-tarjeta .a{font-size:clamp(28px,2.6vw,42px);font-weight:500;letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin:6px 0 10px}
+.dv-tarjeta .d{font-size:14px;line-height:1.3}
+
+/* índice de piezas: pastillas de color, como en la bitácora */
+.dv-indice .pastillas{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px);margin-top:clamp(20px,3vh,34px)}
+.dv-pastilla{display:flex;align-items:center;justify-content:space-between;width:max-content;max-width:100%;min-width:min(100%,clamp(300px,52vw,860px));border:0;border-radius:999px;padding:clamp(10px,1.6vh,16px) clamp(22px,2.4vw,36px);background:var(--pc);color:var(--pt);font:inherit;font-size:clamp(22px,3vw,52px);font-weight:500;letter-spacing:-.035em;text-transform:uppercase;cursor:pointer;text-align:left;transition:transform .45s cubic-bezier(.2,1.5,.4,1),min-width .5s cubic-bezier(.2,.8,.2,1)}
+.dv-pastilla small{font-size:13px;font-weight:500;letter-spacing:.02em;margin-left:24px}
+.dv-pastilla:hover{transform:translateX(16px) scale(1.02);min-width:min(100%,clamp(320px,60vw,980px))}
+.dv-indice.vista .dv-pastilla{animation:dv-pastilla .8s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i) * 70ms)}
+
+/* cada pieza */
+.dv-pieza{display:block;padding-top:clamp(70px,9vh,100px)}
+.dv-pieza .cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end}
+.dv-pieza .nombre{font-size:clamp(46px,7.4vw,140px);font-weight:500;letter-spacing:-.045em;line-height:.88;text-transform:uppercase;white-space:nowrap}
+.dv-pieza .nombre span{display:block}
+.dv-pieza .nombre span:nth-child(2){color:var(--a)}
+.dv-pieza .nombre span:nth-child(3){opacity:.35}
+.dv-pieza .num{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px;color:var(--a)}
+.dv-pieza .porque{margin-top:18px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--a) 16%,transparent);font-size:clamp(14px,1.05vw,17px);line-height:1.32;max-width:44ch}
+.dv-pieza .porque b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;color:var(--a)}
+.dv-pieza .galeria{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(10px,1.2vw,16px);margin-top:clamp(24px,4vh,40px)}
+.dv-pieza .galeria.sola{grid-template-columns:1fr}
+.dv-pieza .galeria figure{margin:0;overflow:hidden;border-radius:18px;position:relative}
+.dv-pieza .galeria .chicas{display:grid;gap:clamp(10px,1.2vw,16px);grid-auto-rows:1fr}
+.dv-pieza .galeria img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.dv-pieza .galeria figure:hover img{transform:scale(1.05)}
+.dv-pieza .galeria .grande{aspect-ratio:16/10}
+.dv-pieza .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,28px)}
+.dv-chip{border-radius:999px;padding:10px 16px;border:1.5px solid currentColor;font-size:14px;line-height:1.1}
+.dv-chip b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;font-weight:500;color:var(--a);margin-bottom:3px}
+.dv-pieza .fichas{display:flex;gap:12px;margin-top:clamp(18px,3vh,28px);overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dv-pieza .fichas button{flex:0 0 auto;width:clamp(180px,20vw,300px);border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1.5px var(--naranja);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.dv-pieza .fichas button:hover{transform:translateY(-6px) rotate(-1deg)}
+.dv-pieza .fichas img{display:block;width:100%;height:auto}
+.dv-pieza .fichas-tit{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;margin-top:clamp(20px,3vh,30px)}
+
+/* herbario */
+.dv-herbario .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(20px,3vh,34px)}
+.dv-especie{background:#fff;color:var(--bordo);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.dv-especie .lam{aspect-ratio:1.18;overflow:hidden;background:#fff}
+.dv-especie .lam img{display:block;width:100%;height:100%;object-fit:contain;padding:6% 10% 0;box-sizing:border-box;max-width:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.dv-especie:hover .lam img{transform:scale(1.06) rotate(-1deg)}
+.dv-especie .info{padding:16px 20px 20px;border-top:1.5px solid var(--naranja)}
+.dv-especie .n{font-size:11px;font-weight:500;color:var(--naranja);text-transform:uppercase;letter-spacing:.03em}
+.dv-especie h4{margin:4px 0 2px;font-size:26px;font-weight:500;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
+.dv-especie .cien{font-style:italic;font-size:14px;margin-bottom:12px}
+.dv-especie dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}
+.dv-especie dt{font-weight:500;color:var(--naranja)}
+.dv-especie dd{margin:0}
+.dv-especie .cal{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:12px}
+.dv-especie .cal i{height:22px;border-radius:5px;background:color-mix(in srgb,var(--bordo) 10%,transparent);font-style:normal;font-size:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;text-transform:uppercase}
+.dv-especie .cal i.si{background:var(--naranja);color:#fff}
+
+/* identidad */
+.dv-signo .juego{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:clamp(20px,3vh,34px)}
+.dv-oajuego{transition:background-color .45s ease,color .45s ease;align-items:center;text-align:center;gap:clamp(8px,1.4vh,16px)}
+.dv-oajuego .oj-cab{max-width:none;display:flex;gap:14px;align-items:baseline;justify-content:center;flex-wrap:wrap}.dv-oajuego .oj-cab .dv-texto{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8;margin:0}.dv-oajuego .etiqueta{color:inherit;opacity:.85}.dv-oajuego .dv-texto{max-width:none;color:inherit}
+.oj-escena{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,28px);width:100%}
+.oj-tarjeta{border:0;padding:0;background:none;cursor:pointer;width:min(90vw,calc((100svh - 220px) * 1.75),1600px);aspect-ratio:1.75;border-radius:0;overflow:hidden;box-shadow:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.oj-tarjeta img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.1);pointer-events:none;user-select:none}
+.oj-tarjeta.va-der{animation:oj-der .45s cubic-bezier(.2,1.3,.4,1)}.oj-tarjeta.va-izq{animation:oj-izq .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes oj-der{from{transform:translateX(40px) rotate(2.5deg) scale(.94);opacity:.4}}
+@keyframes oj-izq{from{transform:translateX(-40px) rotate(-2.5deg) scale(.94);opacity:.4}}
+.oj-tarjeta.cuadro{border-radius:18px}.oj-tarjeta.cuadro img{transform:none}.oj-tarjeta:hover{transform:scale(1.01);transition:transform .3s}
+.oj-flecha{flex:none;width:clamp(44px,4.4vw,60px);aspect-ratio:1;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:clamp(18px,1.8vw,24px);font-weight:500;cursor:pointer;transition:transform .25s}
+.oj-flecha:hover{transform:scale(1.12)}
+.oj-cuenta,.oj-tira{display:none}
+.oj-tira{display:none;gap:8px;max-width:min(100%,980px);overflow-x:auto;padding:6px 4px 10px;scrollbar-width:none}.oj-tira::-webkit-scrollbar{display:none}
+.oj-mini{flex:none;width:58px;aspect-ratio:1.41;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;opacity:.7;transition:opacity .2s,transform .2s,border-color .2s}
+.oj-mini img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.oj-mini:hover{opacity:1;transform:translateY(-3px)}.oj-mini.ahora{opacity:1;border-color:currentColor;transform:translateY(-3px)}
+.dv-oa{position:relative;aspect-ratio:1.42;border-radius:16px;border:0;padding:0;cursor:pointer;background:var(--of);transition:background-color .35s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.dv-oa::after{content:"";position:absolute;inset:18% 12%;background:var(--ol);-webkit-mask:url("src/oa-letras.png") center/contain no-repeat;mask:url("src/oa-letras.png") center/contain no-repeat;transition:background-color .35s}
+.dv-oa:hover{transform:rotate(-3deg) scale(1.04)}
+.dv-paleta .tiras{display:flex;flex-direction:column;gap:10px;margin-top:clamp(20px,3vh,32px)}
+.dv-tira{border-radius:999px;padding:clamp(12px,2vh,20px) clamp(22px,2.4vw,34px);background:var(--c);color:var(--ct);display:flex;justify-content:space-between;align-items:center;font-size:clamp(18px,2vw,32px);font-weight:500;letter-spacing:-.03em;text-transform:uppercase;width:var(--w);transform-origin:left;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.dv-tira small{font-size:13px;letter-spacing:.02em}
+.dv-tira:hover{transform:scaleX(1.04)}
+.dv-paleta.vista .dv-tira{animation:dv-estira 1s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i) * 90ms)}
+.dv-iconos .fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(20px,3vh,32px)}
+.dv-iconos .ic{aspect-ratio:1;background:var(--c);-webkit-mask:var(--ic) center/72% no-repeat;mask:var(--ic) center/72% no-repeat;transition:transform .6s cubic-bezier(.2,1.6,.4,1),background-color .3s}
+.dv-iconos .ic:hover{transform:rotate(-12deg) scale(1.12);background:var(--a)}
+.dv-tipo .muestras{display:grid;gap:clamp(10px,2vh,20px);margin-top:clamp(20px,3vh,30px)}
+.dv-tipo .m{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1.5px solid currentColor;padding-top:12px}
+.dv-tipo .m span{font-size:clamp(30px,4.4vw,80px);letter-spacing:-.035em;line-height:1;text-transform:uppercase}
+.dv-tipo .m small{font-size:12px;font-weight:500;text-transform:uppercase;white-space:nowrap}
+.dv-fichas .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(20px,3vh,32px)}
+.dv-fichas button{border:0;padding:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1.5px var(--naranja);text-align:left;font:inherit;color:var(--naranja);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.dv-fichas button:hover{transform:translateY(-6px)}
+.dv-fichas button img{display:block;width:100%;height:auto}
+.dv-fichas button span{display:block;padding:8px 12px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;border-top:1.5px solid var(--naranja)}
+
+/* cierre: botón a la sección siguiente */
+.dv-cierre{align-items:flex-start}
+.dv-cierre button{margin-top:28px;border:0;border-radius:999px;background:var(--a);color:var(--f);font:inherit;font-size:clamp(20px,2.4vw,40px);font-weight:500;letter-spacing:-.03em;text-transform:uppercase;padding:18px 32px;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.dv-cierre button:hover{transform:translateX(12px) rotate(-1.5deg)}
+
+/* visor de fichas a pantalla completa */
+.dv-visor{position:absolute;inset:0;z-index:5;background:rgba(85,56,60,.92);display:none;align-items:center;justify-content:center;padding:60px 16px 20px;cursor:zoom-out}
+.dv-visor.abierto{display:flex}
+.dv-visor img{max-width:100%;max-height:100%;border-radius:8px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:dv-sube .45s cubic-bezier(.2,.8,.2,1)}
+.dv-visor .pasar{position:absolute;top:50%;transform:translateY(-50%);border:0;width:52px;height:52px;border-radius:50%;background:#ff5a01;color:#fff;font-size:22px;cursor:pointer}
+.dv-visor .ant{left:14px}.dv-visor .sig{right:14px}
+
+@keyframes dv-sube{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes dv-gira{from{opacity:0;transform:rotate(-30deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes dv-pastilla{from{opacity:0;transform:translateX(-80px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes dv-estira{from{transform:scaleX(.05);opacity:0}to{transform:none;opacity:1}}
+
+
+/* ===== Monocromo: cada capítulo usa su fondo y un solo color de tinta ===== */
+.dv-seccion,.dv-seccion .dv{--a:var(--t)}
+.dv-seccion .dv-pastilla{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
+.dv-seccion .dv-pastilla:hover{background:var(--t);color:var(--f)}
+.dv-seccion .dv .dv-pastilla small{color:inherit}
+.dv-seccion .dv-tarjeta{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
+.dv-seccion .dv-tarjeta .ic{background:var(--t)}
+.dv-seccion .dv-iconos .ic{background:var(--t)}
+.dv-seccion .dv-especie{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
+.dv-seccion .dv .dv-especie p,.dv-seccion .dv .dv-especie h3{color:var(--t)}
+.dv-seccion .dv-especie .lam{background:transparent}.dv-seccion .dv-especie .lam img{mix-blend-mode:multiply}
+.dv-seccion .dv-especie .info{border-top-color:var(--t)}
+.dv-seccion .dv-especie .n,.dv-seccion .dv-especie dt{color:var(--t)}
+.dv-seccion .dv-especie .cal i{background:color-mix(in srgb,var(--t) 14%,transparent)}
+.dv-seccion .dv-especie .cal i.si{background:var(--t);color:var(--f)}
+.dv-seccion .dv-foto figcaption{background:var(--f);color:var(--t)}
+/* el capítulo 1, con letra más fina */
+.dv-seccion[data-seccion="oportunidad"] .dv-portada h2{font-weight:400}
+.dv-seccion[data-seccion="oportunidad"] .tx-cuerpo{font-weight:300}
+.dv-seccion[data-seccion="oportunidad"] .dv-texto{font-weight:300}
+/* ===== Las piezas, una por una ===== */
+.rec-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px clamp(120px,12vw,180px) 14px clamp(20px,5vw,80px);background:var(--f);box-shadow:0 1px 0 color-mix(in srgb,var(--t) 30%,transparent)}
+.rec-nav::-webkit-scrollbar{display:none}
+.rec-nav button{flex:none;border:1.5px solid var(--t);background:transparent;color:var(--t);font:inherit;font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background-color .25s,color .25s}
+.rec-nav button b{font-weight:300;margin-right:6px}
+.rec-nav button.ahora,.rec-nav button:hover{background:var(--t);color:var(--f)}
+.dv-pieza{border-top:2px solid var(--naranja)}
+.dv-pieza .grande-num{display:block;font-size:clamp(80px,13vw,240px);font-weight:300;line-height:.8;letter-spacing:-.06em;margin-bottom:clamp(10px,2vh,20px)}
+.dv-pieza .sig-pieza{display:flex;justify-content:flex-end;margin-top:clamp(30px,5vh,56px)}
+.dv-pieza .sig-pieza button{border:0;border-radius:999px;background:var(--t);color:var(--f);font:inherit;font-size:clamp(16px,1.6vw,24px);font-weight:500;letter-spacing:-.02em;text-transform:uppercase;padding:14px 26px;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.dv-pieza .sig-pieza button span{font-weight:300;margin-right:10px}
+.dv-pieza .sig-pieza button:hover{transform:translateX(10px)}
+/* la pradera, de nuevo en blanco: la pradera viva y el calendario de floración */
+.dv.dv-praderaviva{display:block}
+.dv-praderaviva .pr-tit{font-size:clamp(36px,4.6vw,84px)}.dv-praderaviva .pr-tit.dos{margin-top:clamp(56px,9vh,110px)}.dv-praderaviva .pr-bajo{margin-top:10px}
+.dv-praderaviva .fl-escena{margin-top:clamp(24px,4vh,44px)}
+.dv-praderaviva > .dv-texto{margin-top:clamp(16px,2.4vh,24px)}
+.dv-praderaviva .floracion{margin-top:clamp(20px,3vh,32px)}
+.dv-praderaviva .ficha{border-radius:0;box-shadow:none;border:1.5px solid var(--t);border-top-width:8px}
+.dv-praderaviva .fila .nombre small{color:var(--t);opacity:.7}
+.dv-praderaviva .tabla-grilla .mes.frio{color:var(--t);opacity:.4}
+.dv-praderaviva .barra-flor{border-radius:0}
+@media (max-width:720px){
+  .rec-nav{padding:10px 110px 10px 16px}
+  .dv{padding:76px 16px 56px}
+  .dv .marca{display:none}
+  .dv-portada .cuerpo,.dv-portada .bajada{margin-left:0}
+  .dv-portada .cuerpo{flex-direction:column;gap:8px}
+  .dv-portada h2{font-size:clamp(40px,12.6vw,80px)}
+  .dv-apilado,.dv-apilado.invertido,.dv-dupla .par,.dv-pieza .cab,.dv-verbo{grid-template-columns:1fr}
+  .dv-apilado.invertido .filas{order:0}
+  .dv-apilado .filas{white-space:normal}
+  .dv-pieza .nombre{white-space:normal}
+  .dv-pieza .galeria{grid-template-columns:1fr}
+  .dv-pieza .galeria .chicas{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .dv-pieza .galeria .chicas figure{aspect-ratio:1}
+  .dv-foto.pantalla img{min-height:56vh}
+  .dv-foto figcaption{position:static;border-radius:0}
+  .dv-pastilla{font-size:22px}
+  .dv-barra .extremos{padding:0 14px;font-size:15px}
+  .dv-tira{width:100%!important}
+  .oj-tarjeta{width:calc(100vw - 32px)}
+  .oj-flecha{display:none}
+  .dv-signo .juego{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .dv *{animation:none!important;transition:none!important}
+  .dv-apilado .filas span{opacity:1;transform:none}
+  .dv-umbral .llena{transform:none}
+  .dv-mapa .zt{opacity:.92}.dv-mapa .zl{stroke-dashoffset:0}
+}
+
 </style>
 
 <section id="escena">
@@ -545,7 +851,7 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
       <nav id="indice" aria-label="Secciones"></nav>
       <div id="columna"></div>
     </div>
-    <div id="mapa"><div id="lienzo"><img id="plano" src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><img id="render" src="src/render.webp" alt="Render de la Plaza Australia" width="1870" height="841"></div><div id="lupa"></div><div id="pista"></div></div>
+    <div id="mapa"><div id="lienzo"><img id="plano" src="src/plano.webp" alt="Plano de la Plaza Australia" width="1456" height="813"><img id="render" src="src/render-planta.webp" alt="Render de la Plaza Australia vista desde arriba" width="2001" height="786"></div><div id="lupa"></div><div id="pista"></div></div>
     <div id="hoja">
       <div id="marco" role="img" aria-label="Oasis Artificiales">
         <img src="src/oa/01.png" alt="" width="1600" height="770">
@@ -717,6 +1023,59 @@ body{margin:0;background:#fff;color:var(--tinta);overflow-x:hidden;font-family:"
   <img class="hoja" src="src/intro-7.jpg" alt="" width="2000" height="963">
   <img class="hoja" src="src/intro-8.jpg" alt="" width="2000" height="963">
 </div>
+<div hidden><svg id="intro-mapa" class="mapa-plaza" xmlns="http://www.w3.org/2000/svg" viewBox="11.17 0 1690.28 601.32" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<style>
+.mapa-plaza .lf{fill:#d6b7e4}.mapa-plaza .bf{fill:#51393c}
+.mapa-plaza .ls{fill:none;stroke:#d6b7e4;stroke-linecap:round;stroke-linejoin:round}
+.mapa-plaza .bs{fill:none;stroke:#51393c;stroke-linecap:round;stroke-linejoin:round}
+.mapa-plaza .rayado{fill:url(#rayas)}
+</style>
+<pattern id="rayas" width="6.16" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-36.7)"><path d="M0 0V12" stroke="#51393c" stroke-width=".5"/></pattern>
+</defs>
+<rect class="bf" x="11.17" width="1690.28" height="601.32"/>
+<g id="Terreno">
+<path class="lf" d="M11.17,3.95h106.34v593.42H11.17V3.95Z"/>
+<path class="lf" d="M279.73,30.41h1114.79c22.650,0,33.980,13.240,33.980,39.720v198.550l-178.670,46.330v282.360H279.730V30.410Z"/>
+<path class="lf" d="M1471.27,3.95h230.18v223.92h-230.18V3.95Z"/>
+<path class="lf" d="M962.65,323.83l38.36-3.32,95.36,276.87h-38.36l-95.36-273.54Z"/>
+<path class="lf" d="M11.17,268.68h418.73v73.91H11.17v-73.91Z"/>
+</g>
+<g id="Calles">
+<path class="ls" stroke-width=".57" stroke-dasharray="5.67 7.09" d="M143.8,3.95v264.72M143.8,342.58v254.79M171.2,3.95v264.72M171.2,342.58v254.79M198.61,3.95v264.72M198.61,342.58v254.79M226.01,3.95v264.72M226.01,342.58v254.79M253.41,3.95v264.72M253.41,342.58v254.79M298.37,17.18h1104.91M1449.33,37.02v187.53"/>
+<path class="ls" stroke-width="1.98" d="M285.2,5.04v20.96M290.15,5.04v20.96M295.07,5.04v20.96M299.99,5.04v20.96M304.95,5.04v20.96"/>
+<path class="ls" stroke-width=".51" d="M49.53,3.95v264.72M49.53,342.58v254.79M93.38,3.95v264.72M93.38,342.58v254.79M329.05,342.58v254.79M279.73,43.67h1140M321.39,224.55h106.31l2.19,44.13M429.9,268.68l808.97,27.57"/>
+</g>
+<g id="Estacionamiento">
+<path class="ls" stroke-width=".57" d="M1255.31,326.03h32.87M1315.58,326.03h76.75M1480.03,326.03h43.85M1529.34,326.03h43.85M1644.45,326.03h43.85M1255.31,344.01h32.87M1315.58,344.01h76.75M1480.03,344.01h43.85M1529.34,344.01h43.85M1644.45,344.01h43.85M1255.31,362h32.87M1315.58,362h76.75M1480.03,362h43.85M1529.34,362h43.85M1644.45,362h43.85M1255.31,379.98h32.87M1315.58,379.98h76.75M1480.03,379.98h43.85M1529.34,379.98h43.85M1644.45,379.98h43.85M1255.31,397.96h32.87M1315.58,397.96h76.75M1480.03,397.96h43.85M1529.34,397.96h43.85M1644.45,397.96h43.85M1255.31,415.91h32.87M1315.58,415.91h76.75M1480.03,415.91h43.85M1529.34,415.91h43.85M1644.45,415.91h43.85M1255.31,433.9h32.87M1315.58,433.9h76.75M1480.03,433.9h43.85M1529.34,433.9h43.85M1644.45,433.9h43.85M1255.31,451.88h32.87M1315.58,451.88h76.75M1480.03,451.88h43.85M1529.34,451.88h43.85M1644.45,451.88h43.85M1255.31,469.86h32.87M1315.58,469.86h76.75M1480.03,469.86h43.85M1529.34,469.86h43.85M1644.45,469.86h43.85M1255.31,487.84h32.87M1315.58,487.84h76.75M1480.03,487.84h43.85M1529.34,487.84h43.85M1644.45,487.84h43.85M1255.31,505.83h32.87M1315.58,505.83h76.75M1480.03,505.83h43.85M1529.34,505.83h43.85M1644.45,505.83h43.85M1255.31,523.81h32.87M1315.58,523.81h76.75M1480.03,523.81h43.85M1529.34,523.81h43.85M1644.45,523.81h43.85M1255.31,541.79h32.87M1315.58,541.79h76.75M1480.03,541.79h43.85M1529.34,541.79h43.85M1644.45,541.79h43.85M1353.97,318.3v226.13M1526.07,318.3v279.07M1677.34,318.3v279.07M1480.03,235.57v33.1M1509.62,235.57v33.1M1539.22,235.57v33.1M1568.81,235.57v33.1M1598.41,235.57v33.1M1628,235.57v33.1M1657.59,235.57v33.1M1687.19,235.57v33.1"/>
+<g class="lf"><rect x="1255.31" y="326.03" width="32.87" height="13.23" rx="4.4"/><rect x="1255.31" y="361.34" width="32.87" height="13.23" rx="4.4"/><rect x="1255.31" y="380.09" width="32.87" height="13.23" rx="4.4"/><rect x="1255.31" y="396.61" width="32.87" height="13.26" rx="4.4"/><rect x="1255.31" y="430.83" width="32.87" height="13.23" rx="4.4"/><rect x="1255.31" y="449.56" width="32.87" height="13.26" rx="4.4"/><rect x="1255.31" y="467.23" width="32.87" height="13.23" rx="4.4"/><rect x="1255.31" y="520.17" width="32.87" height="13.23" rx="4.4"/><rect x="1318.88" y="374.57" width="32.89" height="13.23" rx="4.4"/><rect x="1318.88" y="410.96" width="32.89" height="13.23" rx="4.4"/><rect x="1318.88" y="449.56" width="32.89" height="13.26" rx="4.4"/><rect x="1318.88" y="467.23" width="32.89" height="13.23" rx="4.4"/><rect x="1318.88" y="508.03" width="32.89" height="13.23" rx="4.4"/><rect x="1353.97" y="374.57" width="32.86" height="13.23" rx="4.4"/><rect x="1353.97" y="447.35" width="32.86" height="13.26" rx="4.4"/><rect x="1353.97" y="508.03" width="32.86" height="13.23" rx="4.4"/><rect x="1480.03" y="341.46" width="32.86" height="13.26" rx="4.4"/><rect x="1531.53" y="341.46" width="32.89" height="13.26" rx="4.4"/><rect x="1606.09" y="341.46" width="32.86" height="13.26" rx="4.4"/></g>
+</g>
+<g id="Canteros">
+<path class="bs" stroke-width="1.98" d="M325.78,69.04c0-10.31,5.11-15.46,15.34-15.46h71.25c10.23,0,16.68,4.97,19.38,14.92l35.77,132.32c2.69,9.95-1.07,14.92-11.3,14.92h-115.1c-10.23,0-15.34-5.14-15.34-15.43V69.04ZM465.27,71.59c-3.11-9.790.45-14.690,10.670-14.690h89.890c10.230,0,14.530,5.080,12.920,15.230l-20.370,128.340c-1.610,10.170-7.530,15.260-17.760,15.260h-14.260c-10.230,0-16.890-4.910-20-14.720l-41.090-129.430ZM607.26,76.68c.87-10.25,6.42-15.38,16.65-15.38h185.28c10.23,0,11.28,3.14,3.16,9.42l-177.93,137.73c-6.26,4.85-13.34,7.27-21.23,7.27h-5.92c-7.89,0-11.51-3.96-10.84-11.88l10.84-127.17ZM815.33,106.78c6.13-8.27,14.3-12.4,24.53-12.4h142.51c10.23,0,16.29,5.07,18.18,15.2l27.23,146.12c1.88,10.12-2.3,15.24-12.52,15.38l-210.49,2.89c-10.23.13-17.13-4.61-20.72-14.23l-22.11-59.33c-3.59-9.64-2.32-18.58,3.78-26.83l49.6-66.8ZM1044.85,74.54c0-10.29,5.11-15.43,15.34-15.43h117.29c10.23,0,15.21,5.14,14.97,15.43l-3.64,147.81c-.25,10.29-4.52,18.46-12.81,24.51l-6.91,5.04c-8.29,6.03-17.55,9.05-27.77,9.05h-85.71c-3.53,0-6.02-1.61-7.48-4.84l-1.08-2.43c-1.46-3.25-2.19-6.64-2.19-10.19V74.54ZM1216.96,74.54c0-10.29,5.11-15.43,15.34-15.43h157.84c10.23,0,15.34,5.14,15.34,15.43v129.05c0,10.29-5.08,15.94-15.25,16.95l-158.02,15.72c-10.17,1.01-15.25-3.63-15.25-13.92V74.54ZM1086.34,337.03c-.63-10.27,4.17-15.41,14.4-15.41h87.7c10.23,0,15.55,5.14,15.96,15.43l3.16,79.43c.4,10.29-3.45,18.57-11.55,24.85l-56.8,44.04c-8.1,6.28-16.09,6.13-23.96-.46l-9.31-7.82c-7.85-6.59-12.08-15.02-12.69-25.31l-6.91-114.77Z"/>
+<path class="bs" stroke-width=".57" d="M329.11,71.18c0-8.82,4.38-13.2,13.15-13.14l69.86.4c8.76.06,14.32,4.33,16.68,12.83l35.29,127.88c2.35,8.49-.85,12.73-9.62,12.71l-112.2-.46c-8.76-.04-13.15-4.47-13.150-13.290v-126.940ZM468.17,73.7c-2.69-8.4.34-12.59,9.11-12.57l87.64.26c8.76.04,12.44,4.41,11.04,13.11l-19.78,122.98c-1.4,8.7-6.49,13.03-15.25,12.97l-15.65-.06c-8.78-.06-14.52-4.29-17.22-12.69l-39.9-124.02ZM610.62,78.97c.76-8.78,5.52-13.22,14.28-13.31l181.52-1.86c8.76-.08,9.66,2.56,2.67,7.9l-172.58,132.18c-6.03,4.62-12.83,7.03-20.4,7.24l-5.69.14c-7.57.23-11.02-3.46-10.36-11.05l10.56-121.24ZM819.46,109.64c5.29-7.04,12.33-10.6,21.11-10.68l139.6-1.15c8.78-.06,14,4.24,15.65,12.89l27.55,144.43c1.65,8.67-1.91,13.04-10.67,13.11l-206.22,1.95c-8.76.08-14.68-4.02-17.76-12.28l-22.08-59.65c-3.07-8.27-1.96-15.92,3.33-22.96l49.48-65.66ZM1047.53,77.2c-.08-8.82,4.28-13.24,13.06-13.26l116.19-.14c8.76-.02,12.99,4.38,12.69,13.2l-5.12,144.52c-.32,8.82-4.06,15.79-11.21,20.9l-8.57,6.13c-7.15,5.12-15.12,7.7-23.9,7.76l-81.73.43c-3.36.02-5.7-1.52-7.03-4.61l-1-2.32c-1.31-3.11-1.98-6.35-2.02-9.71l-1.37-162.9ZM1221.02,76c0-8.82,4.39-13.23,13.17-13.23h154.03c8.78,0,13.17,4.41,13.15,13.23l-.17,126.36c-.02,8.84-4.39,13.7-13.12,14.57l-154.17,15.63c-8.73.9-13.08-3.07-13.06-11.91l.17-144.66ZM1089.39,339.37c-.59-8.8,3.5-13.2,12.26-13.2l85.82-.03c8.76-.02,13.25,4.39,13.46,13.23l1.79,77.37c.21,8.82-3.13,15.96-10.02,21.42l-54.29,43.04c-6.89,5.46-13.65,5.31-20.29-.46l-10.47-9.11c-6.64-5.77-10.26-13.05-10.87-21.85l-7.4-110.41Z"/>
+<path class="bf" d="M460.6,45.87c0-1.47.73-2.2,2.19-2.2h116.19c1.46,0,2.19.73,2.19,2.2v8.82c0,1.47-.73,2.2-2.19,2.2h-116.19c-1.46,0-2.19-.73-2.19-2.2v-8.82ZM621.72,44.76c0-1.47.73-2.2,2.19-2.2h198.42c1.46,0,2.19.73,2.19,2.2v8.82c0,1.47-.73,2.2-2.19,2.2h-198.42c-1.46,0-2.19-.73-2.19-2.2v-8.82ZM1041.55,45.87c0-1.47.73-2.2,2.19-2.2h143.59c1.48,0,2.22.73,2.22,2.2v9.91c0,1.47-.74,2.2-2.22,2.2h-143.59c-1.46,0-2.19-.73-2.19-2.2v-9.91ZM1222.42,45.87c0-1.47.73-2.2,2.19-2.2h176.48c1.46,0,2.19.73,2.19,2.2v9.91c0,1.47-.73,2.2-2.19,2.2h-176.48c-1.46,0-2.19-.73-2.19-2.2v-9.91ZM329.05,253.24c0-1.47.73-2.2,2.19-2.2h96.47c1.46,0,2.19.73,2.19,2.2v8.82c0,1.47-.73,2.2-2.19,2.2h-96.47c-1.46,0-2.19-.73-2.19-2.2v-8.82Z"/>
+<g class="bs" stroke-width="1.56"><circle cx="729.17" cy="226.26" r="12.06"/><circle cx="689.68" cy="257.65" r="15.35"/><circle cx="757.64" cy="264.27" r="15.34"/><circle cx="1195.01" cy="506.95" r="16.45"/><circle cx="1159.94" cy="543.34" r="13.16"/><circle cx="1202.68" cy="568.71" r="15.35"/></g>
+</g>
+<g id="Vegetacion">
+<path class="rayado" d="M383.85,103.23c9.13-6.07,47.15-10.11,60.3,5.5,13.15,15.63,20.46,72.99,18.64,88.25-1.82,15.26-20.46,7.53-29.59,3.32-9.13-4.24-10.61-23.91-25.21-28.69-14.63-4.78-52.07,3.12-62.49,0-10.41-3.12-7.31-14.35,0-18.76,7.31-4.41,37.45.54,43.85-7.73,6.4-8.25-14.63-35.82-5.49-41.89ZM493.47,108.72c11.89-10.11,65.79-10.11,76.75,0,10.96,10.11-2.93,47.82-10.96,60.68-8.05,12.86-27.23,16.55-37.28,16.55s-18.27-3.69-23.02-16.55c-4.75-12.86-17.36-50.57-5.49-60.68ZM627.21,67.92c8.76-7.73,60.3-8.28,85.51,0,25.21,8.28,69.06,40.09,65.76,49.62-3.3,9.56-65.05-4.58-85.51,7.73-20.46,12.31-22.65,53.32-37.25,66.17-14.63,12.89-42.03,16.55-50.42,11.05-8.42-5.53-9.13-29.44,0-44.13,9.13-14.72,51.14-29.06,54.81-44.13,3.64-15.09-41.66-38.6-32.89-46.33ZM831.09,108.72c32.53-12.48,116.93-11.57,144.7-3.29,27.77,8.28,14.26,26.46,21.91,52.94,7.68,26.46,30.33,88.22,24.13,105.89-6.23,17.64-50.05,10.28-61.38,0-11.35-10.31,12.78-50.02-6.6-61.76-19.35-11.77-79.28-9.56-109.61-8.85-30.31.74-61.75,15.46-72.33,13.26-10.61-2.2-1.11-10.11,8.76-26.49,9.87-16.35,17.9-59.19,50.42-71.7ZM1054.7,101.02c8.79-9.94,32.89,2.2,52.61,8.82,19.75,6.61,54.81,21.68,65.79,30.87,10.96,9.19,8.76,20.96,0,24.28-8.76,3.29-45.33-14.35-52.61-4.41-7.31,9.91,11.7,52.94,8.76,63.97-2.93,11.02-20.09,11.02-26.32,2.2-6.2-8.82-2.9-45.59-10.96-55.15-8.02-9.56-31.05,9.56-37.28-2.2-6.2-11.77-8.76-58.47,0-68.38ZM1230.1,120.87c10.96-7.36,42.37-2.58,65.76-6.61,23.39-4.04,60.3-18.38,74.55-17.64,14.23.72,21.54,12.86,10.96,22.05-10.61,9.19-49.34,26.46-74.55,33.1-25.21,6.61-63.94,11.77-76.72,6.61-12.81-5.15-10.96-30.15,0-37.51ZM1102.93,337.05c9.13-8.82,45.67-10.65,59.19,0,13.54,10.68,23.76,44.13,21.94,63.97-1.82,19.87-21.2,47.82-32.89,55.18-11.7,7.33-29.96,0-37.25-11.05-7.31-11.02-4.75-37.14-6.6-55.15-1.82-18.01-13.52-44.13-4.38-52.94Z"/>
+<path class="bs" stroke-width=".57" d="M383.85,103.23c9.13-6.07,47.15-10.11,60.3,5.5,13.15,15.63,20.46,72.99,18.64,88.25-1.82,15.26-20.46,7.53-29.59,3.32-9.13-4.24-10.61-23.910-25.210-28.690-14.630-4.780-52.070,3.120-62.490,0-10.410-3.120-7.310-14.350,0-18.760,7.310-4.410,37.450.540,43.850-7.730,6.400-8.250-14.630-35.820-5.490-41.890ZM493.47,108.72c11.89-10.11,65.79-10.11,76.75,0,10.96,10.11-2.93,47.82-10.96,60.68-8.05,12.86-27.23,16.55-37.28,16.55s-18.27-3.69-23.02-16.55c-4.75-12.86-17.36-50.57-5.49-60.68ZM627.21,67.92c8.76-7.73,60.3-8.28,85.51,0,25.21,8.28,69.06,40.09,65.76,49.62-3.3,9.56-65.05-4.58-85.51,7.73-20.46,12.31-22.65,53.32-37.25,66.17-14.63,12.89-42.03,16.55-50.42,11.05-8.42-5.53-9.13-29.44,0-44.13,9.13-14.72,51.14-29.06,54.81-44.13,3.64-15.09-41.66-38.6-32.89-46.33ZM831.09,108.72c32.53-12.48,116.93-11.57,144.7-3.29,27.77,8.28,14.26,26.46,21.91,52.94,7.68,26.46,30.33,88.22,24.13,105.89-6.23,17.64-50.05,10.28-61.38,0-11.35-10.31,12.78-50.02-6.6-61.76-19.35-11.77-79.28-9.56-109.61-8.85-30.31.74-61.75,15.46-72.33,13.26-10.61-2.2-1.11-10.11,8.76-26.49,9.87-16.35,17.9-59.19,50.42-71.7ZM1054.7,101.02c8.79-9.94,32.89,2.2,52.61,8.82,19.75,6.61,54.81,21.68,65.79,30.87,10.96,9.19,8.76,20.96,0,24.28-8.76,3.29-45.33-14.35-52.61-4.41-7.31,9.91,11.7,52.94,8.76,63.97-2.93,11.02-20.09,11.02-26.32,2.2-6.2-8.82-2.9-45.59-10.96-55.15-8.02-9.56-31.05,9.56-37.28-2.2-6.2-11.77-8.76-58.47,0-68.38ZM1230.1,120.87c10.96-7.36,42.37-2.58,65.76-6.61,23.39-4.04,60.3-18.38,74.55-17.64,14.23.72,21.54,12.86,10.96,22.05-10.61,9.19-49.34,26.46-74.55,33.1-25.21,6.61-63.94,11.77-76.72,6.61-12.81-5.15-10.96-30.15,0-37.51ZM1102.93,337.05c9.13-8.82,45.67-10.65,59.19,0,13.54,10.68,23.76,44.13,21.94,63.97-1.82,19.87-21.2,47.82-32.89,55.18-11.7,7.33-29.96,0-37.25-11.05-7.31-11.02-4.75-37.14-6.6-55.15-1.82-18.01-13.52-44.13-4.38-52.94Z"/>
+</g>
+<g id="Detalles">
+<g class="bf"><rect x="397.03" y="94.38" width="19.72" height="15.47" rx="1"/><rect x="364.13" y="158.37" width="15.34" height="15.44" rx="1"/><rect x="418.94" y="158.37" width="17.53" height="37.49" rx="1"/><rect x="512.1" y="109.84" width="19.75" height="60.65" rx="1"/><rect x="653.53" y="73.45" width="17.53" height="37.49" rx="1"/><rect x="708.34" y="106.52" width="16.42" height="15.47" rx="1"/><rect x="620.64" y="159.46" width="16.45" height="26.49" rx="1"/><rect x="890.28" y="112.04" width="19.75" height="59.56" rx="1"/><rect x="781.78" y="180.42" width="16.42" height="27.58" rx="1"/><rect x="983.45" y="160.58" width="17.56" height="28.67" rx="1"/><rect x="1049.24" y="97.7" width="17.53" height="48.54" rx="1"/><rect x="1091.98" y="140.71" width="17.53" height="37.52" rx="1"/><rect x="1221.34" y="94.38" width="32.86" height="17.67" rx="1"/><rect x="1368.2" y="187.04" width="32.89" height="17.67" rx="1"/><rect x="1096.36" y="232.28" width="28.51" height="22.05" rx="1"/><rect x="592.12" y="295.13" width="28.51" height="22.08" rx="1"/><rect x="849.73" y="359.13" width="19.72" height="74.99" rx="3.3"/><rect x="917.69" y="348.08" width="15.33" height="77.22" rx="3.3"/><rect x="712.72" y="434.13" width="19.72" height="66.17" rx="3.3"/></g>
+<path class="bs" stroke-width="1.13" d="M526.36,320.5h436.28M526.36,320.5v133.46M455.11,453.97l164.42,35.31v108.09M630.51,456.2v141.17M1001,312.8l106.31,284.57M1036.09,316.09l104.12,281.28M778.48,472.72h186.36v124.65M1233.37,315.01v282.36M1488.79,86.68h201.69q3.27,0,3.27,3.29v127.97q0,3.29-3.27,3.29h-201.69q-3.3,0-3.3-3.29v-127.97q0-3.29,3.3-3.29Z"/>
+<path class="bs" stroke-width=".57" d="M657.91,513.56h38.36M657.91,520.17h38.36M657.91,526.79h38.36M657.91,533.4h38.36M657.91,540.02h38.36M657.91,546.63h38.36M657.91,553.24h38.36M657.91,559.89h38.36M657.91,566.5h38.36M657.91,573.12h38.36M657.91,579.73h38.36M657.91,586.35h38.36M657.91,592.96h38.36M657.91,509.15v88.22M696.27,509.15v88.22"/>
+<circle class="bs" cx="824.5" cy="544.42" r="52.6" stroke-width="8.77"/>
+<g class="bs" stroke-width=".71"><circle cx="824.5" cy="544.42" r="32.9"/><circle cx="824.5" cy="544.42" r="15.34"/></g>
+<path class="bs" stroke-width=".34" d="M1490.99,97.7h197.31M1490.99,106.52h197.31M1490.99,115.34h197.31M1490.99,124.19h197.31M1490.99,133.01h197.31M1490.99,141.83h197.31M1490.99,150.65h197.31M1490.99,159.46h197.31M1490.99,168.28h197.31M1490.99,177.13h197.31M1490.99,185.95h197.31M1490.99,194.77h197.31M1490.99,203.59h197.31M1490.99,212.41h197.31"/>
+</g>
+<g id="Arboles" class="bs" stroke-width=".71">
+<circle cx="383.85" cy="381.18" r="46.04"/><circle cx="383.85" cy="381.18" r="25.32"/><circle cx="394.82" cy="480.46" r="54.82"/><circle cx="394.82" cy="480.46" r="30.15"/><circle cx="559.25" cy="555.45" r="50.42"/><circle cx="559.25" cy="555.45" r="27.73"/><circle cx="104.35" cy="535.61" r="32.89"/><circle cx="104.35" cy="535.61" r="16.09"/><circle cx="76.95" cy="436.33" r="28.5"/><circle cx="76.93" cy="436.33" r="15.68"/><circle cx="1326.57" cy="279.7" r="43.85"/><circle cx="1326.56" cy="279.7" r="24.12"/><circle cx="33.1" cy="70.13" r="24.12"/><circle cx="33.09" cy="70.13" r="13.27"/><circle cx="30.9" cy="158.38" r="19.73"/><circle cx="30.91" cy="158.38" r="10.86"/><circle cx="41.86" cy="456.2" r="24.12"/><circle cx="41.85" cy="456.2" r="13.27"/><circle cx="751.08" cy="363.54" r="19.72"/><circle cx="751.07" cy="363.54" r="10.84"/><circle cx="964.82" cy="390" r="17.54"/><circle cx="964.83" cy="390" r="9.65"/><circle cx="734.63" cy="456.2" r="13.15"/><circle cx="734.63" cy="456.2" r="7.23"/><circle cx="279.72" cy="522.38" r="19.73"/><circle cx="279.72" cy="522.38" r="10.86"/><circle cx="307.12" cy="401.02" r="17.54"/><circle cx="307.13" cy="401.02" r="9.65"/>
+</g>
+<g id="zona">
+<path id="zona-tinte" fill="#ea5c0f" d="M279.73,30.41h1148.76c0,79.59,0,159.17,0,238.76-59.56,15.19-119.12,30.39-178.67,45.58v282.62h-142.51c-35.44-92.4-70.87-184.81-106.31-277.21h-453.46v-53.69c-89.27.71-178.54,1.41-267.81,2.12.29-15.73.52-31.53.7-47.39.71-64.59.45-128.2-.7-190.79Z"/>
+<path id="zona-linea" fill="none" stroke="#ff5a01" stroke-width="2.6" stroke-linejoin="round" pathLength="1" d="M279.73,30.41c9.49.03,34.88.09,45.16.11,0,0,.75,0,.75,0,15.05.03,345.68,0,1102.85-.11v238.76c-59.56,15.19-119.12,30.39-178.67,45.58v282.62h-142.51c-35.44-92.4-70.87-184.81-106.31-277.21h-453.46v-53.69c-89.27.71-178.54,1.41-267.81,2.12.23-15.8.46-31.59.7-47.39-.23-63.6-.46-127.2-.7-190.79Z"/>
+</g>
+</svg></div>
 
 <script>
 (function () {
@@ -739,12 +1098,12 @@ var SCROLL_POR_HOJA = 0.7; // cuánto scroll (en pantallas) hace falta para pasa
    el orden cuenta el relato: el lugar, el jacarandá, la experiencia de la luz y el oasis; después, la identidad y la bitácora
    guia = la pregunta que responde cada capítulo */
 var SECCIONES = [
-  {nombre: 'Un lugar de paso',         guia: 'Por qué Plaza Australia',     imagen: 'src/seccion-1.jpg', sinTitulo: 'src/seccion-1-lamina.webp', color: '#b4abe7', texto: '#111', icono: '#fc571a', contenido: 'paso'},
-  {nombre: 'Del jacarandá al sistema', guia: 'De dónde salen las formas',   imagen: 'src/seccion-4.jpg', sinTitulo: 'src/seccion-4-lamina.webp', color: '#686b21', texto: '#fff', icono: '#b4abe7', contenido: 'sistema'},
-  {nombre: 'Pasar, quedarse, mirar',   guia: 'Qué hace el sol',             imagen: 'src/seccion-3.jpg', sinTitulo: 'src/seccion-3-lamina.webp', color: '#fc571a', texto: '#fff', icono: '#dadb2e', contenido: 'mirar'},
-  {nombre: 'El oasis',                 guia: 'Cómo cambia la plaza',        imagen: 'src/seccion-6.jpg', sinTitulo: 'src/seccion-6-lamina.webp', color: '#a7c1e6', texto: '#111', redondeada: true, icono: '#fc571a', contenido: 'flora'},
-  {nombre: 'Identidad y entrega',                                           imagen: 'src/seccion-2.jpg', sinTitulo: 'src/seccion-2-lamina.webp', color: '#dadb2e', texto: '#111', icono: '#686b21', contenido: 'entrega'},
-  {nombre: 'Bitácora digital',         guia: 'Cómo llegamos hasta acá',     imagen: 'src/seccion-5.jpg', sinTitulo: 'src/seccion-5-lamina.webp', color: '#54383d', texto: '#fff', icono: '#a7c1e6', contenido: 'bitacora'}
+  {nombre: 'La oportunidad',     guia: 'Por qué Plaza Australia',   sinTitulo: 'src/seccion-1-lamina.webp', color: '#d6b7e4', texto: '#111', contenido: 'oportunidad'},
+  {nombre: 'Oasis artificiales', guia: 'Qué es el oasis',   sinTitulo: 'src/seccion-3-lamina.webp', color: '#fc571a', texto: '#fff', contenido: 'idea'},
+  {nombre: 'El jacarandá',       guia: 'De dónde salen las formas', sinTitulo: 'src/seccion-4-lamina.webp', color: '#686b21', texto: '#fff', contenido: 'jacaranda'},
+  {nombre: 'Las piezas',         guia: 'Qué hacemos y por qué',     sinTitulo: 'src/seccion-5-lamina.webp', color: '#54383d', texto: '#fff', contenido: 'piezas'},
+  {nombre: 'La pradera',         guia: 'Flora nativa',              sinTitulo: 'src/seccion-6-lamina.webp', color: '#a7c1e6', texto: '#111', redondeada: true, contenido: 'pradera'},
+  {nombre: 'Identidad',          guia: 'El signo OA y los colores', sinTitulo: 'src/seccion-2-lamina.webp', color: '#dadb2e', texto: '#111', contenido: 'identidad'}
 ];
 
 /* ===== El oasis: flora nativa =====
@@ -943,7 +1302,7 @@ var rP = {x: 0, y: 0, w: 1, h: 1}, activoPlano = false, cerca = false, yCerca = 
 var conMouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 pista.textContent = conMouse ? 'Pasá el mouse para ver el render · clic para acercar' : 'Tocá el plano para acercarte';
 /* dónde cae el render dentro del plano (en píxeles del plano de 1456 × 813) */
-var RENDER_EN_PLANO = {x: 171, y: 161, w: 1051, h: 472};
+var RENDER_EN_PLANO = {x: 387.6, y: 157.3, w: 832.1, h: 326.8};
 var rR = {x: 0, y: 0, w: 1, h: 1};
 function medirPlano() {
   var pr = 1456 / 813, w = W, h = W / pr;
@@ -1897,7 +2256,7 @@ function mostrarFlor(i) {
   ficha.innerHTML = '';
   var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar ficha');
   x.addEventListener('click', ocultarFlor); ficha.appendChild(x);
-  ficha.appendChild(el('div', 'n', '(0' + (i + 1) + ') — ' + FLORA.length));
+  ficha.appendChild(el('div', 'n', 'Especie 0' + (i + 1) + ' de ' + FLORA.length));
   var foto = el('img', 'foto'); foto.src = f.foto; foto.alt = f.nombre; ficha.appendChild(foto);
   /* el nombre gigante de atrás cambia al de la especie, en su color */
   eco.className = 'fl-eco cambia';
@@ -1932,6 +2291,517 @@ function ocultarFlor(e) {
 
 
 /* Cada bloque de la sección abierta entra animado cuando llega a la vista */
+/* ===== Presentación: cada sección es una serie de diapositivas a pantalla completa =====
+   Colores de las fichas: naranja, lila, bordó y blanco con línea naranja; lima, oliva y celeste separan.
+   f = fondo, t = tinta, a = acento */
+var C = {naranja: '#ff5a01', lila: '#d6b7e4', bordo: '#55383c', blanco: '#fff', lima: '#d9db2e', oliva: '#696b22', celeste: '#a8c2e6'};
+var CAPITULO = {oportunidad: 'lila', idea: 'naranja', jacaranda: 'blanco', piezas: 'bordo', pradera: 'blanco', identidad: 'ficha'};
+var ESQUEMA = {
+  lila:    {f: C.lila, t: C.bordo, a: C.naranja},
+  naranja: {f: C.naranja, t: C.bordo, a: C.lila},
+  bordo:   {f: C.bordo, t: C.lila, a: C.naranja},
+  blanco:  {f: C.blanco, t: C.bordo, a: C.naranja},
+  ficha:   {f: C.blanco, t: C.naranja, a: C.bordo},
+  lima:    {f: C.lima, t: C.oliva, a: C.naranja},
+  oliva:   {f: C.oliva, t: C.lima, a: C.lila},
+  celeste: {f: C.celeste, t: C.bordo, a: C.naranja}
+};
+
+var PIEZAS = [
+  {id: 'flor', nombre: 'La flor', filas: ['La flor', 'La flor', 'La flor'], esquema: 'bordo',
+   texto: 'Inspirada en la floración de los jacarandás de la avenida Figueroa Alcorta, se compone de cinco hojas de chapa de acero. Sus calados retoman la forma de las hojas del jacarandá y filtran la luz solar.',
+   porque: 'Es el corazón del oasis: un lugar de sombra en el medio de la plaza, donde la luz que atraviesa los calados dibuja hojas sobre las gradas.',
+   renders: [['src/v3/flor-planta.webp', 'La flor vista desde arriba: cinco pétalos calados entre caminos lilas'], ['src/v3/flor-hojas.webp', 'Dos pétalos calados de cerca, con la sombra de las hojas en el piso'], ['src/v3/flor-planta-2.webp', 'La flor y las raíces lilas que salen de ella']],
+   datos: [['Pétalos', '5, de chapa de acero de 5 mm'], ['Calados', 'con forma de hoja de jacarandá'], ['Apoyo', '4 palos por pétalo'], ['Color', 'arena, sin brillo']],
+   fichas: [['src/v2/ficha-06.webp', 'F1.1 · Cómo está hecho un pétalo'], ['src/v2/ficha-07.webp', 'F1.2 · Vistas y medidas'], ['src/v2/ficha-11.webp', 'F1.3 · Uniones'], ['src/v2/ficha-12.webp', 'F1.4 · Encastres y bases']]},
+  {id: 'parasoles', nombre: 'Parasoles', filas: ['Parasoles', 'Parasoles', 'Parasoles'], esquema: 'lila',
+   texto: 'Los parasoles acompañan los recorridos de la plaza con una cubierta ondulada de chapa de acero. Sus calados retoman la forma de las hojas del jacarandá y dejan pasar la luz entre las zonas de sombra.',
+   porque: 'Llevan la sombra a los caminos: se puede frenar sin desviarse del recorrido de todos los días.',
+   renders: [['src/v3/parasol.webp', 'El parasol ondulado sobre las gradas y los canteros'], ['src/v3/parasol-largo.webp', 'La cubierta calada acompaña el recorrido'], ['src/v3/parasol-2.webp', 'Sombra de hojas bajo el parasol']],
+   datos: [['Cubierta', 'paneles de aluminio de 10 cm, ondulados'], ['Estructura', 'una viga de punta a punta'], ['Apoyo', '12 palos de acero'], ['Base', 'bloques de hormigón enterrados']],
+   fichas: [['src/v2/ficha-17.webp', 'P2.1 · Cómo está hecho'], ['src/v2/ficha-18.webp', 'P2.2 · Vistas y medidas'], ['src/v2/ficha-19.webp', 'P2.3 · Uniones'], ['src/v2/ficha-20.webp', 'P2.4 · Encastres y bases']]},
+  {id: 'gradas', nombre: 'Gradas', filas: ['Gradas', 'Gradas', 'Gradas'], esquema: 'naranja',
+   texto: 'Las gradas siguen las curvas dibujadas en el piso de la plaza. Sus bordes de cemento se elevan a distintas alturas para formar asientos y, al mismo tiempo, delimitar canteros donde crecen praderas de flora nativa.',
+   porque: 'Son asiento y cantero a la vez: un solo gesto da lugar para quedarse y lugar para la pradera.',
+   renders: [['src/v3/gradas-gente.webp', 'Gente sentada en las gradas bajo el parasol'], ['src/v3/grada.webp', 'Las gradas suben del piso junto a un palo del parasol'], ['src/v3/gradas-gente-2.webp', 'Las gradas con flora nativa y gente conversando']],
+   datos: [['Grada', '17 × 7,5 m'], ['Escalones', '3: a 25, 50 y 75 cm'], ['Cantero', 'tierra y plantas bajas en el centro'], ['Material', 'hormigón que nace del piso']],
+   fichas: [['src/v2/ficha-30.webp', 'G3 · Grada'], ['src/v2/ficha-31.webp', 'G4 · Grada lineal']]},
+  {id: 'bancos', nombre: 'Bancos', filas: ['Bancos', 'Bancos', 'Bancos'], esquema: 'blanco',
+   texto: 'Nacen de la imagen de los pétalos de jacarandá que caen sobre la vereda. Cada pieza retoma esa curvatura en un asiento de cemento que se eleva desde el piso y se prolonga en un respaldo inclinado para descansar.',
+   porque: 'Están donde empieza la pausa, al bajar del puente: un primer lugar para sentarse sin salir del camino.',
+   renders: [['src/v3/bancos.webp', 'Tres bancos con forma de pétalo y gente sentada'], ['src/v3/banco-sentada.webp', 'Una persona sentada en un banco semilla'], ['src/v3/banco-celu.webp', 'Una persona junto a un banco, sobre la línea lila']],
+   datos: [['Modelos', 'Gota y Medialuna'], ['Medida', '2,20 × 2,30 m'], ['Asiento', 'a 34 cm; respaldo hasta 68 cm'], ['Material', 'hormigón color arena']],
+   fichas: [['src/v2/ficha-24.webp', 'B5.1 · Banco Gota'], ['src/v2/ficha-25.webp', 'B5.2 · Banco Medialuna']]},
+  {id: 'raices', nombre: 'Las raíces', filas: ['Las raíces', 'Las raíces', 'Las raíces'], esquema: 'lila',
+   texto: 'Las raíces del jacarandá inspiran el dibujo del piso. Desde la bajada del puente, las líneas se ramifican y trazan los distintos caminos que atraviesan la plaza.',
+   porque: 'Ordenan el paso: siguen los recorridos que la gente ya hace y llevan, sin carteles, hacia la flor, las gradas y los bancos.',
+   renders: [['src/v3/raices-planta.webp', 'Las líneas lilas rodean un cantero de pasto'], ['src/v3/raices.webp', 'Las líneas del piso se abren como raíces'], ['src/v3/raices-cantero.webp', 'Un cantero rodeado por las líneas lilas']],
+   datos: [['Piso', 'líneas lilas sobre hormigón'], ['Origen', 'la bajada del puente'], ['Lleva a', 'la flor, las gradas y el subte']],
+   fichas: []},
+  {id: 'tachos', nombre: 'Tachos', filas: ['Tachos', 'Tachos', 'Tachos'], esquema: 'bordo',
+   texto: 'El cesto se abre en dos bocas curvas que evocan pétalos de jacarandá. El verde y el lila del interior, junto con los pictogramas del frente, permiten identificar dónde depositar cada tipo de residuo.',
+   porque: 'Si la gente se queda, la plaza necesita cuidarse: separar residuos es parte de habitarla.',
+   renders: [['src/v3/tacho.webp', 'Una persona tira un residuo en el cesto pétalo'], ['src/v3/tacho-2.webp', 'El cesto pétalo junto a las gradas']],
+   datos: [['Medidas', '82 × 50 × 90 cm'], ['Baldes', '2, de 28 litros, se sacan para vaciar'], ['Carcasa', '2 chapas de 3 mm, borde sin filo']],
+   fichas: [['src/v2/ficha-36.webp', 'C6 · Cesto doble pétalo']]},
+  {id: 'senaletica', nombre: 'Señalética', filas: ['Señalética', 'Señalética', 'Señalética'], esquema: 'naranja',
+   texto: 'Al bajar del puente, un mapa presenta el oasis y orienta el recorrido. En cada cantero, un cartel identifica la especie y un código QR permite conocerla en detalle.',
+   porque: 'Cuenta el oasis: dónde está cada cosa y qué flor crece en cada cantero.',
+   renders: [['src/v3/cartel-mapa.webp', 'Una persona mira el mapa de la plaza en el cartel'], ['src/v3/qr-cortaderita.webp', 'Escanea el QR del cartel de la cortaderita'], ['src/v3/cartel.webp', 'El cartel principal con el mapa y los lugares numerados']],
+   datos: [['Cartel principal', '1,20 × 1,40 m, inclinado 30°'], ['Herbario', '30 × 50 cm, inclinado 20°'], ['Material', 'chapa de acero de 6 mm'], ['QR', 'lleva a la ficha de cada flor']],
+   fichas: [['src/v2/ficha-45.webp', 'S8 · Cartel principal'], ['src/v2/ficha-44.webp', 'H7 · Herbario']]}
+];
+
+var ESPECIES = [
+  {n: 1, nombre: 'Verbena de Bs. As.', cientifico: 'Verbena bonariensis', lam: 'src/flora/planta-1.webp', familia: 'Verbenaceae', tipo: 'Herbácea perenne', altura: '1,00 – 2,00 m', flor: 'Primavera – otoño', meses: [[1, 4], [10, 12]]},
+  {n: 2, nombre: 'Salvia azul', cientifico: 'Salvia guaranitica', lam: 'src/flora/planta-2.webp', familia: 'Lamiaceae', tipo: 'Herbácea perenne', altura: '0,40 – 0,90 m', flor: 'Primavera – otoño', meses: [[1, 5], [10, 12]]},
+  {n: 3, nombre: 'Cortaderita', cientifico: 'Melica macra', lam: 'src/flora/planta-4.webp', familia: 'Poaceae', tipo: 'Gramínea perenne', altura: '0,60 – 1,20 m', flor: 'Primavera – verano', meses: [[1, 3], [9, 12]]},
+  {n: 4, nombre: 'Flechilla fina', cientifico: 'Nassella tenuissima', lam: 'src/flora/planta-3.webp', familia: 'Poaceae', tipo: 'Gramínea perenne', altura: '0,30 – 0,60 m', flor: 'Primavera – verano', meses: [[1, 2], [10, 12]]},
+  {n: 5, nombre: 'Lantana rastrera', cientifico: 'Lantana montevidensis', lam: 'src/flora/planta-5.webp', familia: 'Verbenaceae', tipo: 'Arbusto perenne', altura: '0,30 – 0,60 m', flor: 'Primavera – otoño', meses: [[1, 4], [10, 12]]}
+];
+
+var TODAS_LAS_FICHAS = [];
+PIEZAS.forEach(function (p) { p.fichas.forEach(function (f) { TODAS_LAS_FICHAS.push(f); }); });
+
+var DIAPOS = {
+  oportunidad: [
+    {t: 'portada', e: 'lila', n: '1', titulo: ['La', 'oportunidad'], bajada: 'Plaza Australia, junto a la Facultad de Derecho.'},
+    {t: 'bloque', e: 'lila', texto: 'Plaza Australia, un umbral urbano de alto tránsito pero poco aprovechado, presenta la oportunidad de sumar nuevos espacios de encuentro, espera y contemplación. La cercanía con la Floralis, la flora nativa y la luz solar como materia de diseño permiten resignificar este territorio, enriquecer la experiencia cotidiana e invitar a habitarlo de nuevas maneras.'},
+    {t: 'mapa', e: 'lila', etiqueta: 'La plaza hoy',
+     texto: 'En naranja, los sectores que tomamos para crear lugares de sombra y encuentro.'},
+    {t: 'cierre', e: 'bordo', texto: 'Ahí proponemos un oasis en medio del paso.'}
+  ],
+  idea: [
+    {t: 'portada', e: 'naranja', n: '2', titulo: ['Oasis', 'artificiales'], bajada: 'Lugares de sombra y encuentro en medio del paso.'},
+    {t: 'frase', e: 'bordo', texto: 'Un sistema de intervenciones que usa la luz solar como materia de diseño',
+     bajo: 'Piezas que dan sombra, invitan a sentarse y dejan pasar la luz por calados con forma de hoja.'},
+    {t: 'foto', e: 'bordo', img: 'src/v3/luz-piso.webp', alt: 'Sombras de hojas sobre el piso y una línea lila', pie: 'La luz atraviesa los calados y dibuja hojas en el piso.', pantalla: true},
+    {t: 'datos', e: 'lila', titulo: 'El oasis en números',
+     items: [{v: 7, u: '', l: 'piezas que forman un mismo sistema'}, {v: 5, u: '', l: 'pétalos de acero en la flor central'}, {v: 110, u: '', l: 'chapas caladas con forma de hoja'}, {v: 55, u: ' m', l: 'de parasoles que acompañan los caminos'}]},
+    {t: 'apilado', e: 'blanco', filasTexto: ['Sombra', 'Pausa', 'Encuentro', 'Luz', 'Flora'], acentos: [3],
+     texto: 'Cada pieza cumple una función: <b>dar sombra, ofrecer dónde sentarse, ordenar el paso o mostrar la flora nativa</b>. Juntas arman el oasis.'},
+    {t: 'cierre', e: 'naranja', texto: 'Todas las formas salen de un mismo árbol.'}
+  ],
+  jacaranda: [
+    {t: 'portada', e: 'lima', n: '3', titulo: ['El', 'jacarandá'], bajada: 'El punto de partida del diseño.'},
+    {t: 'frase', e: 'lila', texto: 'Un árbol de la avenida', bajo: 'Los jacarandás de Figueroa Alcorta son el punto de partida: su floración da forma a la pieza central y sus hojas, a los calados que filtran la luz.'},
+    {t: 'jacaranda', e: 'blanco'},
+    {t: 'mapeo', e: 'bordo', etiqueta: 'Su crecimiento guía el recorrido',
+     items: [{ic: 'src/kit/jacaranda-6.svg', de: 'La semilla', a: 'El acceso', d: 'Un lugar contenido al bajar del puente.', e: 'naranja'},
+             {ic: 'src/kit/jacaranda-2.svg', de: 'Las raíces', a: 'Los caminos', d: 'Líneas que se ramifican por la plaza.', e: 'lila'},
+             {ic: 'src/kit/jacaranda-8.svg', de: 'La flor', a: 'El centro', d: 'Un espacio que se abre en pétalos.', e: 'bordo'},
+             {ic: 'src/kit/jacaranda-3.svg', de: 'La hoja', a: 'Los calados', d: 'Aberturas que filtran el sol.', e: 'lima'}]},
+    {t: 'foto', e: 'bordo', img: 'src/v3/aerea.webp', alt: 'Vista aérea de toda la plaza con la flor, los parasoles, las gradas y los caminos lilas', pie: 'El oasis completo: la flor al centro, los parasoles sobre los caminos y las raíces que lo atraviesan.', pantalla: true},
+    {t: 'cierre', e: 'lima', texto: 'Del árbol salen las formas; de las formas, las piezas.'}
+  ],
+  piezas: [
+    {t: 'portada', e: 'bordo', n: '4', titulo: ['El oasis', 'pieza a pieza'], bajada: 'Qué vamos a hacer y por qué cada pieza.'},
+    {t: 'indice', e: 'lila', etiqueta: 'Siete piezas, un mismo sistema'},
+    {t: 'piezas'},
+    {t: 'cierre', e: 'bordo', texto: 'Y entre las piezas, lo que hace que el oasis esté vivo: la pradera.'}
+  ],
+  pradera: [
+    {t: 'portada', e: 'celeste', n: '5', titulo: ['La', 'pradera'], bajada: 'Flora nativa en el camino de todos los días.'},
+    {t: 'foto', e: 'blanco', img: 'src/v3/cantero.webp', alt: 'Render de un cantero con salvias, pastos y su cartel, junto a las gradas', pie: 'Canteros de especies nativas entre las gradas y los caminos.', pantalla: true},
+    {t: 'praderaviva', e: 'blanco'},
+    {t: 'foto', e: 'blanco', img: 'src/v3/qr-verbena.webp', alt: 'Una persona escanea el QR del cartel y ve la ficha de la verbena en el celular', pie: 'Escaneás el cartel y aparece la ficha de la especie.', pantalla: true},
+    {t: 'cierre', e: 'celeste', texto: 'Cada cantero tiene su cartel con QR: escaneás y conocés la flor.'}
+  ],
+  identidad: [
+    {t: 'portada', e: 'ficha', n: '6', titulo: ['Identidad'], bajada: 'Cómo se ve y se cuenta el oasis.'},
+    {t: 'oajuego', e: 'bordo', etiqueta: 'OA en todas sus formas', texto: 'Pasá para verlos →'},
+    {t: 'foto', e: 'blanco', img: 'src/v3/cartel-plaza.webp', alt: 'El cartel de Plaza Australia con el signo OA y el mapa', pie: 'El signo y la paleta, aplicados en la señalética.', pantalla: true},
+    {t: 'paleta', e: 'blanco', etiqueta: 'Paleta'},
+    {t: 'iconos', e: 'lila', etiqueta: 'Íconos', texto: 'Cada ícono sale de una parte del jacarandá: árbol, hoja, flor y fruto.'},
+    {t: 'cierre', e: 'bordo', texto: 'Un lugar donde el recorrido de todos los días se vuelve una experiencia.', ultimo: true}
+  ]
+};
+
+/* El signo OA en todas sus formas: imagen, color de fondo y color de texto que mejor se lee encima */
+var OA_JUEGO = [
+  ['src/oa-juego/oa-01.webp', '#9fbfe5', '#55383c'],
+  ['src/oa-juego/oa-02.webp', '#ff5a01', '#55383c'],
+  ['src/oa-juego/oa-03.webp', '#dcb6e7', '#55383c'],
+  ['src/oa-juego/oa-04.webp', '#d9db2f', '#55383c'],
+  ['src/oa-juego/oa-05.webp', '#9fbfe5', '#55383c'],
+  ['src/oa-juego/oa-06.webp', '#d6b7e3', '#55383c'],
+  ['src/oa-juego/oa-07.webp', '#d9db2f', '#55383c'],
+  ['src/oa-juego/oa-08.webp', '#52393c', '#ffffff'],
+  ['src/oa-juego/oa-09.webp', '#d9db2f', '#55383c'],
+  ['src/oa-juego/oa-10.webp', '#ff5a01', '#55383c'],
+  ['src/oa-juego/oa-11.webp', '#52393c', '#ffffff'],
+  ['src/oa-juego/oa-12.webp', '#d9da00', '#55383c', true],
+  ['src/oa-juego/oa-13.webp', '#5a353c', '#ffffff'],
+  ['src/oa-juego/oa-14.webp', '#52393c', '#ffffff'],
+  ['src/oa-juego/oa-15.webp', '#9fbfe5', '#55383c'],
+  ['src/oa-juego/oa-16.webp', '#ff5a01', '#55383c'],
+  ['src/oa-juego/oa-17.webp', '#696a2e', '#ffffff'],
+  ['src/oa-juego/oa-18.webp', '#96c0e8', '#55383c'],
+  ['src/oa-juego/oa-19.webp', '#96c0e8', '#55383c', true],
+  ['src/oa-juego/oa-20.webp', '#ff4900', '#ffffff', true]
+];
+
+function dvHtml(e, html) { e.innerHTML = html; return e; }
+function dvEsq(nodo, nombre) {
+  if (!ESQUEMA[nombre]) nombre = 'blanco';
+  nodo.classList.add('e-' + nombre);   /* los colores van por clase (no en línea): así Chrome no reusa el color de otra diapositiva */
+  return ESQUEMA[nombre];
+}
+function dvImg(src, alt, clase) { var i = el('img', clase); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; return i; }
+var dvVisor = null, dvVisorLista = [], dvVisorI = 0;
+function dvVerFicha(lista, i) {
+  dvVisorLista = lista; dvVisorI = i;
+  if (!dvVisor) {
+    dvVisor = el('div', 'dv-visor'); dvVisor.setAttribute('role', 'dialog'); dvVisor.setAttribute('aria-modal', 'true'); dvVisor.setAttribute('aria-label', 'Ficha técnica');
+    var img = el('img'); dvVisor.appendChild(img);
+    var ant = el('button', 'pasar ant', '←'), sig = el('button', 'pasar sig', '→');
+    ant.type = sig.type = 'button'; ant.setAttribute('aria-label', 'Ficha anterior'); sig.setAttribute('aria-label', 'Ficha siguiente');
+    ant.addEventListener('click', function (ev) { ev.stopPropagation(); dvPasar(-1); });
+    sig.addEventListener('click', function (ev) { ev.stopPropagation(); dvPasar(1); });
+    dvVisor.appendChild(ant); dvVisor.appendChild(sig);
+    dvVisor.addEventListener('click', function () { dvVisor.classList.remove('abierto'); });
+    abierta.appendChild(dvVisor);
+    window.addEventListener('keydown', function (ev) {
+      if (!dvVisor.classList.contains('abierto')) return;
+      if (ev.key === 'ArrowRight') dvPasar(1); else if (ev.key === 'ArrowLeft') dvPasar(-1); else if (ev.key === 'Escape') { ev.stopImmediatePropagation(); dvVisor.classList.remove('abierto'); }
+    }, true);
+  }
+  dvPasar(0);
+  dvVisor.classList.add('abierto');
+}
+function dvPasar(d) {
+  dvVisorI = (dvVisorI + d + dvVisorLista.length) % dvVisorLista.length;
+  var img = dvVisor.querySelector('img'), f = dvVisorLista[dvVisorI];
+  img.src = f[0]; img.alt = f[1];
+  dvVisor.querySelector('.ant').style.display = dvVisor.querySelector('.sig').style.display = dvVisorLista.length > 1 ? '' : 'none';
+}
+function dvMeses(m) { var si = []; m.forEach(function (r) { for (var k = r[0]; k <= r[1]; k++) si.push(k); }); return si; }
+
+function dvDiapo(d, clave, numSeccion, k) {
+  var s = el('section', 'dv dv-' + d.t);
+  var esq = dvEsq(s, d.e || 'blanco');
+  if (d.t !== 'foto' && k === 0) {
+    var marca = el('div', 'marca'); marca.innerHTML = '<span>Buenos Aires</span><span>Oasis Artificiales</span><span>Plaza Australia</span>'; s.appendChild(marca);
+  }
+  if (d.t === 'portada') {
+    var cu = el('div', 'cuerpo');
+    cu.appendChild(el('div', 'num', String(d.n).padStart(2, '0')));
+    var h = el('h2'); d.titulo.forEach(function (t) { h.appendChild(el('span', '', t)); }); cu.appendChild(h);
+    s.appendChild(cu);
+    if (d.bajada) s.appendChild(el('p', 'dv-texto bajada', d.bajada));
+    if (k === 0) h.id = clave + '-titulo';
+  } else if (d.t === 'apilado') {
+    if (d.invertido) s.classList.add('invertido');
+    var g = el('div', 'dv-apilado' + (d.invertido ? ' invertido' : '')); s.className = 'dv dv-apilado' + (d.invertido ? ' invertido' : '');
+    var filas = el('div', 'filas'); filas.setAttribute('aria-hidden', 'true');
+    var lista = d.filasTexto || Array.apply(null, Array(d.filas)).map(function () { return d.palabra; });
+    lista.forEach(function (t, i) { var sp = el('span', (d.acentos || []).indexOf(i) > -1 ? 'acento' : '', t); sp.style.setProperty('--i', i); filas.appendChild(sp); });
+    s.appendChild(filas);
+    var tx = dvHtml(el('p', 'dv-texto'), d.texto); s.appendChild(tx);
+    var oculto = el('h3', '', d.palabra || lista.join(', ')); oculto.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; s.appendChild(oculto);
+  } else if (d.t === 'bloque') {
+    if (d.titulo) s.appendChild(el('h3', 'tx-titulo', d.titulo));
+    s.appendChild(el('p', 'tx-cuerpo', d.texto));
+  } else if (d.t === 'frase') {
+    var p = el('p');
+    if (d.parentesis) { p.appendChild(el('span', 'par', '( ')); p.appendChild(document.createTextNode(d.texto)); p.appendChild(el('span', 'par', ' (')); }
+    else p.textContent = d.texto;
+    s.appendChild(p);
+    if (d.bajo) s.appendChild(el('small', '', d.bajo));
+  } else if (d.t === 'datos') {
+    s.appendChild(el('h3', '', d.titulo));
+    var gr = el('div', 'grilla');
+    d.items.forEach(function (it) {
+      var c = el('div', 'dv-dato'), v = el('div', 'v'); v.setAttribute('data-hasta', it.v); v.innerHTML = '0<small>' + it.u + '</small>';
+      c.appendChild(v); c.appendChild(el('div', 'l', it.l)); gr.appendChild(c);
+    });
+    s.appendChild(gr);
+  } else if (d.t === 'umbral') {
+    s.appendChild(el('h3', '', d.titulo));
+    var ba = el('div', 'barras');
+    d.barras.forEach(function (b, i) {
+      var f = el('div', 'dv-barra'); f.style.setProperty('--i', i);
+      f.appendChild(dvHtml(el('div', 'tit'), '<span>' + b.l + '</span><span>Subte → calle</span>'));
+      var pi = el('div', 'pista'); pi.appendChild(el('div', 'llena')); pi.appendChild(dvHtml(el('div', 'extremos'), '<span>' + b.de + '</span><span>' + b.a + '</span>'));
+      f.appendChild(pi); ba.appendChild(f);
+    });
+    s.appendChild(ba);
+    s.appendChild(el('p', 'dv-texto chico', d.texto));
+  } else if (d.t === 'foto') {
+    s.className = 'dv dv-foto' + (d.pantalla ? ' pantalla' : ' marco');
+    var fig = el('figure'); fig.appendChild(dvImg(d.img, d.alt)); if (d.pie) fig.appendChild(el('figcaption', '', d.pie)); s.appendChild(fig);
+  } else if (d.t === 'dupla') {
+    if (d.invertido) s.classList.add('invertido');
+    var par = el('div', 'par'), lt = el('div'), li = el('div', 'lado-img');
+    var h3 = el('h3'); d.titulo.forEach(function (t) { h3.appendChild(el('span', '', t)); }); lt.appendChild(h3);
+    lt.appendChild(dvHtml(el('p', 'dv-texto chico'), d.texto));
+    li.appendChild(dvImg(d.img, d.alt)); par.appendChild(lt); par.appendChild(li); s.appendChild(par);
+  } else if (d.t === 'mapa') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    s.appendChild(el('p', 'dv-texto', d.texto));
+    var lm = el('div', 'lienzo-mapa');
+    var orig = document.getElementById('intro-mapa');
+    if (orig) {
+      var cl = orig.cloneNode(true); cl.removeAttribute('id'); cl.setAttribute('viewBox', '230 0 1250 601'); cl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      cl.setAttribute('role', 'img'); cl.setAttribute('aria-label', 'Mapa de Plaza Australia con la zona de intervención marcada en naranja');
+      var zt = cl.querySelector('#zona-tinte'), zl = cl.querySelector('#zona-linea');
+      if (zt) { zt.removeAttribute('id'); zt.setAttribute('class', 'zt'); }
+      if (zl) { zl.removeAttribute('id'); zl.setAttribute('class', 'zl'); }
+      lm.appendChild(cl);
+    }
+    s.appendChild(lm);
+    s.appendChild(dvHtml(el('div', 'leyenda'), '<span><i style="--c:#ea5c0f"></i>Zona de intervención</span><span><i style="--c:#d6b7e4"></i>Veredas y plaza</span><span><i style="--c:#55383c"></i>Calles y estacionamiento</span>'));
+  } else if (d.t === 'verbos') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    var vl = el('div', 'lista');
+    d.items.forEach(function (it) { var r = el('div', 'dv-verbo'); r.appendChild(el('div', 'p', it.p)); r.appendChild(el('div', 'd', it.d)); vl.appendChild(r); });
+    s.appendChild(vl);
+  } else if (d.t === 'cita') {
+    var tres = el('div', 'tres');
+    d.citas.forEach(function (c) { var w = el('div'); w.appendChild(el('blockquote', '', c.texto)); w.appendChild(el('cite', '', c.quien)); tres.appendChild(w); });
+    s.appendChild(el('div', 'etiqueta', 'Testimonios'));
+    s.appendChild(tres);
+  } else if (d.t === 'jacaranda') {
+    s.className = 'dv dv-jaca alto'; s.style.padding = '0'; s.style.display = 'block';
+    armarEscenaJacaranda(s);
+  } else if (d.t === 'mapeo') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    s.appendChild(el('h3', '', 'Del árbol a la plaza')).style.fontSize = 'clamp(40px,5.6vw,100px)';
+    var mg = el('div', 'grilla');
+    d.items.forEach(function (it) {
+      var t = el('div', 'dv-tarjeta'), q = ESQUEMA[it.e];
+      t.style.setProperty('--cf', q.f); t.style.setProperty('--ct', q.t); t.style.setProperty('--ci', q.a); t.style.setProperty('--ic', 'url("' + it.ic + '")');
+      t.appendChild(el('div', 'ic')); t.appendChild(el('div', 'de', it.de + ' →')); t.appendChild(el('div', 'a', it.a)); t.appendChild(el('div', 'd', it.d));
+      mg.appendChild(t);
+    });
+    s.appendChild(mg);
+  } else if (d.t === 'indice') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    var ps = el('div', 'pastillas');
+    var col = [['naranja', C.naranja, C.bordo], ['lila', C.lila, C.bordo], ['blanco', C.blanco, C.naranja], ['lima', C.lima, C.oliva], ['naranja', C.naranja, C.lila], ['blanco', C.blanco, C.bordo], ['celeste', C.celeste, C.bordo]];
+    PIEZAS.forEach(function (p, i) {
+      var b = el('button', 'dv-pastilla'); b.type = 'button'; b.style.setProperty('--i', i);
+      b.style.setProperty('--pc', col[i % col.length][1]); b.style.setProperty('--pt', col[i % col.length][2]);
+      b.appendChild(document.createTextNode(p.nombre)); b.appendChild(el('small', '', '0' + (i + 1)));
+      b.addEventListener('click', function () { var dest = document.getElementById('pieza-' + p.id); if (dest) contenido.scrollTo({top: dest.offsetTop - 50, behavior: 'smooth'}); });
+      ps.appendChild(b);
+    });
+    s.appendChild(ps);
+  } else if (d.t === 'praderaviva') {
+    s.style.setProperty('--acento', 'var(--t)'); s.style.setProperty('--fondo', 'var(--f)');
+    s.appendChild(el('h3', 'pr-tit', 'La pradera viva')); s.appendChild(el('p', 'dv-texto chico pr-bajo', W <= 720 ? 'Deslizá y tocá cada planta.' : 'Tocá la pradera para conocer cada especie.'));
+    var esc2 = el('div', 'fl-escena');
+    eco = el('div', 'fl-eco', 'Pastizal pampeano'); eco.setAttribute('aria-hidden', 'true'); esc2.appendChild(eco);
+    pradera = el('figure', 'pradera'); puntos = [];
+    var pim = el('img'); pim.src = 'src/flora/pradera.webp'; pim.alt = 'Pradera de flora nativa'; pim.width = 1448; pim.height = 492; pradera.appendChild(pim);
+    FLORA.forEach(function (f, i) {
+      var b = el('button', 'punto'); b.type = 'button'; b.style.left = f.x + '%'; b.style.top = f.y + '%'; b.setAttribute('aria-label', f.nombre);
+      b.addEventListener('click', function (e) { e.stopPropagation(); mostrarFlor(i); }); pradera.appendChild(b); puntos.push(b);
+    });
+    ficha = el('div', 'ficha'); ficha.setAttribute('role', 'region'); ficha.setAttribute('aria-live', 'polite'); pradera.appendChild(ficha);
+    ficha.addEventListener('click', function (e) { e.stopPropagation(); });
+    pradera.addEventListener('click', function (e) {
+      var r = pradera.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, mejor = 0, dist = 1e9;
+      FLORA.forEach(function (f, i) { var dd = Math.pow(f.x - x, 2) + Math.pow((f.y - y) * r.height / r.width, 2); if (dd < dist) { dist = dd; mejor = i; } });
+      mostrarFlor(mejor);
+    });
+    var pm = el('div', 'pradera-marco'); pm.appendChild(pradera); esc2.appendChild(pm); s.appendChild(esc2);
+    s.appendChild(el('h3', 'pr-tit dos', 'Calendario de floración'));
+    s.appendChild(el('p', 'dv-texto chico', FLORACION_TEXTO));
+    var cal2 = el('section', 'floracion'), tabla = el('div', 'tabla'), grilla = el('div', 'tabla-grilla');
+    grilla.appendChild(el('div', 'vacio'));
+    MESES.forEach(function (m, k2) { grilla.appendChild(el('div', FLORA.some(function (f) { return enFlor(f, k2 + 1); }) ? 'mes' : 'mes frio', m)); });
+    FLORA.forEach(function (f, i) {
+      var fila = el('div', 'fila'), n = el('div', 'nombre'), mini = el('img'); mini.src = f.foto; mini.alt = ''; n.appendChild(mini);
+      var nt = el('span', '', f.nombre); nt.appendChild(el('small', '', f.cientifico)); n.appendChild(nt); n.style.gridRow = (i + 2); fila.appendChild(n);
+      for (var m = 1; m <= 12; m++) { var c = el('div', 'celda'); c.style.gridRow = (i + 2); c.style.gridColumn = (m + 1); fila.appendChild(c); }
+      f.meses.forEach(function (rango) { var b = el('div', 'barra-flor'); b.style.background = 'var(--t)'; b.style.gridRow = (i + 2); b.style.gridColumn = (rango[0] + 1) + ' / ' + (rango[1] + 2); fila.appendChild(b); });
+      fila.addEventListener('click', function () { pradera.scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(function () { mostrarFlor(i); }, 350); });
+      grilla.appendChild(fila);
+    });
+    tabla.appendChild(grilla); cal2.appendChild(tabla); s.appendChild(cal2);
+  } else if (d.t === 'herbario') {
+    s.appendChild(el('div', 'etiqueta', 'Colección botánica · 5 especies'));
+    var hg = el('div', 'grilla'), mes = new Date().getMonth() + 1;
+    ESPECIES.forEach(function (sp) {
+      var c = el('article', 'dv-especie'), lam = el('div', 'lam'); lam.appendChild(dvImg(sp.lam, 'Ilustración de ' + sp.nombre)); c.appendChild(lam);
+      var inf = el('div', 'info'); inf.appendChild(el('div', 'n', 'Especie Nº' + sp.n)); inf.appendChild(el('h4', '', sp.nombre)); inf.appendChild(el('div', 'cien', sp.cientifico));
+      var dl = el('dl'); [['Familia', sp.familia], ['Tipo', sp.tipo], ['Altura', sp.altura], ['Floración', sp.flor]].forEach(function (r) { dl.appendChild(el('dt', '', r[0])); dl.appendChild(el('dd', '', r[1])); });
+      inf.appendChild(dl);
+      var cal = el('div', 'cal'), si = dvMeses(sp.meses); cal.setAttribute('aria-label', 'Florece: ' + sp.flor);
+      MESES.forEach(function (m, i) { var ii = el('i', si.indexOf(i + 1) > -1 ? 'si' : '', m.charAt(0)); if (i + 1 === mes) ii.style.outline = '2px solid ' + C.bordo; cal.appendChild(ii); });
+      inf.appendChild(cal); c.appendChild(inf); hg.appendChild(c);
+    });
+    s.appendChild(hg);
+  } else if (d.t === 'fichas') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    s.appendChild(el('h3', '', d.titulo)).style.fontSize = 'clamp(40px,5.6vw,100px)';
+    s.appendChild(el('p', 'dv-texto chico', d.texto)).style.marginTop = '14px';
+    var fg = el('div', 'grilla');
+    TODAS_LAS_FICHAS.forEach(function (f, i) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ver en grande: ' + f[1]);
+      b.appendChild(dvImg(f[0], f[1])); b.appendChild(el('span', '', f[1]));
+      b.addEventListener('click', function () { dvVerFicha(TODAS_LAS_FICHAS, i); }); fg.appendChild(b);
+    });
+    s.appendChild(fg);
+  } else if (d.t === 'oajuego') {
+    var cab = el('div', 'oj-cab');
+    cab.appendChild(el('div', 'etiqueta', d.etiqueta)); cab.appendChild(dvHtml(el('p', 'dv-texto'), d.texto));
+    s.appendChild(cab);
+    var esc = el('div', 'oj-escena'), tarjeta = el('button', 'oj-tarjeta'); tarjeta.type = 'button';
+    tarjeta.setAttribute('aria-label', 'Siguiente combinación del signo OA');
+    var im1 = dvImg(OA_JUEGO[0][0], 'Signo OA', 'oj-img'); tarjeta.appendChild(im1);
+    var ant = el('button', 'oj-flecha ant', '←'), sig = el('button', 'oj-flecha sig', '→');
+    ant.type = sig.type = 'button'; ant.setAttribute('aria-label', 'Combinación anterior'); sig.setAttribute('aria-label', 'Combinación siguiente');
+    esc.appendChild(ant); esc.appendChild(tarjeta); esc.appendChild(sig); s.appendChild(esc);
+    var cuenta = el('div', 'oj-cuenta'); s.appendChild(cuenta);
+    var tira = el('div', 'oj-tira'), minis = [];
+    OA_JUEGO.forEach(function (o, i) {
+      var m = el('button', 'oj-mini'); m.type = 'button'; m.setAttribute('aria-label', 'Combinación ' + (i + 1));
+      m.appendChild(dvImg(o[0], '')); m.addEventListener('click', function () { ojIr(i, i > ojI ? 1 : -1); });
+      tira.appendChild(m); minis.push(m);
+    });
+    s.appendChild(tira);
+    var ojI = 0;
+    function ojIr(i, dir) {
+      ojI = (i + OA_JUEGO.length) % OA_JUEGO.length;
+      var o = OA_JUEGO[ojI];
+      s.style.background = o[1]; s.style.setProperty('--t', o[2]); s.style.color = o[2];
+      tarjeta.classList.remove('va-izq', 'va-der'); void tarjeta.offsetWidth;
+      tarjeta.classList.add(dir < 0 ? 'va-izq' : 'va-der');
+      im1.src = o[0]; tarjeta.classList.toggle('cuadro', !!o[3]);
+      cuenta.textContent = String(ojI + 1).padStart(2, '0') + ' / ' + OA_JUEGO.length;
+      minis.forEach(function (m, k) { m.classList.toggle('ahora', k === ojI); });
+      var mm = minis[ojI]; tira.scrollTo({left: mm.offsetLeft - tira.clientWidth / 2 + mm.offsetWidth / 2, behavior: 'smooth'});
+    }
+    tarjeta.addEventListener('click', function () { ojIr(ojI + 1, 1); });
+    sig.addEventListener('click', function () { ojIr(ojI + 1, 1); });
+    ant.addEventListener('click', function () { ojIr(ojI - 1, -1); });
+    var x0 = null;
+    tarjeta.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, {passive: true});
+    tarjeta.addEventListener('touchend', function (ev) {
+      if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { ev.preventDefault(); ojIr(ojI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    });
+    window.addEventListener('keydown', function (ev) {
+      if (!s.isConnected || !s.classList.contains('vista') || (dvVisor && dvVisor.classList.contains('abierto'))) return;
+      var r = s.getBoundingClientRect(); if (r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return;
+      if (ev.key === 'ArrowRight') { ojIr(ojI + 1, 1); ev.preventDefault(); }
+      if (ev.key === 'ArrowLeft') { ojIr(ojI - 1, -1); ev.preventDefault(); }
+    });
+    OA_JUEGO.slice(1).forEach(function (o) { var pre = new Image(); pre.src = o[0]; });
+    setTimeout(function () { ojIr(0, 1); }, 0);
+  } else if (d.t === 'paleta') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    var ti = el('div', 'tiras');
+    [['Naranja', C.naranja, '#fff', 'FF5A01', 100], ['Lila', C.lila, C.bordo, 'D6B7E4', 88], ['Bordó', C.bordo, C.lila, '55383C', 80], ['Lima', C.lima, C.oliva, 'D9DB2E', 64], ['Oliva', C.oliva, C.lima, '696B22', 56], ['Celeste', C.celeste, C.bordo, 'A8C2E6', 48]].forEach(function (c, i) {
+      var t = el('div', 'dv-tira'); t.style.setProperty('--c', c[1]); t.style.setProperty('--ct', c[2]); t.style.setProperty('--w', c[4] + '%'); t.style.setProperty('--i', i);
+      t.appendChild(document.createTextNode(c[0])); t.appendChild(el('small', '', '#' + c[3])); ti.appendChild(t);
+    });
+    s.appendChild(ti);
+  } else if (d.t === 'iconos') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    s.appendChild(el('p', 'dv-texto', d.texto));
+    var fi = el('div', 'fila'), cs = [C.bordo, C.naranja, C.oliva, C.bordo, C.naranja, C.oliva, C.bordo, C.naranja];
+    ['src/kit/jacaranda-1.svg', 'src/kit/jacaranda-2.svg', 'src/kit/jacaranda-3.svg', 'src/kit/jacaranda-4.svg', 'src/kit/jacaranda-5.svg', 'src/kit/jacaranda-6.svg', 'src/kit/jacaranda-7.svg', 'src/kit/jacaranda-8.svg'].forEach(function (u, n) { var ic = el('div', 'ic'); ic.style.setProperty('--ic', 'url("' + u + '")'); ic.style.setProperty('--c', cs[n]); fi.appendChild(ic); });
+    s.appendChild(fi);
+  } else if (d.t === 'tipo') {
+    s.appendChild(el('div', 'etiqueta', d.etiqueta));
+    var mu = el('div', 'muestras');
+    [['Oasis Artificiales', 'Medium', 600], ['Oasis Artificiales', 'Roman', 400], ['Oasis Artificiales', 'Light', 300]].forEach(function (m) {
+      var r = el('div', 'm'), sp = el('span', '', m[0]); sp.style.fontWeight = m[2]; r.appendChild(sp); r.appendChild(el('small', '', m[1])); mu.appendChild(r);
+    });
+    s.appendChild(mu);
+  } else if (d.t === 'cierre') {
+    s.appendChild(el('p', 'dv-texto', d.texto)).style.fontSize = 'clamp(26px,3.4vw,58px)';
+    s.lastChild.style.fontWeight = '500'; s.lastChild.style.letterSpacing = '-.035em'; s.lastChild.style.lineHeight = '1'; s.lastChild.style.maxWidth = '22ch';
+    var sig = el('button'); sig.type = 'button';
+    if (d.ultimo || numSeccion >= SECCIONES.length) { sig.textContent = 'Volver al inicio ↑'; sig.addEventListener('click', function () { cerrar(); setTimeout(function () { window.scrollTo({top: 0, behavior: 'smooth'}); }, 650); }); }
+    else { sig.textContent = 'Seguir: ' + SECCIONES[numSeccion].nombre + ' →'; sig.addEventListener('click', function () { cerrar(); setTimeout(function () { abrir(numSeccion); }, 700); }); }
+    s.appendChild(sig);
+  }
+  s.classList.add('e-' + (ESQUEMA[d.e] ? d.e : 'blanco'));
+  return s;
+}
+function dvPieza(p, i) {
+  var s = el('section', 'dv dv-pieza'); s.id = 'pieza-' + p.id; dvEsq(s, p.esquema);
+  var cab = el('div', 'cab'), izq = el('div'), der = el('div');
+  izq.appendChild(el('span', 'grande-num', '0' + (i + 1)));
+  izq.appendChild(el('div', 'num', 'Pieza ' + (i + 1) + ' de ' + PIEZAS.length));
+  var nom = el('h3', 'nombre'); p.filas.forEach(function (f) { nom.appendChild(el('span', '', f)); }); izq.appendChild(nom);
+  der.appendChild(el('p', 'dv-texto chico', p.texto));
+  der.appendChild(dvHtml(el('p', 'porque'), '<b>Por qué</b>' + p.porque));
+  cab.appendChild(izq); cab.appendChild(der); s.appendChild(cab);
+  var gal = el('div', 'galeria' + (p.renders.length < 2 ? ' sola' : ''));
+  var g1 = el('figure', 'grande'); g1.appendChild(dvImg(p.renders[0][0], p.renders[0][1])); gal.appendChild(g1);
+  if (p.renders.length > 1) { var ch = el('div', 'chicas'); p.renders.slice(1).forEach(function (r) { var f = el('figure'); f.appendChild(dvImg(r[0], r[1])); ch.appendChild(f); }); gal.appendChild(ch); }
+  s.appendChild(gal);
+  var chips = el('div', 'chips'); p.datos.forEach(function (d) { chips.appendChild(dvHtml(el('div', 'dv-chip'), '<b>' + d[0] + '</b>' + d[1])); }); s.appendChild(chips);
+  if (p.fichas.length) {
+    s.appendChild(el('div', 'fichas-tit', 'Fichas técnicas · tocá para ampliar'));
+    var fs = el('div', 'fichas');
+    p.fichas.forEach(function (f, k) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ver en grande: ' + f[1]); b.appendChild(dvImg(f[0], f[1])); b.addEventListener('click', function () { dvVerFicha(p.fichas, k); }); fs.appendChild(b); });
+    s.appendChild(fs);
+  }
+  var sp = el('div', 'sig-pieza'), sb = el('button'); sb.type = 'button';
+  if (i < PIEZAS.length - 1) {
+    sb.innerHTML = '<span>Siguiente pieza</span>0' + (i + 2) + ' ' + PIEZAS[i + 1].nombre + ' →';
+    sb.addEventListener('click', function () { var d = document.getElementById('pieza-' + PIEZAS[i + 1].id); if (d) contenido.scrollTo({top: d.offsetTop - 50, behavior: 'smooth'}); });
+  } else {
+    sb.innerHTML = '<span>Fin del recorrido</span>Volver a la primera ↑';
+    sb.addEventListener('click', function () { var d = document.getElementById('pieza-' + PIEZAS[0].id); if (d) contenido.scrollTo({top: d.offsetTop - 50, behavior: 'smooth'}); });
+  }
+  sp.appendChild(sb); s.appendChild(sp);
+  return s;
+}
+function dvRecorrido(fondo) {
+  var r = el('div', 'recorrido'), nav = el('nav', 'rec-nav'); nav.setAttribute('aria-label', 'Piezas');
+  var botones = PIEZAS.map(function (p, i) {
+    var b = el('button'); b.type = 'button'; b.innerHTML = '<b>0' + (i + 1) + '</b>' + p.nombre;
+    b.addEventListener('click', function () { var d = document.getElementById('pieza-' + p.id); if (d) contenido.scrollTo({top: d.offsetTop - 50, behavior: 'smooth'}); });
+    nav.appendChild(b); return b;
+  });
+  r.appendChild(nav);
+  var secs = PIEZAS.map(function (p, i) { var x = dvPieza(Object.assign({}, p, {esquema: fondo}), i); r.appendChild(x); return x; });
+  function marcar() {
+    var y = contenido.scrollTop + contenido.clientHeight * 0.35, k = 0;
+    secs.forEach(function (x, i) { if (x.offsetTop <= y) k = i; });
+    botones.forEach(function (b, i) { b.classList.toggle('ahora', i === k); });
+    var b = botones[k]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
+  }
+  contenido.addEventListener('scroll', function () { if (r.isConnected) marcar(); }, {passive: true});
+  setTimeout(marcar, 0);
+  return {nodo: r, secciones: secs};
+}
+var dvVigia = null;
+function armarPresentacion(clave) {
+  if (contenido.querySelector('[data-seccion="' + clave + '"]')) return;
+  var num = indiceDe(clave) + 1;
+  var cont = el('div', 'dv-seccion'); cont.setAttribute('data-seccion', clave);
+  var fondo = CAPITULO[clave] || 'blanco'; dvEsq(cont, fondo);   /* un solo fondo por capítulo: se lee de corrido, sin cortes */
+  var k = 0;
+  DIAPOS[clave].forEach(function (d) {
+    if (d.t === 'piezas') { var rec = dvRecorrido(fondo); cont.appendChild(rec.nodo); }
+    else cont.appendChild(dvDiapo(Object.assign({}, d, {e: fondo}), clave, num, k++));
+  });
+  contenido.appendChild(cont);
+  if (!dvVigia && 'IntersectionObserver' in window) {
+    dvVigia = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('vista');
+        Array.prototype.forEach.call(e.target.querySelectorAll('.v[data-hasta]'), function (v) {
+          var hasta = +v.getAttribute('data-hasta'), u = v.querySelector('small').outerHTML, t0 = null;
+          (function paso(ts) { if (t0 === null) t0 = ts; var t = Math.min(1, (ts - t0) / 1400), x = 1 - Math.pow(1 - t, 3); v.innerHTML = Math.round(hasta * x) + u; if (t < 1) requestAnimationFrame(paso); })(performance.now());
+          v.removeAttribute('data-hasta');
+        });
+        dvVigia.unobserve(e.target);
+      });
+    }, {root: contenido, threshold: 0.28});
+  }
+  Array.prototype.forEach.call(cont.querySelectorAll('.dv'), function (sec) { if (dvVigia) dvVigia.observe(sec); else sec.classList.add('vista'); });
+}
+
 var APARECEN = 'h1,h2,h3,h4,p,figure,ul,ol,table,img,svg,.guia,.etapa,.lam,.libro-escena,.vista,.grupo,.archivo,.fila,.muestra,.pregunta,.lugar,.tipo,.material,.planta,.paleta,.iconos,.pie,.siguiente,.tabla,.oa-pantalla';
 var NO_APARECEN = '.fichas-escena,.jaca,.ciclo,.revela,.ficha,.llamada,.libro,.punto,.fl-eco,#cerrar';
 var vigia = null;
@@ -1976,7 +2846,9 @@ function abrir(i) {
   abierta.style.backgroundColor = s.color; abierta.style.color = s.texto;   /* sale del color de la hoja… */
   document.getElementById('abierta-num').textContent = '(' + (i + 1) + ')';
   document.getElementById('abierta-titulo').textContent = s.nombre;
-  if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
+  var cer = document.getElementById('cerrar'); cer.className = '';
+  if (DIAPOS[s.contenido]) { armarPresentacion(s.contenido); cer.className = 'e-' + (CAPITULO[s.contenido] || 'blanco'); abierta.setAttribute('aria-labelledby', s.contenido + '-titulo'); }
+  else if (s.contenido === 'flora') { armarFlora(); ocultarFlor(); abierta.setAttribute('aria-labelledby', 'flora-titulo'); }
   else if (s.contenido === 'paso') { armarPaso(); abierta.setAttribute('aria-labelledby', 'paso-titulo'); }
   else if (s.contenido === 'sistema') { armarSistema(); abierta.setAttribute('aria-labelledby', 'sistema-titulo'); }
   else if (s.contenido === 'mirar') { armarMirar(); abierta.setAttribute('aria-labelledby', 'mirar-titulo'); }
@@ -1990,7 +2862,7 @@ function abrir(i) {
   ponerRect(rectDe(laminas[i].el));
   abierta.style.display = 'block';
   contenido.scrollTop = 0;   /* recién acá, cuando ya se ve, el scroll vuelve al principio */
-  prepararApariciones(contenido.querySelector('[data-seccion="' + s.contenido + '"]'));
+  if (!DIAPOS[s.contenido]) prepararApariciones(contenido.querySelector('[data-seccion="' + s.contenido + '"]'));
   abierta.offsetWidth;
   abierta.style.transition = '';
   ponerRect({top: 0, left: 0, width: W, height: H});
